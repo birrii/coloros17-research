@@ -1,0 +1,111 @@
+{
+  "schema_version": "05.2.0",
+  "base_graph": {
+    "path": "phase-05-lightos-architecture/dependencies/graph.json",
+    "node_count": 136,
+    "edge_count": 109
+  },
+  "preserved_edge_crosswalk_count": 109,
+  "preserved_edge_ids_sample": [
+    "E-0001",
+    "E-0002",
+    "E-0003",
+    "E-0004",
+    "E-0005",
+    "E-0006",
+    "E-0007",
+    "E-0008",
+    "E-0009",
+    "E-0010"
+  ],
+  "added_nodes": [
+    {
+      "id": "prop:ro.oplus.memory.size",
+      "type": "System property",
+      "label": "ro.oplus.memory.size=8 (vs F-4.01 '6 GB class')",
+      "status": "NEW_05_2"
+    },
+    {
+      "id": "input:default_smooth_weight",
+      "type": "System property",
+      "label": "persist.sys.oplus.default_smooth_weight (UNKNOWN runtime)",
+      "status": "UNKNOWN_EXPLICIT"
+    },
+    {
+      "id": "input:ro.oplus.lightos.ams",
+      "type": "System property",
+      "label": "ro.oplus.lightos.ams (UNKNOWN consumer in repo)",
+      "status": "UNKNOWN_EXPLICIT"
+    }
+  ],
+  "added_edges": [
+    {
+      "edge_id": "E-052-001",
+      "src": "prop:ro.oplus.memory.size",
+      "edge_type": "INFLUENCES",
+      "dst": "cfg:/my_stock/etc/config/app_v2.xml",
+      "operator": "IN_SET({4,6,8})",
+      "phase": "package_scan_boot",
+      "scope": "RMX3943 SKU",
+      "source_locator": "coloros17.db:occurrences (runtime_getprop:prop.txt)",
+      "evidence_kind": "target_configuration",
+      "confidence": "NARROWED"
+    },
+    {
+      "edge_id": "E-052-002",
+      "src": "method:com.oplus.systemui.notification.color.MaterialColorManager::access$shouldSetTransparentColors",
+      "edge_type": "DEPENDS_ON",
+      "dst": "eff:transparent_material_fills",
+      "operator": "OR(anim_level IN {1,2}, AND(anim_level==3, NOT keyguard))",
+      "phase": "systemui_clinit_cached",
+      "scope": "com.android.systemui",
+      "source_locator": "research.db:static_findings/F-3.1-04",
+      "evidence_kind": "target_static_code",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "edge_id": "E-052-003",
+      "src": "input:default_smooth_weight",
+      "edge_type": "DEPENDS_ON",
+      "dst": "beh:g2_smooth_corners",
+      "operator": "AND(anim_level<3, default_smooth_weight!=200)",
+      "phase": "process_clinit_cached",
+      "scope": "android (framework)",
+      "source_locator": "research.db:static_findings/F-3.1-09,F-3.3-06",
+      "evidence_kind": "target_static_code",
+      "confidence": "UNRESOLVED"
+    }
+  ],
+  "edge_annotations": [
+    {
+      "edge_id_ref": "E-0080",
+      "conflict_id": "C1",
+      "note": "Đầu vào trái của xung đột C1: Transparent material fills without live blur"
+    },
+    {
+      "edge_id_ref": "E-0084",
+      "conflict_id": "C2",
+      "note": "Đầu vào trái của xung đột C2: Launcher requests SF realtime blur while framework denies blur support"
+    },
+    {
+      "edge_id_ref": "E-0086",
+      "conflict_id": "C3",
+      "note": "Đầu vào trái của xung đột C3: G2 smooth corners enabled in framework while WindowManager zeroes window corner radius"
+    },
+    {
+      "edge_id_ref": "E-0088",
+      "conflict_id": "C4",
+      "note": "Đầu vào trái của xung đột C4: Flagship Launcher spring physics paired with low-end framework window transitions"
+    },
+    {
+      "edge_id_ref": "E-0090",
+      "conflict_id": "C5",
+      "note": "Đầu vào trái của xung đột C5: Static blur fallback dropped when live blur is unavailable"
+    },
+    {
+      "edge_id_ref": "E-0091",
+      "conflict_id": "C6",
+      "note": "Đầu vào trái của xung đột C6: COUI material base blur enabled while texture/lighting feature is undeclared"
+    }
+  ]
+}

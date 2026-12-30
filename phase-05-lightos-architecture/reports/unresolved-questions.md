@@ -1,0 +1,36 @@
+# Unresolved Questions & Evidence Gaps — Phase 05.1
+
+> **Phase:** 05.1 — ColorOS 17 LightOS Architecture & Capability Classification  
+> **Purpose:** Explicitly document every question that **cannot** be answered honestly from existing offline Phase 01–04 evidence in this repository. Each item specifies *why* it is unresolved, its impact on a future Blurnie rewrite, and what verification method is needed in Phase 05.2 or Phase 04 Stage 1g–1i.
+
+---
+
+## 1. Runtime & Device-Execution Gaps (Require Live Observation)
+
+| ID | Question | Current State | Why Unresolved | Impact on Blurnie | Required Resolution |
+|---|---|---|---|---|---|
+| **UQ-01** | Does `com.oplus.blur` install as a priv-app (`exported=true`) when removed from `/my_stock/etc/config/app_v2.xml` via bind mount at boot? | `PENDING` (`phase-04-runtime/experiment-plan.md` Stage 1g) | Read-only phase; device reboot experiment not run. | Critical gate for any live blur capability (Tier H2/H3). | Phase 04 Stage 1g (Gate A). |
+| **UQ-02** | Once `com.oplus.blur` is priv-app and `gauss_blur_disabled` is absent, does `ServiceConnector.bindService()` succeed and does `backgroundBlurRadius` become `> 0` on `RMX3943`? | `UNKNOWN` (Stage 1h–1i pending) | Blocked by UQ-01; `librenderkit.so` / `MT6835` runtime behavior untested. | Distinguishes software-gated blur from a hard native/hardware limit (Gate C). | Phase 04 Stage 1h–1i. |
+| **UQ-03** | What are the real GPU frame-time, Jank %, RAM delta, battery draw, and thermal consequences of enabling live blur on `MT6835` (Mali-G57 MC2, 8 GB LPDDR4X)? | `UNKNOWN` | No live blur benchmark exists yet. | Determines whether Tier H2/H3 violates Performance/Thermal Feasibility. | Controlled benchmark after UQ-02. |
+| **UQ-04** | Does `ScrimBlurStateUtilsExImpl` front-scrim (`BlurTypePlatformStatic` at `anim_level=1`) silently no-op or draw a degraded fallback when `Blur.initBlur()` was skipped? | `UNKNOWN` (`root-cause-report.md` §10 item 3) | Cannot be settled from existing static summary alone. | Affects graceful-degradation logic for front scrim. | Runtime log inspection + raw SystemUI APK audit. |
+| **UQ-05** | Does `ViewRootManager.getBackgroundBlurDrawable()` still return a non-null drawable when `OplusBlurViewUtils.isSupportBlur() == false`? | `UNKNOWN` (`root-cause-report.md` §10 item 4) | Requires runtime observation or raw framework APK inspection. | Determines whether framework deny blocks drawable creation or only effect rendering. | Raw APK check / runtime probe. |
+| **UQ-06** | Do SystemUI and OplusLauncher observe the same live value of `Settings.System.animationBlurrySwitch` and `system_material_blur_enable` at boot? | `UNKNOWN` (`ws3.6` gap 5) | Two independent static caches; boot ordering unproven. | Cross-process cache divergence risk. | Runtime log inspection of boot order. |
+| **UQ-07** | Does `persist.sys.oplus.anim_level=2` eliminate SystemUI/Launcher mixed-mode defects compared to `anim_level=1` on `RMX3943`? | `HYPOTHESIS` (`root-cause-report.md` §11 item 4) | Predicted cleaner by static analysis (ViewCache on, `ui.gdg.gdi()` off), untested on device. | Primary candidate baseline for Tier H2 hybrid profile. | Single-variable test (`anim_level=2` vs `1` vs `3`). |
+| **UQ-08** | What are the effective `MATERIAL_*` flags logged by `COUIMaterialStateManager` at boot for `anim_level` 1 vs 2 vs 3? | `UNKNOWN` (`root-cause-report.md` §11 item 1) | Runtime log not yet captured. | Confirms exact COUI material state transitions. | Read-only logcat capture during Phase 05.2. |
+
+---
+
+## 2. Missing Raw-Artifact & Code-Scope Gaps (Require Raw `RMX3943` APKs / Native Dumps)
+
+| ID | Question | Current State | Why Unresolved | Required Resolution |
+|---|---|---|---|---|
+| **UQ-09** | What process writes `sys.oplus.anim_level`, `sys.oplus.blur.level`, `sys.oplus.device_level`, and `sys.oplus.high_end_device` at runtime? | `UNKNOWN` (`F-4.07`, `ws3.6` gap 2) | No producer found in acquired Java/XML set; may be an unacquired native binary or legacy init script. | Inspect `init*.rc`, vendor/system_ext native binaries on device dump. |
+| **UQ-10** | Do `sys.oplus.blur_enable`, `sys.oplus.live_blur`, and `sys.oplus.support_blur` have any native or external-APK consumers? | `UNKNOWN` (`F-4.07`) | Present at runtime (`=1`), zero consumers in Phase 03.2 decompiled trees. | Native string/symbol scan across full `RMX3943` `/system_ext`, `/vendor`, `/odm`. |
+| **UQ-11** | Does `ro.oplus.display.disable.volume_blur=1` have any consumer outside the Phase 03.1 acquired set? | `UNKNOWN` (`F-3.5-05`, `ws3.6` gap 1) | No Java or native consumer in Phase 03.1 scope. | Full-partition scan of `RMX3943` APKs & libs. |
+| **UQ-12** | What is the exact ColorOS 17 `app_v2.xml` parser implementation (how `memory` is computed, whether RAM expansion affects classification, `enable`/`disable`/`del_disable` precedence, re-evaluation after boot)? | `UNKNOWN` | Raw `services.jar` / `oplus-services.jar` not checked into this repo. | Decompile `app_v2.xml` parser in `oplus-services.jar` (Phase 05.2). |
+| **UQ-13** | Do all ColorOS 17 APKs bundle identical COUI `AnimLevel` / `UIUtil` / `RoundCornerUtil` code and version thresholds compared to historical ColorOS 15 `NewSoundRecorder.apk` (Spec §5.2)? | `UNKNOWN` | Raw `RMX3943` APKs not checked into this repo. | Compare bundled COUI bytecode across SystemUI, Launcher, UXDesign, Settings, SoundRecorder. |
+| **UQ-14** | Which exact ColorOS 17 Android branch (pre-QPR2 vs QPR2) applies to `RMX3943_17.0.0.110(EX01)` regarding AOSP `ro.surface_flinger.supports_background_blur` deprecation? | `INFERRED` (pre-QPR2 / OEM-retained) | `ro.surface_flinger.supports_background_blur=1` is still set, and `OplusBlurViewUtils` still reads it; exact AOSP patch tag not verified from raw manifest. | Check build fingerprint / `ro.build.version.security_patch` / SurfaceFlinger binary symbols. |
+| **UQ-15** | What is the exact retail OS revision of the public `RMX3951` comparison sample (Spec §5.6)? | `UNKNOWN` | External sample metadata incomplete. | Cross-reference `RMX3951` build fingerprint if publicly archived. |
+| **UQ-16** | Are `BlurUtils.isMaterialBlurJumpSupported` and `PlatformBlurManagerImpl.useMotionBlur` exact signatures present in `RMX3943` SystemUI, and do all OSense XMLs from ColorOS 15 (Spec §5.4) persist unchanged in ColorOS 17? | `PARTIAL` / `UNKNOWN` | `PlatformBlurManagerImpl.useMotionBlur` verified in Phase 03.2; full OSense XML diff and `isMaterialBlurJumpSupported` require raw `RMX3943` dump. | Phase 05.2 static inspection of raw `my_product`/`my_stock`/`system_ext`. |
+| **UQ-17** | Why does ColorOS 17 `RMX3943` ship a middle-tier SoC (`MT6835`, classified *middle* in `oplus-framework-res`) configured with `ro.oplus.lightos=true` and `ro.oplus.gaussianlevel=1`? | `UNKNOWN` (`root-cause-report.md` §10 item 7) | Product/SKU policy decision is outside firmware code. | Cannot be solved via reverse engineering (note as OEM product decision). |
+| **UQ-18** | Is per-user RRO overlay state identical to global state (`isStatic=true` makes divergence unlikely)? | `UNKNOWN` (`root-cause-report.md` §10 item 6) | Per-user overlay dump not captured in Phase 03.1. | `cmd overlay list --user all` in Phase 05.2. |
