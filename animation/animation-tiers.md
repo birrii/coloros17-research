@@ -1,0 +1,27 @@
+# What does persist.sys.oplus.anim_level mean?
+
+**Unknown on RMX3943 EU.** No reviewed source specifies its consumer, accepted values, default, precedence over profile data, reload time or fallback on RMX3943_17.0.0.110(EX01). There is evidence of use by modders across versions, insufficient evidence of a stable contract, and no basis to prescribe a value. Sources below were reviewed 2026-12-30. A missing publication date is marked n.d.
+
+| Source and scope | Observation and evidence | Transfer limit |
+|---|---|---|
+| [大侠阿木, 2025-04-09](https://www.daxiaamu.com/8512/), OnePlus 8 / 8 Pro, ColorOS 15.0.0.701 port | **Community reported** · Associates level 1 with enabling Gaussian blur. Credits a Coolapk user and links a [port channel](https://t.me/oneplus8proports) now showing a redirect. | Unofficial port on different devices. Original test conditions could not be recovered. |
+| [ColorOS System Apps post 2258](https://t.me/oneoxygenos/2258) and [public text](https://t.me/s/oneoxygenos/2266), n.d., Find N5 PKH110_15.0.1.200(CN01) | **Community reported** · Describes com.android.launcher 15.6.7, target SDK 35. A proposal for missing stacking options combines level 1 with Gaussian and launch-blur settings. | Android 15 only per post. Multiple variables, no component isolation, no confirmation for Android 17. Repeated posts from this channel count as one lineage. |
+| [Unknown06901/AnimLevel](https://github.com/Unknown06901/AnimLevel), n.d., ColorOS / OxygenOS / realme UI, unspecified models | **Verified** for documentation only · README labels 1 flagship, 2 balanced, 3 low-end and groups springs, blur and stacked recents. | A utility's labels are author interpretations. The list leaves value 4 unexplained. |
+| [Sairb1/bluryy](https://github.com/Sairb1/bluryy), n.d., OxygenOS 16 and ColorOS, title mentions 17 | **Verified** for project documentation only · Advertises smoother transitions with level 2 alongside distinct animation, blur and wallpaper settings. | The bundled preset cannot identify the effective key. It is not an independent confirmation of how the OS interprets 2. |
+| [P3 Ultra owner report and replies](https://www.reddit.com/r/Realme/comments/1yvrpoz/how_to_unlock_the_flagship_ripple_charging/), 2026-12-28, ColorOS 17 | **Community reported** · Owner describes live blur already present at 2, with charging and fingerprint ripples apparently restored after moving to 1. Replies discuss a missing Live Alert blur on a 15 Pro. Indexed text only, direct retrieval failed. | No matched EU build, source reader or controlled before/after. Distinct effects and models. No conclusion about underlying mechanism or safety. |
+
+## Resolving the apparent conflict
+
+**Strong evidence** · Independent Chinese port notes, a launcher channel and public tool documentation establish that this key has circulated as a community tuning convention. That is the extent of corroboration. None of these sources demonstrates a universal resource table, OS-defined tier numbers or support for moving a budget model into an equivalent flagship profile.
+
+**Hypothesis** · If the owner sees defects at 1 and normal motion at 3–4, possible explanations include a branch expecting missing companion resources, separate feature decisions in different processes, fallback behavior for an unrecognized value, or unrelated changes in rendering load. This prior owner observation is context only, without a public URL or controlled replication. Apparent stability at two values cannot distinguish identical mappings from a common fallback.
+
+**Next discriminator.** For each effect separately, identify the exact-build consumer, valid range and default, when it reads configuration, and which branch or resource it selects. Compare launcher exit, overview layout, notification shade, Live Alerts and auxiliary ripples individually. If a reader is absent from one package, keep the possibility of service-mediated configuration open. No parameter changes are needed for that investigation.
+
+## Late cross-check · value 4 and a named candidate reader
+
+**Verified for script contents** · [Bye-Blur service script, n.d., model and OS unspecified](https://github.com/LeanxModulostk/Bye-Blur/blob/main/service.sh) uses value **4** alongside other changes to launch blur, window blur and an upgrade setting. This documents a real use of 4 in a preset. It cannot tell us if the OS reads it, clamps it, treats it as a sentinel or ignores it.
+
+**Community reported · highest-priority lead** · [Costben bottom bar implementation notes, n.d., ColorOS 17](https://costben.github.io/coui17/components/bottomfloatingaccessorynavigationbar) attribute live material decisions to `COUIMaterialStateManager`. They associate the animation property with rim and caustic shadow decisions alongside power state, material stroke, blur and immersive theme inputs. The [reference guide, n.d.](https://costben.github.io/coui17/guide/specification) names PKT110 in calibration work. The bar page does not identify a specific EU firmware. Both pages are one project lineage. This is a candidate consumer name, not a verified OEM call chain or proof of any numeric threshold.
+
+**Hypothesis** · compare appearance at rest with animation geometry during release. If an outline disappears while the center and scale trajectories remain unchanged, investigate material selection before blaming a spring. If only velocity changes, prioritize gesture routing. If both diverge, record both outcomes separately. See [material model](../visual-effects/liquid-acrylic.md).
