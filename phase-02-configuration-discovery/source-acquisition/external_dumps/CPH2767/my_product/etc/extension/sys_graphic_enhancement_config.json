@@ -1,0 +1,349 @@
+{
+    "version": 2025122501,
+    "feature": {
+        "colorx": {
+            "cx_package_name": "com.oneplus.colorx",
+            "coolex_white_list_v2": [
+                {
+                    "pkg": "com.tencent.ig",
+                    "graphic_api": "gles"
+                }
+            ],
+            "default_vulkan_list": [
+                "com.miHoYo.GenshinImpact",
+                "com.activision.callofduty.shooter",
+                "com.garena.game.codm"
+            ],
+            "edr3_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.dts.freefireth",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.dts.freefiremax",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.dts.freefireth",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.dts.freefiremax",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.ig",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.pubg.krmobile",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.vng.pubgmobile",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.rekoo.pubgm",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.pubg.imobile",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.mobile.legends",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.mobile.legends:UnityKillsMe",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.levelinfinite.sgameGlobal",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.levelinfinite.sgameGlobal.midaspay",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.ngame.allstar.eu",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.garena.game.kgtw",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.garena.game.kgvn",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.garena.game.kgth",
+                    "graphic_api": "gles"
+                }
+            ],
+            "ofrc_2_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "ofrc_1_5_white_list": [
+                {
+                    "pkg": "com.tencent.ig"
+                },
+                {
+                    "pkg": "com.pubg.krmobile"
+                },
+                {
+                    "pkg": "com.vng.pubgmobile"
+                },
+                {
+                    "pkg": "com.rekoo.pubgm"
+                },
+                {
+                    "pkg": "com.pubg.imobile"
+                },
+                {
+                    "pkg": "com.mobile.legends"
+                },
+                {
+                    "pkg": "com.mobile.legends:UnityKillsMe"
+                },
+                {
+                    "pkg": "com.dts.freefireth",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.dts.freefiremax",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.dts.freefireth",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.dts.freefiremax",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.levelinfinite.sgameGlobal"
+                },
+                {
+                    "pkg": "com.levelinfinite.sgameGlobal.midaspay"
+                },
+                {
+                    "pkg": "com.ngame.allstar.eu"
+                },
+                {
+                    "pkg": "com.garena.game.kgtw"
+                },
+                {
+                    "pkg": "com.garena.game.kgvn"
+                },
+                {
+                    "pkg": "com.garena.game.kgth"
+                },
+                {
+                    "pkg": "com.activision.callofduty.shooter",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.garena.game.codm",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "dapr_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272
+                }
+            ],
+            "osr_2_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272
+                }
+            ],
+            "osr_1_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "gcd_white_list": [
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "autoRunLockCoordinates": {
+                "2800:1272": {
+                    "x": [480.0, 695.0],
+                    "y": 513.0
+                },
+                "2378:1080": {
+                    "x": [355.0, 670.0],
+                    "y": 436.0
+                }
+            },
+            "autoPickupCoordinates": {
+                "2800:1272": {
+                    "x": 636.0,
+                    "y": 1400.0
+                },
+                "2378:1080": {
+                    "x": 540.0,
+                    "y": 1189.0
+                }
+            },
+            "autoFreezeCoordinates": {
+                "2800:1272": {
+                    "x": 638.0,
+                    "y": 2010.0
+                },
+                "2378:1080": {
+                    "x": 540.0,
+                    "y": 1703.0
+                }
+            },
+            "rus_file": {
+                "sys_coolex_gamedata_mobilelegends_hdr": [
+                    "com.mobile.legends",
+                    "com.mobile.legends:UnityKillsMe"
+                ],
+                "sys_coolex_gamedata_ig_hdr": [
+                    "com.tencent.ig",
+                    "com.pubg.krmobile",
+                    "com.vng.pubgmobile",
+                    "com.rekoo.pubgm"
+                ],
+                "sys_coolex_gamedata_wzryi_hdr": [
+                    "com.levelinfinite.sgameGlobal",
+                    "com.levelinfinite.sgameGlobal.midaspay"
+                ],
+                "sys_coolex_gamedata_allstar_hdr": [
+                    "com.ngame.allstar.eu",
+                    "com.garena.game.kgtw",
+                    "com.garena.game.kgvn",
+                    "com.garena.game.kgth"
+                ],
+                "sys_coolex_gamedata_bgmi_hdr": [
+                    "com.pubg.imobile"
+                ],
+                "sys_coolex_gamedata_ff_hdr": [
+                    "com.dts.freefireth",
+                    "com.dts.freefiremax"
+                ],
+                "sys_coolex_gamedata_ff_vulkan_hdr": [
+                    "com.dts.freefireth",
+                    "com.dts.freefiremax"
+                ],
+                "sys_coolex_gamedata_yuanshen_memc": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_common_memc": [
+                    "com.tencent.ig",
+                    "com.pubg.krmobile",
+                    "com.vng.pubgmobile",
+                    "com.rekoo.pubgm",
+                    "com.pubg.imobile",
+                    "com.mobile.legends",
+                    "com.mobile.legends:UnityKillsMe",
+                    "com.dts.freefireth",
+                    "com.dts.freefiremax",
+                    "com.levelinfinite.sgameGlobal",
+                    "com.levelinfinite.sgameGlobal.midaspay",
+                    "com.ngame.allstar.eu",
+                    "com.garena.game.kgtw",
+                    "com.garena.game.kgvn",
+                    "com.garena.game.kgth"
+                ],
+                "sys_coolex_gamedata_common_vulkan_memc": [
+                    "com.miHoYo.GenshinImpact",
+                    "com.activision.callofduty.shooter",
+                    "com.garena.game.codm",
+                    "com.dts.freefireth",
+                    "com.dts.freefiremax"
+                ],
+                "sys_coolex_gamedata_yuanshen_gcd": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_gcd": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_hdr": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_memc": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_otsr": [
+                    "com.miHoYo.GenshinImpact"
+                ],
+                "sys_coolex_gamedata_colorx_common_config": [
+                    "com.activision.callofduty.shooter",
+                    "com.dts.freefiremax",
+                    "com.dts.freefireth",
+                    "com.garena.game.codm",
+                    "com.levelinfinite.sgameGlobal",
+                    "com.levelinfinite.sgameGlobal.midaspay",
+                    "com.miHoYo.GenshinImpact",
+                    "com.mobile.legends",
+                    "com.mobile.legends:UnityKillsMe",
+                    "com.ngame.allstar.eu",
+                    "com.garena.game.kgtw",
+                    "com.garena.game.kgvn",
+                    "com.garena.game.kgth",
+                    "com.pubg.imobile",
+                    "com.pubg.krmobile",
+                    "com.rekoo.pubgm",
+                    "com.tencent.ig",
+                    "com.vng.pubgmobile"
+                ]
+            }
+        }
+    }
+}

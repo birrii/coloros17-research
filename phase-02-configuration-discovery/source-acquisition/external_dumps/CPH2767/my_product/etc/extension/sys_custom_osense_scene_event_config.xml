@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config name="scene_event">
+    <filter-conf>
+        <version>2025071714</version>
+        <filter-name>sys_custom_osense_scene_event_config</filter-name>
+    </filter-conf>
+    <!-- 相机HAL启动场景 -->
+    <event id="6004" name="HAL_CAMERA_OPEN" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="OpenRequestBinderThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+    </event>
+
+    <!-- 相机HAL预览场景 -->
+    <event id="6005" name="HAL_CHI_THREADCORE" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="ChiThreadManage" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="ChiThreadSync" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="SubmitRequestHandler" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="6" />
+    </event>
+
+    <!-- 相机HAL预览场景 -->
+    <event id="6006" name="HAL_CAMERA_FORWARD" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="NCSThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="4" />
+        <key-thread name="SyncManagerPollThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="2" />
+        <key-thread name="V4LMsgThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="2" />
+        <key-thread name="OnStreamBufferWorkingThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="2" />
+    </event>
+
+    <!-- 相机HAL拍照场景 -->
+    <event id="6007" name="HAL_CAMERA_SHAPSHOT" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="OfflineCHIThreadManager" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="OfflineCHIThreadSync" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="OemlayerThread" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="8" />
+    </event>
+
+    <!-- 相机算法 -->
+    <event id="6008" name="HAL_CAMERA_ALGO" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="mvgsat_sub_fp" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="4" />
+        <key-thread name="AdrenoOSLib" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="CommonNodeLib" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+        <key-thread name="LightNodeLib" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="6" />
+    </event>
+    
+    <!-- 相机HAL预览场景 -->
+    <event id="6009" name="HAL_CAMX_THREADCORE" maxWorkDurationMs="-1" source_caller="cameraserver_vnd">
+        <key-thread name="CamxThreadCore" owner="cameraserver_vnd" sched_policy="ux" priority="HEAVY" max_thread_count="16" />
+    </event>
+	
+	<!-- CameraUi 线程 begin 退出后台时的临时ux,会在app内部生命周期结束后进行取消 -->
+	<event id="6100" name="SYSTEM_CAMERA_APP_RUNNING" maxWorkDurationMs="-1" source_caller="system_app">
+        <key-thread name="UIThread" owner="self" sched_policy="ux" priority="HEAVY" />
+        <key-thread name="RenderThread" owner="self" sched_policy="ux" priority="HEAVY" />
+	</event>
+</config>

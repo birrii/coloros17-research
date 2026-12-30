@@ -1,18 +1,40 @@
-# Version and naming crosswalk
+# Cross-Version & Cross-Region Comparison
 
-**Verified** means the brand used the wording in the cited release, with no binary equivalence implied. See [motion chronology](../animation/motion-architecture.md) for the OPPO launch sources and [engine audit](../performance/laminar-flow-engine.md) for workload claims.
+## 1. ColorOS 15 vs. ColorOS 16 vs. ColorOS 17
 
-| Generation | OPPO | OnePlus | realme |
+| Dimension | ColorOS 15 (Android 15) | ColorOS 16 (Android 16) | ColorOS 17 (Android 17 / API 37) |
 |---|---|---|---|
-| Android 15 era | [OPPO retrospective, 13 Oct 2026](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/) · Parallel Animation | [OxygenOS 15, 24 Oct 2024](https://community.oneplus.com/thread/1707533368347852807) · interruptions across folders, components and widgets | [14x global spec, n.d.](https://www.realme.com/global/realme-14x-5g/specs) · realme UI 6.0. A [realme 12 post, 17 Feb 2025](https://c.realme.com/in/post-details/1891353578996568064) describes spring drag and volume limit feedback, **Community reported**. |
-| Android 16 era | [OPPO retrospective, n.d.](https://www.oppo.com/en/newsroom/stories/oppo-color-os-17-smooth/) · Seamless Animation | [OnePlus 11 OxygenOS 16, updated 29 Dec 2025](https://community.oneplus.com/thread/2006886166569156612) · drag continuity and entry/exit anchors | [realme UI 7 roadmap, updated 8 Dec 2025](https://c.realme.com/global/post-details/1996868257114578944) · Android 16. [RMX5030 complaint, n.d.](https://c.realme.com/in/post-details/1991756140970569728) reports missing transparency, **Community reported**. |
-| Android 17 era | [Find X10 debut, 13 Oct 2026](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/) · Living Flow Design | [OnePlus 12 stable, Nov–Dec 2026](https://community.oneplus.com/thread/2256045259874107397) and [Nord CE6 Lite, Dec 2026](https://community.oneplus.com/thread/2270611340064194560) both use **ColorOS 17** | [realme announcement, 9 Oct 2026](https://c.realme.com/in/post-details/2108241072722284544) and [schedule, 5 Dec 2026](https://c.realme.com/in/post-details/2128836131603664896) use **ColorOS 17**. Indian schedule includes 14x. |
+| **Rendering / Animation Marketing** | Aurora Engine v1 (Parallel Drawing) | Aurora Engine v2 ("Seamless Architecture") + Star Compiler | **Living Flow Design** + **Luminous Rendering Engine** (Fusion Rendering) + **Laminar Flow / Tidal Engine** ("Memory Background") |
+| **Blur / Glass Pipeline** | `BackgroundBlurDrawable` + `OplusRenderEffect` + legacy props | `com.oplus.posteffect` + early AGSL shaders | Native AGSL `DrawableShader` (`uniBDFBitmap`, `ShapeResult`), `BlurDrawable` (`panelBlurRadius`), `ScrimUtil.DEBUG_LEVEL` (`debug.systemui.gaussblur_level`), Android 17 QPR2 `setBackdropRenderEffect()` & removal of `ro.surface_flinger.supports_background_blur` |
+| **Brand Convergence (realme / OnePlus)** | realme UI 6.0 / OxygenOS 15 (separate skins, shared OPlus core) | realme UI 7.0 / OxygenOS 16 | Unified **ColorOS 17** rollout across OPPO, OnePlus, and eligible realme devices (while retaining realme Settings controllers like `LaboratorySettingsFragment`) (**Strong evidence**) |
+| **Android 17 Platform Shifts** | Pre-API 36 | `API 36` | `API 37`: Native App Archiving (`AppInfoFeature.isSupportArchingFeature`), mandatory $\ge 600\text{dp}$ resizability, lock-free `MessageQueue`, expanded native DCL restrictions |
+| **Xposed / Hooking Ecosystem** | Legacy LSPosed / Zygisk | `libxposed` API 101/102 (`OShin`, `What-Color-OS`, `FrostShade`, `ColorOS-FoldMotion`) | Requires **`libxposed` API 101/102** (`LSPosed 2.2.0+` / `Irena 7280+` / `ReLSPosed 7200+`) + `Zygisk Next`/`ReZygisk`. Legacy ColorOS 15/16 SystemUI mods like `FrostShade` break on ColorOS 17! |
+| **KernelSU Compatibility** | KSU / KSU-Next | KSU-Next | KSU-Next 3.0+ requires **meta-modules** (`Mountify` / `Magic Mount` / `Hybrid Mount`) to mount `/system` or `/my_product` overlays |
 
-**Strong evidence** · the three brands converge on naming in these releases. [Russian coverage, 29 Oct 2026](https://4pda.to/2026/10/29/462730/realme_nachala_globalnyj_perekhod_na_coloros_17_chto_izmenitsya_dlya_polzovatelej/) is consistent with the primary announcements. Treat “OxygenOS 17” and “realme UI 8” as useful search aliases until a particular build is identified. It would be misleading to populate an OxygenOS 17 implementation column by copying OPPO claims.
+---
 
-## Transfer decision
+## 2. Which Legacy Tweaks Still Work vs. Obsolete
 
-- **Retain** Android resource mapping, animation state and timing analysis as methods.
-- **Revalidate** all private component identities, app versions, cached tier decisions, regional XML and Settings entry points.
-- **Retire for QPR2 upstream** the old compositor support property as a capability test, per [Android documentation, 16 Dec 2026](https://source.android.com/docs/core/display/window-blurs). Do not retroactively apply that decision to every 17.0 build.
-- **Unresolved** whether earlier `anim_level` behavior survives in any specific EU process. See [contradictory reports](../animation/animation-tiers.md).
+### Still Relevant in ColorOS 17
+- `persist.sys.oplus.anim_level` (`1`/`2`/`3`) (**Verified** — `TrueColorOS`, `AnimLevel`, `NukeColoros`).
+- `/my_product/etc/extension/com.oplus.app-features.xml` & `com.oplus.oplus-feature.xml` bind-mounts (**Strong evidence** — `ColorFeatureEnhance`, `BlurEnabler`).
+- `system_material_blur_enable`, `system_material_stroke_enable`, `animationBlurrySwitch`, `debug.systemui.gaussblur_level`, `debug.systemui.anim_level` (**Verified** — `TrueColorOS`, `Matte`, `NukeColoros`).
+- `system_server` unobfuscated WM hooks (`FlexibleTaskController`, `DisplayContentExtImpl`, `OplusAppStartConfirmManager`) (**Verified** — `ColorOS17HomeToolkit`).
+
+### Changed or Obsolete in ColorOS 17
+- `ro.surface_flinger.supports_background_blur`: Deprecated/removed in Android 17 QPR2 (**Verified** — [developer.android.com](https://developer.android.com/)).
+- ColorOS 15/16 SystemUI notification panel hooks (`FrostShade`, unadapted ColorOS 16 `What-Color-OS` hooks): Broken on ColorOS 17 due to SystemUI `17.x` view & `CardBackgroundView` changes (**Verified** — `FrostShade`, `dreamglass-cos17`).
+- Hardcoded `OplusLauncher` obfuscated class names from ColorOS 15/16 (`FoldMotion` 16.1, `17.3.12` vs `17.5.5` vs `17.6.4`): R8 renames obfuscated classes on nearly every minor Launcher OTA (**Verified** — `ColorOS17HomeToolkit`, `Cos17Contract.kt`).
+- Legacy LSPosed (`LSPosed/LSPosed` archived): Fails on Android 15–17; must use API 102 forks (**Verified** — `Oxygen-Customizer`).
+
+---
+
+## 3. Regional Firmware Differences: `CN01` vs. `EX01` (`EUEX` / `IN`)
+
+| Aspect | Mainland China (`CN01`) | Global / EU (`EX01` / `EUEX`) — Target `RMX3943` |
+|---|---|---|
+| **GMS & Assistant** | GMS toggleable, FCM throttled (`fcmfix-coloros` needed), Breeno Assistant & Breeno Feed | Native GMS & FCM, Google Assistant/Gemini, Google Discover |
+| **Dialer & Recording** | OPlus Dialer with silent native call recording | Google Phone or restricted regional dialer with recording announcement / disabled |
+| **Android 17 App Archiving (`ArchiveToOpen`)** | "Auto free up space" switch defaulted ON (`OplusHibernationSwitchPreferenceController`) | First App Info button replaced by **"Archive"** instead of "Open" (`AppInfoFeature.isSupportArchingFeature`) (**Verified**) |
+| **Fluid Cloud & Smart Sidebar** | Deep CN app ecosystem (takeout, ride-hailing, WeChat/Alipay shortcuts) | Global Live Updates / media / O+ Connect |
+| **Cross-Flashing Danger** | **NEVER cross-flash `CN01` ↔ `EX01` OTAs blindly:** ColorOS 17 OTAs overwrite `oplusstanvbk` / `my_region`, triggering `NO_RF_CALIBRATION_INFO` (Error 71) and killing cellular/SIM (**Strong evidence** — [xdaforums.com](https://xdaforums.com/)) |

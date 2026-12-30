@@ -1,0 +1,28 @@
+{
+    "version": 2026072001,
+    "game_camera_support_1_2": true,
+    "color_enhance_2_0_game_index": {
+		"com.tencent.tmgp.sgame": 2,
+		"com.tencent.jkchess": 2,
+		"com.tencent.lolm": 2,
+		"com.tencent.KiHan": 2,
+		"com.tencent.tmgp.pubgmhd": 3,
+		"com.tencent.tmgp.dfm": 3,
+		"com.tencent.tmgp.codev": 3,
+		"com.netease.dwrg.nearme.gamecenter": 3,
+		"com.netease.dwrg": 3,
+		"com.tencent.mf.uam": 3,
+		"com.tencent.tmgp.cod": 3,
+		"com.tencent.tmgp.cf": 3,
+		"com.tencent.ig": 3,
+		"com.pubg.krmobile": 3,
+		"com.vng.pubgmobile": 3,
+		"com.rekoo.pubgm": 3,
+		"com.miHoYo.Yuanshen": 4,
+		"com.netease.sky": 4,
+		"com.papegames.infinitynikki": 4,
+		"com.papegames.lysk.cn": 5,
+		"com.papegames.lysk.cn.nearme.gamecenter": 5,
+		"com.tencent.tmgp.lv": 5
+	}
+}

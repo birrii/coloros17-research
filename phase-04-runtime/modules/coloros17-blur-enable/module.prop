@@ -1,0 +1,6 @@
+id=coloros17-blur-enable
+name=ColorOS17 Blur Engine Enable (RMX3943)
+version=v1.0
+versionCode=1
+author=coloros17-research
+description=Removes com.oplus.blur from the /my_stock/etc/config/app_v2.xml SKU disable list so the platform-signed blur engine installs as priv-app. Nothing else is modified. Remove module + reboot to restore.

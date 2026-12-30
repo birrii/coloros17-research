@@ -1,28 +1,51 @@
-# Spring motion, velocity and resource candidates
+# Spring Physics & Interpolation Internals
 
-**Verified** · [AndroidX SpringForce, updated 2026-12-08](https://developer.android.com/reference/androidx/dynamicanimation/animation/SpringForce), library 1.0.0 and later, generic Android. Stiffness governs restoring strength. Damping ratio governs oscillation decay. Below critical damping (ratio 1), overshoot is possible. At critical damping the response from rest settles without ringing. A zero ratio leaves sustained oscillations in the ideal model. These properties describe a library API. OPPO has disclosed no target constants in the [ColorOS 17 launch description, 2026-10-13](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/).
+## 1. Verified OPlus Spring Physics Architecture
 
-## A concrete resource path worth checking later
+Direct inspection of `What-Color-OS` (`LauncherAnimHook.kt`) and `ColorOS-FoldMotion` (`FoldHook.java`) exposes the exact spring physics classes inside `OplusLauncher` (`com.android.launcher`) on ColorOS 16/17 (**Verified**):
 
-**Verified** · AOSP Launcher3 [RectFSpringAnim, revision 533abfb, n.d.](https://android.googlesource.com/platform/packages/apps/Launcher3/%2B/533abfb4438a7becbffbcca169edb5a318aa9dcc/quickstep/src/com/android/quickstep/util/RectFSpringAnim.java) supports the following distinctions. No specific phone or release is implied.
+### 1.1 `CustomRectFSpringAnim` (Window / Icon Bounds Spring)
+- **Class:** `com.android.quickstep.util.animation.CustomRectFSpringAnim`
+- **Enum:** `com.android.quickstep.util.animation.CustomRectFSpringAnim$AnimType`
+- **Lifecycle:**
+  1. `setAnimParamByType(AnimType, boolean)` (`public final`) populates 8 spring configuration fields (`setSpringHolderParamByType`) and scales stiffness via `getRateStiffness()`.
+  2. `start()` invokes `initAllAnimations()` (`private final`), which reads those 8 fields to construct `SpringForce` instances.
+- **Verified Spring Fields:**
 
-| Channel | What the snapshot does | Why it matters |
+| Axis / Property | Damping Ratio Field | Stiffness Field |
 |---|---|---|
-| Position | Lines 222–245 convert px/ms to px/s, attenuate each component with OverScroll.dampedScroll and preserve sign. Separate FlingSpringAnim instances track center X and a selected Y anchor. | Release velocity is an input. Two same-distance swipes may settle differently. Velocity attenuation precedes spring damping. |
-| Translation tuning | Lines 400–403 initialize both axes from swipe_up_rect_xy_stiffness and swipe_up_rect_xy_damping_ratio through a resource provider. | Separate axes can share defaults. This does not establish OEM resource names or overlay permission. |
-| Size | Lines 247–268 use swipe_up_rect_scale_damping_ratio and choose swipe_up_rect_scale_higher_stiffness for landscape or tablet profiles, otherwise swipe_up_rect_scale_stiffness. Scale progress has a maximum of 1 and an initial velocity derived from Y and starting height. | A profile branch can be about geometry. It would be a mistake to label this branch a budget-device check. A cap can hide overshoot in one channel. |
-| Moving endpoint | onTargetPositionChanged updates the X and Y destinations relative to current coordinates. | Target movement during a return need not require a full animation restart. This code alone cannot guarantee velocity continuity. |
+| Center X | `mCenterXDamping` | `mCenterXStiffness` |
+| Rect Y | `mRectYDamping` | `mRectYStiffness` |
+| Width | `mWidthDamping` | `mWidthStiffness` |
+| Height / Aspect Ratio | `mRadioDamping` | `mRadioStiffness` |
 
-**Hypothesis** · In a future read-only comparison, track center X, center Y, width and height separately, normalize by display dimensions and use timestamps. Compare portrait and landscape with similar release speeds. An overshooting width with a monotone center path suggests different channels. A fixed easing curve can also simulate bounce. A single video cannot identify a solver, unique stiffness or damping. A compressed button and a returning task should be analyzed separately.
+> **Hook Timing Discovery (`LauncherAnimHook.kt`):** Overriding after `setAnimParamByType` *and* before `initAllAnimations` ensures the `SpringForce` objects read the custom stiffness/damping values before instantiation, whereas patching at the end of `initAllAnimations` is too late for the current launch (**Verified**).
 
-**Unknown** · For RMX3943_17.0.0.110(EX01), neither the resource provider, overlay policy, exact motion solver nor a link from anim_level to these parameters has been verified. Confirm the consumer and resource resolution first.
+### 1.2 `LauncherContentAnimManager` & `AbsAnimation` (Fade / Scale Stiffness)
+- **Class:** `com.oplus.quickstep.anim.LauncherContentAnimManager`
+- **Method:** `getLauncherViewAnimParam(AnimType)` (`private final`, returns `float[]`)
+- **Scaling Chain:** Calls `com.android.quickstep.util.animation.AbsAnimation.getScaledStiffness(float)` on `param[0]`.
+- **Duration-to-Stiffness Formula (Verified in `LauncherAnimHook.kt`):**
+  $$\text{stiffness} = \left(\frac{6283.185}{\text{durationMs}}\right)^2$$
+  Allows converting a desired icon/content fade duration (in ms) into an equivalent spring stiffness passed into `getScaledStiffness()`.
 
-## Interpolation and retargeting
+### 1.3 `MultiDynamicAnimation` & `DynamicAnimation` (Frame-Level Spring Stepping)
+- **Class:** `com.android.quickstep.util.animation.MultiDynamicAnimation` (`doAnimationFrame(long frameTimeMs)`)
+- **AndroidX Base:** `androidx.dynamicanimation.animation.DynamicAnimation` (may be R8-minified to `androidx.dynamicanimation.animation.e` in some builds) (`doAnimationFrame(long)`).
+- **Rate-Control Technique (`FoldHook.java`):** Intercepting `doAnimationFrame(long)` and feeding a scaled virtual timestamp (`nativeStepSpringClock(identityHashCode, realMs, rate)`) adjusts animation speed smoothly across *all* spring animations without distorting physics curves or breaking velocity continuity (**Verified**).
+- **Animator Durations:** Non-spring interpolations in launch sequences use `OplusLauncherAppTransitionValueAnimator` (`getAppLaunchAnimDuration`, `getAppLaunchContentAnimDuration`, `getAppLaunchDepthAnimDuration`) and `com.oplus.quickstep.taskviewremoteanim.common.AppTransitionValueAnimator` (`mAnimator`).
 
-**Verified** · Android [TimeInterpolator, 2026-12-17](https://developer.android.com/reference/android/animation/TimeInterpolator.html) maps elapsed fraction to interpolated fraction. AndroidX [SpringAnimation.animateToFinalPosition, 2026-12-08](https://developer.android.com/reference/androidx/dynamicanimation/animation/SpringAnimation) explicitly handles a moving endpoint between frames when a spring is already running. Both are generic APIs. To distinguish behaviors, compare normalized trajectories for different initial velocities and then introduce a second input mid-flight. The application can reset a timer, change duration, blend curves or use a spring, so this observation alone is insufficient to name the underlying API.
+---
 
-## A published comparison with numerical parameters
+## 2. COUI & Jetpack Compose Spring Primitives
 
-**Verified for third-party defaults only** · [Costben/coui17, n.d.](https://github.com/Costben/coui17) is a Compose Multiplatform fork. Its [navigation guide, n.d.](https://costben.github.io/coui17/guide/coui-nav) documents gesture commit and cancel with a damping ratio of 1 and stiffness 146. Commit takes release velocity with overshoot limiting. A programmatic step instead defaults to a 500 ms tween. Its [highlighted button, n.d.](https://costben.github.io/coui17/components/highlightediconbutton) uses a different parameterization, response 0.3 and damping 1.0. Comparing a response value directly to a stiffness constant would be meaningless without the conversion and time units.
+- In ColorOS application UI (`com.coui` / `COUI-Kit`), motion uses physics helpers (`COUISpring`, `COUISpringAnimation`, `COUIPhysicalAnimationUtil`, `COUIMoveEaseInterpolator`, `OplusBezierInterpolator`) (**Strong evidence** — [github.com/ItosEO/COUI-Kit](https://github.com/ItosEO/COUI-Kit)).
+- Modern COUI spring implementations synchronize frame callbacks (`withFrameNanos`) for 120Hz consistency and bind touch tracking (`COUITouchMotion`, `COUIPressMotion`) to spring equilibrium return (**Strong evidence**).
 
-The [Chinese GridSpringChain guide, n.d.](https://costben.github.io/coui17/zh_CN/components/gridspringchain) splits unconsumed drag into a damped distance and row-dependent displacement, then uses a settling engine on release. A useful future discriminator is to plot row offsets at the same instant. A rigid panel translation leaves row spacing unchanged. A chain can change it. These are reproducible reference ideas for app components, with no evidence that Launcher or Control Center on RMX3943 embeds this library.
+---
+
+## 3. Implications for `RMX3943` Modding
+
+1. **Precision Tuning Without Changing `anim_level`:** Because `CustomRectFSpringAnim` separates X, Y, Width, and Height stiffness/damping, an LSPosed module can make app open/close/interrupt animations feel snappier or bouncier *without* triggering heavy GPU blur (`gaussblur_level`).
+2. **Smooth Global Speed Control:** Scaling timestamps in `MultiDynamicAnimation.doAnimationFrame` preserves spring overshoot/damping physics better than Android Developer Options' linear `animator_duration_scale` (which often causes abrupt cuts on spring-driven transitions).
+3. **Phase 2 Check:** Verify exact class names / R8 obfuscation status of `CustomRectFSpringAnim`, `MultiDynamicAnimation`, and `LauncherContentAnimManager` inside `RMX3943_17.0.0.110`'s `OplusLauncher.apk`.

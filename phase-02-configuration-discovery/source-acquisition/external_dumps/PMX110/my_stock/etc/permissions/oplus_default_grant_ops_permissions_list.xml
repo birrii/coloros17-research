@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<packages>
+	<default-grant-ops-permissions package="com.coloros.filemanager" sha256-cert-digest="64AAFAF1D5BC9155A9E417A849E4F8EDA1D0D1341667C28ED7C443C76F820B9A">
+		<permission name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.heytap.cloud" sha256-cert-digest="ABD92FAAB81EFF0F1B3216F52B289B67D04DC035CDF208288DC334842D376889">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="andes.oplus.documentsreader" sha256-cert-digest="B0A9BBFC05EEE5E7D0A2C97C030586E15BB3301152078F54473BB82DF6D8C818">
+		<permission name="MANAGE_EXTERNAL_STORAGE"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.coloros.backuprestore" sha256-cert-digest="159E6F37C336F2F41272542DBC1DC85721DD567ED4AC68AC13F2E43003CE0DCE">
+		<permission name="android.permission.WRITE_SETTINGS"/>
+		<permission name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.SYSTEM_ALERT_WINDOW"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.opuls.metis" sha256-cert-digest="B0:A9:BB:FC:05:EE:E5:E7:D0:A2:C9:7C:03:05:86:E1:5B:B3:30:11:52:07:8F:54:47:3B:B8:2D:F6:D8:C8:18">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.oplus.contentportal" sha256-cert-digest="15:9E:6F:37:C3:36:F2:F4:12:72:54:2D:BC:1D:C8:57:21:DD:56:7E:D4:AC:68:AC:13:F2:E4:30:03:CE:0D:CE">
+		<permission name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.finshell.wallet" sha256-cert-digest="7F68E808C85FC6F97F63197AAD345A904242145EF4499310F90F8D0653E855BE">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.coloros.assistantscreen" sha256-cert-digest="159e6f37c336f2f41272542dbc1dc85721dd567ed4ac68ac13f2e43003ce0dce">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.nearme.instant.platform" sha256-cert-digest="0E76297AE23CDB91DC06240A42BBE04B438951D68EF6E43E1EA0BDE6C76D4250">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.coloros.smartsidebar" sha256-cert-digest="159E6F37C336F2F41272542DBC1DC85721DD567ED4AC68AC13F2E43003CE0DCE">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.nearme.instant.card" sha256-cert-digest="0E76297AE23CDB91DC06240A42BBE04B438951D68EF6E43E1EA0BDE6C76D4250">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.coloros.digitalwellbeing" sha256-cert-digest="0d927c61971126555e906c88e78663e6a338ab8f9e4e4702fca4abb54b26f911">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.nearme.gamecenter" sha256-cert-digest="84d27678adf5babdc2a65d89dd2a77f08abe16a0b76183324ccaa9b3d648465a">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</default-grant-ops-permissions>
+	<default-grant-ops-permissions package="com.coloros.alarmclock" sha256-cert-digest="64AAFAF1D5BC9155A9E417A849E4F8EDA1D0D1341667C28ED7C443C76F820B9A">
+		<permission name="android.permission.SYSTEM_ALERT_WINDOW"/>
+	</default-grant-ops-permissions>
+</packages>
+<!-- Timestamp 2026-05-20T14:58:46 #1480402 -->

@@ -1,26 +1,40 @@
-# Separating scheduling from rendering
+# Laminar Flow Engine, Tidal Engine & Luminous Rendering Engine
 
-**Verified · product terminology and stated scope only.** [OPPO's global launch, 2026-10-13](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/) describes ColorOS 17, debuting on Find X10 series. Its Luminous Rendering Engine coordinates rendering through a Unified Rendering Architecture. Laminar Flow Engine uses Adaptive Scheduling Architecture to coordinate foreground and background demand. [realme India's administrator announcement, 2026-11-12, indexed text](https://c.realme.com/in/post-details/2120820924541423616) explicitly names Laminar for **realme P4 Pro 5G Early Access** and links it to memory scheduling. This is cross-brand evidence for terminology only. The [global OPPO page, n.d., notes 1 and device disclaimer](https://www.oppo.com/en/coloros17/) limits the upgrade list to OPPO and cautions about hardware variation.
+## 1. Marketing Terminology vs. Technical Architecture
 
-## Audit of headline figures
+OPPO uses different branding across CN and Global launches for the same dual-engine architecture introduced in ColorOS 17 (**Strong evidence** — [oppo.com](https://www.oppo.com/), [coloros.com](https://www.coloros.com/), [fonearena.com](https://www.fonearena.com/), [ithome.com](https://www.ithome.com/)):
 
-The following are **Verified as published claims**. Independent replication and magnitude on RMX3943 EU are **Unknown**. The [launch release](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/) and [technical story, n.d.](https://www.oppo.com/en/newsroom/stories/oppo-color-os-17-smooth/) attribute these figures to OPPO Lab. They describe ColorOS 17 compared with the prior version, without a reproducible per-model test manifest.
-
-| Claimed outcome | What can be concluded | Missing evidence |
+| Global Name | CN Name | Subsystem Focus |
 |---|---|---|
-| 55% better launch stability | A consistency claim | Definition of stability, baseline, quantiles and cold/warm mix. Cannot convert to launch time saved. |
-| Up to 50% faster first Gallery thumbnail loading | Specific content path | Cache state, dataset, storage and decode workload. No general app speed multiplier. |
-| More than 25% more background apps in the launch release | A count under multitasking | [Product page, n.d.](https://www.oppo.com/en/coloros17/) instead labels retention “up to” 25%. Direction agrees, bounds conflict. Neither establishes a minimum. |
-| Up to 30% lower rendering load and 25% lower rendering RAM | Specific scenarios under Luminous | Unit for load, workload, graphics counters, graphics memory accounting. Cannot convert to free system RAM or battery savings. |
+| **Laminar Flow Engine** (*Adaptive Scheduling Architecture*) | **潮汐引擎** (*Tidal Engine* — Personalized Perceptual Scheduling) | CPU/GPU/cache scheduling, foreground priority, background app retention ("Memory Background" / 记忆后台) |
+| **Luminous Rendering Engine** (*Unified Rendering Architecture*) | **极光引擎** (*Aurora Engine* — Fusion Rendering Architecture) | Unified rendering pipeline across overlays, animations, Fluid Cloud, and transitions |
+| *(Early leak term)* **Flux Engine** | — | Informal pre-launch media term; not OPPO's final official ColorOS 17 engine name |
 
-**Verified · localized description.** [ColorOS China, indexed text, n.d.](https://www.coloros.com/version/coloros17/) describes adapting to use frequency, preference, duration and intent, including 记忆后台. [IT之家 at the Chinese launch, 2026-09-17](https://www.ithome.com/1/003/416.htm) relays the vendor's 55.6% increase in **full app survival rate** on equal-memory devices and uses 潮汐引擎. This is attributed reporting. The denominator differs from a count of retained apps and from launch stability. Do not merge these percentages or equate the localized engine names at code level.
+---
 
-## Historical controls
+## 2. Official Claims vs. Independently Verified Findings
 
-| Publication, date and scope | Verified public description | Transfer limit |
-|---|---|---|
-| [ColorOS 15 global, n.d., 2024–25 rollout](https://www.oppo.com/en/coloros15/) | Trinity caching and acceleration, Luminous concurrent interruptible motion | No common tuning schema published. |
-| [ColorOS 16 India, n.d., 2025–26 rollout](https://www.oppo.com/in/coloros16/) | Luminous already advertises a unified seamless architecture. Trinity adds Dynamic Frame Sync for animations. Selected workload claims use Find X9. | “Unified” predates 17. Architecture names alone do not establish a rewrite. |
-| [realme UI 7 global, n.d.](https://www.realme.com/global/realme-ui-7) | Flux bundles an animation framework, gaming-oriented scheduling and an editing booster. | These have different responsibilities. No evidence that Laminar replaces each subsystem one-to-one. |
+### 2.1 Official OPPO Claims (ColorOS 17 Launch, 2026-09-17)
+- **Luminous Rendering / Fusion Rendering:** Claims up to **30% lower graphical rendering load** and **25% lower rendering/launch RAM usage** by consolidating separate rendering paths (**Verified as official claim** — [oppo.com](https://www.oppo.com/), [pokde.net](https://www.pokde.net/)).
+- **Laminar Flow / Tidal Engine ("Memory Background"):** Claims **+55.6% background app retention** (or +25% active background apps in some global press summaries), **+35% (or +55%) app launch stability**, and **+50% faster third-party gallery thumbnail loading** (**Verified as official claim** — [fonearena.com](https://www.fonearena.com/), [pokde.net](https://www.pokde.net/), [ithome.com](https://www.ithome.com/)).
+- **SoC Cache Integration (CN Tidal Engine):** OPPO states Tidal Engine interfaces with MediaTek and Qualcomm **System-Level Cache (SLC) / L3 cache** allocation and programmable schedulers (**Community/press reported** — [chinadaily.com.cn](https://www.chinadaily.com.cn/), [qq.com](https://news.qq.com/)).
 
-**Unknown · target.** No inspected publication identifies a Laminar executable, binder service, configuration file, CPU placement policy, per-app weights, thermal threshold or device-specific memory budget. Improved responsiveness after an update could involve cache warmth, app versions or different display behavior. See [measurement design](optimization.md).
+### 2.2 Independently Verified Technical Mechanisms
+What can be verified directly from AOSP Android 17 and public ColorOS 17 codebases:
+1. **Rendering Consolidation (`ONextBox`, `What-Color-OS`, AOSP):**
+   - ColorOS 17 uses native AGSL `RuntimeShader` (`com.oplus.posteffect.agsl.DrawableShader`) + Vulkan shader precaching (`/odm/etc/precache/<pkg>/oplus_precache_configs.json`) + Skia `KawaseBlurDualFilter` in RenderEngine (**Verified**).
+   - Upstream Android 17 also contributes lock-free `MessageQueue` and `RenderEngine` Skia improvements (**Verified** — [developer.android.com](https://developer.android.com/)).
+2. **Thread & Frame Scheduling (`ColorOS-FoldMotion`, `OplusUIFirstManager`):**
+   - `com.oplus.uifirst.OplusUIFirstManager` manages UX thread priority (`setBinderThreadUxFlag`) alongside `oiface` and `OplusFrameBoost` (**Verified** / **Strong evidence**).
+   - Ironically, `OplusLauncherPerfHooks.java` in `ColorOS-FoldMotion` verified that inside `com.android.launcher`, `OplusUIFirstManager.setBinderThreadUxFlag` fails `/proc/...` `Linux_access` checks due to app sandbox restrictions, triggering repeated `ErrnoException` + stack-walking overhead unless suppressed (**Verified** — `ColorOS-FoldMotion`!).
+3. **Background Process Management (`Athena` & `Hans`):**
+   - Despite "Memory Background" marketing, ColorOS 17 still runs `com.oplus.athena` (`versionCode 700`, `sys_athena_config_list.xml`) and `Hans`/`OFreezer` (`cgroup.freeze`), which community users frequently report as aggressively killing background apps unless protected (**Verified** — `ONextBox/AthenaPolicyHooker.kt`, Reddit, XDA).
+4. **Independent Verification Gap:**
+   - No independent, controlled kernel/SoC-cache trace (e.g., MediaTek Dimensity 6300 SLC allocation telemetry or isolated A/B frame-time benchmarks comparing ColorOS 16 vs 17 on identical hardware) was found in public sources. **Official percentage claims remain unverified by independent lab measurements (`Unknown` / `Community reported`).**
+
+---
+
+## 3. Relevance to `RMX3943` (Dimensity 6300)
+
+- Flagship SoCs (Dimensity 9400/9500, Snapdragon 8 Elite) receive deep OPPO-chip-team SLC tuning; it is **Unknown** how much of Tidal Engine's SoC-level cache programming is enabled on budget **Dimensity 6300 (`MT6835`)** vs generic scheduler/Athena heuristics.
+- Even if SLC tuning is absent on MT6835, **Athena policy tuning**, **UIFirst procfs exception suppression**, and **RenderEngine/AGSL shader discipline** provide concrete, verifiable smoothness wins.

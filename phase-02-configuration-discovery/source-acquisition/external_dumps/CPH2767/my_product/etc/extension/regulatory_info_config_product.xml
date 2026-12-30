@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LegalInfos version="1.0">
+	<MODEL_CPH2771>
+		<MEX fcc_id_number="2ABZ2-OP24879" canada_ic_number="12739A-OP24879" canada_new_style="true" show_canada_model="true" show_hac_rating = "false" show_can_rss = "false"/>
+	</MODEL_CPH2771>
+	<MODEL_CPH2769>
+		<MAS/>
+		<CE r_new_style="true"/>
+		<KSA number="2025-000782" new_style="true"/> 
+	</MODEL_CPH2769>
+	<MODEL_CPH2767>
+		<elabel factory_no="IN-04" region="India" e_new_style="true" origin_new_style="true"/>
+	</MODEL_CPH2767>
+</LegalInfos>

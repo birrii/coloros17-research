@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<boolean name="launch_browser_ok" value="true"/>
+	<boolean name="wake_up_screen" value="true"/>
+	<boolean name="extend_dialog_time" value="true"/>
+	<boolean name="enable_video_background_bool" value="true"/>
+	<string-array name="stk_dialog_duration_string_array" num="2">
+		<item value="launch_browser"/>
+		<item value="60000"/>
+	</string-array>
+	<string name="oplus_carrier_ims_rtp_redun_ortc_url_string">https://rtc-api-cn.heytapmobi.com</string>
+	<boolean name="config_carrier_support_nitz" value="true"/>
+</carrier_config>
+<!-- Timestamp 2024-11-08T09:47:20 #263149 -->

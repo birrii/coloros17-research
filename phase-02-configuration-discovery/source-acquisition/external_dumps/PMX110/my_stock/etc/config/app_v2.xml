@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app version="1.0">
+  <disable pkg="com.magiear.handsfree.assistant" priority="10"/>
+  <disable pkg="com.mediatek.voicecommand" priority="10"/>
+  <disable pkg="com.oplus.aimemory" priority="10"/>
+  <disable pkg="com.oplus.aipaint" priority="10"/>
+  <disable pkg="com.oplus.beaconlink" priority="10" memory="4"/>
+  <disable pkg="com.oplus.omoji" priority="10"/>
+  <disable pkg="com.oplus.rsmcsatellite" priority="10"/>
+  <disable pkg="com.oplus.ttsatellite" priority="10"/>
+</app>

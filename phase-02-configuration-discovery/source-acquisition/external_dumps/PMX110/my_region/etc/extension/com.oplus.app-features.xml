@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.oplus.exserviceui.miniprogram_event_tracking" args="boolean:true"/>
+	<app_feature name="com.oplusos.deepthinker.apptype.host" args="String:classify-app-cn.allawntech.com"/>
+	<app_feature name="com.oplus.tzupdate.timezone_url" args="String:https://weather-api-cn.allawntech.com"/>
+	<app_feature name="com.oplus.deepthinker.domain_name_release" args="String:classify-app-cn.allawntech.com"/>
+	<app_feature name="com.oplus.deepthinker.domain_name_dev" args="String:webdist-dev.wanyol.com"/>
+	<app_feature name="com.android.launcher.REGION_NAME" args="String:CN"/>
+	<app_feature name="com.android.launcher.CN_VERSION"/>
+	<app_feature name="com.oplus.eap.anr_crash.statistics.switch" args="boolean:true"/>
+	<app_feature name="com.oplus.eap.anr_crash.logfile.switch" args="boolean:true"/>
+	<app_feature name="com.oplus.eap.cloud_storage_release_host_v3" args="String:https://ostorage-ocloud-cn.allawntech.com"/>
+	<app_feature name="com.oplus.eap.release_host" args="String:https://moa-upload-cn.allawntech.com"/>
+	<app_feature name="com.oplus.eap.pre_host" args="String:https://moa-uploadpre-cn.allawntech.com"/>
+	<app_feature name="com.oplus.stdsp.stdspa_enabled" args="int:1"/>
+	<app_feature name="com.android.systemui.smartlock_enable"/>
+	<app_feature name="com.android.systemui.puk_code_show"/>
+	<app_feature name="com.android.systemui.nav_back"/>
+	<app_feature name="com.android.systemui.aod_not_exp_theme"/>
+	<app_feature name="com.android.systemui.red_pocket" args="boolean:true"/>
+	<app_feature name="com.android.systemui.after_sale_notice" args="boolean:true"/>
+	<app_feature name="com.android.systemui.usb_service_for_cta" args="boolean:false"/>
+	<app_feature name="com.android.systemui.kgd_ql_wechat_pay"/>
+	<app_feature name="com.android.systemui.support_passpoint"/>
+	<app_feature name="com.android.systemui.cn_signal_ui" args="boolean:true"/>
+	<app_feature name="com.android.systemui.show_private_permission_icon"/>
+	<app_feature name="com.android.systemui.send_developer_mode_notification"/>
+	<app_feature name="com.android.systemui.google_assistant_supported" args="boolean:false"/>
+	<app_feature name="com.android.systemui.alipay_payment_supported" args="boolean:true"/>
+	<app_feature name="com.android.systemui.alipay_scan_supported" args="boolean:true"/>
+	<app_feature name="com.android.systemui.wechatpay_payment_supported" args="boolean:true"/>
+	<app_feature name="com.android.systemui.envelop_supported" args="boolean:true"/>
+	<app_feature name="com.android.systemui.calendar_cn" args="boolean:true"/>
+	<app_feature name="com.android.systemui.nav_bar_searchable_in_setting" args="boolean:false"/>
+	<app_feature name="com.android.systemui.gesture_exclusion_white_list_cn" args="boolean:true"/>
+	<app_feature name="com.android.systemui.nav_bar_more_enabled" args="boolean:false"/>
+	<app_feature name="com.android.systemui.nav_bar_hide_state_show" args="boolean:false"/>
+	<app_feature name="com.android.systemui.nav_bar_gesture_guide_view_exp_version" args="boolean:false"/>
+	<app_feature name="com.android.systemui.nav_bar_white_list_exp" args="boolean:false"/>
+	<app_feature name="com.android.systemui.forbid_sos_button"/>
+	<app_feature name="com.android.systemui.go_to_after_service_in_cn" args="boolean:true"/>
+	<app_feature name="com.android.systemui.small_reply_enabled" args="boolean:true"/>
+	<app_feature name="com.android.systemui.display_cnsv_logo" args="boolean:true"/>
+	<app_feature name="com.android.systemui.wifi_only_hide_disconnected_wifi_icon"/>
+	<app_feature name="com.android.systemui.disable_gms_core_dnd_interception" args="boolean:true"/>
+	<app_feature name="com.android.systemui.support_black_screen" args="boolean:false"/>
+	<app_feature name="com.android.systemui.origin_notification_behavior" args="boolean:true"/>
+	<app_feature name="com.android.systemui.default_nav_state" args="String:sidegesture"/>
+	<app_feature name="com.oplus.cosa.server_url_test_spec" args="String:https://service-cosa.wanyol.com"/>
+	<app_feature name="com.oplus.cosa.server_url_spec" args="String:https://icosa-service-cn.allawntech.com"/>
+	<app_feature name="dft.logkit.ostorage_url" args="String:https://ostorage-ocloud-cn.allawntech.com"/>
+	<app_feature name="dft.logkit.feedback_server_url" args="String:https://ilogkit-service-cn.allawntech.com"/>
+	<app_feature name="com.oplus.wallpapers.online_wallpaper.host" args="String:https://module-dist-cn.allawntech.com"/>
+	<app_feature name="com.oplus.aod.scene_info_enable" args="boolean:true"/>
+	<app_feature name="com.android.phone.simsettings.domestic_demand_region" args="String:CN"/>
+	<app_feature name="com.android.phone.region_cn"/>
+	<app_feature name="com.android.phone.all.client"/>
+	<app_feature name="com.android.phone.simsettings.all.client"/>
+	<app_feature name="com.oplus.wirelesssettings.customize_cast_support"/>
+	<app_feature name="com.android.phone.simsettings.wallet_uri" args="String:wallet://fintech/main/web?from=21_001&amp;event=chongzhi&amp;url=https%3A%2F%2Frecharge.apps.oppomobile.com%2Frecharge-center%2Frecharge%2F%3Ftarget%3D_blank%26from%3D21_001%26event%3Ddoublecard%26mnhm%3Dgoback%26isTranslucentBar%3Dfalse%26k_n_o_a%3D1%26returnToWalletIndex%3Dtrue"/>
+	<app_feature name="com.android.phone.simsettings.wallet_H5_uri" args="String:https://rplatform.finzjr.com/recharge-center/recharge/?from=setting&amp;isTranslucentBar=true&amp;barFadeIn=true"/>
+	<app_feature name="com.android.incallui.region_cn"/>
+	<app_feature name="com.android.server.telecom.region_cn"/>
+	<app_feature name="com.oplus.wirelesssettings.connect_help_address" args="String:https://ocs-cn-south1.heytapcs.com/bluetooth-boot-heytapmobi-com/index.html#/"/>
+	<app_feature name="com.oplus.simsettings.region_cn"/>
+	<app_feature name="com.oplus.wirelesssettings.region_cn"/>
+	<app_feature name="com.oplus.wirelesssettings.wifi_smart_connect"/>
+	<app_feature name="com.oplus.floatassistant.air_view_enable"/>
+	<app_feature name="com.oplus.multiapp.change_tips" args="boolean:false"/>
+	<app_feature name="com.oplus.securitypermission.recommend_enable" args="boolean:true"/>
+	<app_feature name="com.oplus.securitypermission.recommend_url" args="String:https://app-sec-cn.heytapmobi.com/permission/queryservice/recommended/permission"/>
+	<app_feature name="com.oplus.securitypermission.recommend_domain_name" args="String:https://app-sec-cn.heytapmobi.com"/>
+	<app_feature name="com.oplus.securitypermission.recommend_business_id" args="String:recommended-permission"/>
+	<app_feature name="com.oplus.securitypermission.shortcut_enable" args="boolean:true"/>
+	<app_feature name="com.oplus.securitypermission.enable_personal_info_protection" args="boolean:true"/>
+	<app_feature name="com.oplus.camera.soloop_route_url" args="String:https://videoeditor-cn01a.soloop.heytapmobi.com"/>
+	<app_feature name="com.oplus.camera.sticker_base_url" args="String:https://sticker-apps-cn.heytapmobi.com"/>
+	<app_feature name="com.oplus.camera.sticker_test_url" args="String:https://stickerserver.store-test.wanyol.com"/>
+	<app_feature name="com.oplus.camera.skin_detect_test_url" args="String:https://test-skindetect-api.wanyol.com"/>
+	<app_feature name="com.oplus.camera.skin_detect_base_url" args="String:https://skindetect-api-cn.realme.com"/>
+	<app_feature name="com.oplus.camera.skin_detect_3rd_party_url" args="String:https://www.meiyilab.com"/>
+	<app_feature name="com.oplus.camera.skin_detect_3rd_party_privacy_url" args="String:https://openapi.meiyilab.com/privacy/"/>
+	<app_feature name="com.oplus.calculator.rate_address" args="String:https://calculator-api-cn.allawntech.com/"/>
+	<app_feature name="com.oplus.wirelesssettings.vcomm_more" args="String:https://opdwz.cn/QRb2umy"/>
+	<app_feature name="com.android.contacts.phone_show_number_mark"/>
+	<app_feature name="com.android.contacts.support_card_recognize"/>
+	<app_feature name="com.android.mms.phone_show_number_mark"/>
+	<app_feature name="com.oplus.alarmclock.inner_sales_version"/>
+	<app_feature name="com.oplus.ocrscanner.inner_sales_version"/>
+	<app_feature name="com.oplus.ocrservice.inner_sales_version"/>
+	<app_feature name="com.oplus.smartanalysis.rule_server_host" args="String:https://iwisdom.apps.coloros.com"/>
+	<app_feature name="com.redteamobile.roaming.regionmark" args="String:CN"/>
+	<app_feature name="com.oplus.regservice.all_client"/>
+	<app_feature name="com.oplus.regservice.dm_privacy_disable_upload"/>
+	<app_feature name="com.oplus.note.cloud_url_host" args="String:https://i-cn01a.ocloud.heytapmobi.com"/>
+	<app_feature name="com.oplus.note.speech_url_domain" args="String:atot-si-cn.allawntech.com"/>
+	<app_feature name="com.oplus.weather.service.weather_host" args="String:https://weather-server-gl.allawntech.com"/>
+	<app_feature name="com.oplus.weather2.inner_sales_version"/>
+	<app_feature name="com.oplus.weather.service.inner_sales_version"/>
+	<app_feature name="com.oplus.trafficmonitor.wallet_H5_uri" args="String:https://rplatform.finzfin.com/recharge-center/rechargeNew/?homePageType=flow&amp;target=_blank&amp;from=setting&amp;utm_id=findp_20240910145030_7728"/>
+	<app_feature name="com.oplus.trafficmonitor.wallet_uri" args="String:wallet://fintech/main/web?url=https%3A%2F%2Frplatform.finzfin.com%2Frecharge-center%2FrechargeNew%2F%3FhomePageType%3Dflow%26target%3D_blank%26from%3Dsetting%26utm_id%3Dfindp_20240910145030_7728"/>
+	<app_feature name="com.oplus.heysynergy.agreement_url_12.0" args="String:https://connect.oppo.com/zh-CN/agreement"/>
+	<app_feature name="com.oplus.heysynergy.func_brief_url_12.0" args="String:connect.oppo.com"/>
+	<app_feature name="com.oplus.padconnect.QR_url" args="String:https://pc-assistant-cn.allawnfs.com/h5/index.html?param="/>
+	<app_feature name="com.ted.number.crypto_domain" args="String:tel-num-cn.heytapmobi.com"/>
+	<app_feature name="com.oplus.securitypermission.intercept_lockscreen_showsettingui" args="boolean:true"/>
+	<app_feature name="com.oplus.daydreamvideo.region_cn"/>
+	<app_feature name="com.oplus.daydreamvideo.regionmark" args="String:CN"/>
+	<app_feature name="com.oplus.daydreamvideo.cloud_config" args="String:0"/>
+	<app_feature name="com.oplus.daydreamvideo.exit_sale_mode" args="String:https://storemode-cn.coloros.com"/>
+	<app_feature name="com.oplus.daydreamvideo.demo_phone_dau" args="String:https://store-mode-demo.heytapmobi.com"/>
+	<app_feature name="com.oplus.daydreamvideo.rus" args="String:https://rus-service-cn.allawntech.com"/>
+	<app_feature name="com.oplus.daydreamvideo.demo_phone_reg" args="String:https://esa-reg.myoppo.com"/>
+	<app_feature name="com.oplus.daydreamvideo.sau" args="String:https://sau-server-cn.allawntech.com"/>
+	<app_feature name="com.oplus.childrenspace.check_app_base_url" args="String:https://minorspace-api-cn.allawntech.com/minor-space/v1/check-pkg"/>
+	<app_feature name="com.oplus.dcs.storage.url" args="String:https://ostorage-ocloud-cn.allawntech.com"/>
+	<app_feature name="com.oplus.dcs.eap.url" args="String:https://eap-log-cn.allawntech.com"/>
+	<app_feature name="com.oplus.smartsidebar.scene_rules_url" args="String:https://sidebar-apps-cn.allawntech.com"/>
+	<app_feature name="com.oplus.smartsidebar.survey_url" args="String:https://traffic-operation-cn.allawntech.com"/>
+	<app_feature name="com.oplus.compass.altitude_address" args="String:https://weather-server-gl.allawntech.com"/>
+	<app_feature name="com.oplus.securitypermission.recommend_base_url" args="String:https://app-sec-cn.heytapmobi.com/permission/queryservice/recommended/"/>
+	<app_feature name="com.oplus.camera.camera_log_unlock_login_url" args="String:https://login-decrypt-cn.allawntech.com/secrecy/login_authorization_oaep"/>
+	<app_feature name="com.oplus.camera.camera_log_unlock_login_url.public.key" args="String:MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsNYxEj4aGKpdp+Zy1MX4mGsR3hrpFScRjTKR5KyNrivHJJZyWPXgcbhIm3C/3bNqM1VF5T3fxyWo/aCRT/mFSB08YrMdS/bYab3Kio5ihmAeau8hc8zokSsPuFE81ZLVIvRzTe+qj6Qso+KvVDW/B5iBQx363MOnvZoEPjFU1JaVXOcx8usrGLs87cb6nbgTf0LFqxEv+NYC3IFZ+3xJ6zakZr1Q8pl53Z2RiJasJ0C8uRPSlWxEWQwLP13OdfbQ4/nrfI9v0nwjjVEajjSt7886Rvda9XjD1vmiFUXY/KVmRI87gp0/D6OJHsPXVY/7e/cn3C+Y2SEjBYLIsL6puwIDAQAB"/>
+	<app_feature name="com.oplus.omoji.domain" args="String:https://omoji-apps-cn.allawntech.com"/>
+	<app_feature name="com.oplus.satellite.package_activation_link" args="String:https://rplatform.finzfin.com/recharge-center/chinatelecom/satellitephone/?utm_id=findp_20240119143651_6176&amp;from=setting&amp;target=_blank"/>
+	<app_feature name="com.android.phone.need_aggregation_network_lists_dynamic"/>
+	<app_feature name="com.oplus.battery.one_key_power_save" args="boolean:false"/>
+	<app_feature name="com.oplus.battery.enable_hidden_api_collect" args="boolean:true"/>
+	<app_feature name="com.oplus.battery.support_abnormal" args="boolean:true"/>
+	<app_feature name="com.oplus.cosa.pdt_server_url" args="String:icosa-service-cn-01.allawntech.com"/>
+	<app_feature name="com.oplus.omoji.thirdparty.policy" args="String:https://www.faceunity.com/policy.html"/>
+	<app_feature name="com.oplus.omoji.thirdparty.domain" args="String:https://www.faceunity.com"/>
+	<app_feature name="com.oplusos.deepthinker.apptype.cert_version" args="long:1717395920996"/>
+	<app_feature name="com.oplusos.deepthinker.apptype.public_key" args="String:MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAELU/RTbt3SQ2zt74elDfIvV3TT0Q+8MWZd7oZH/gFlvgnFM/57ki6iUPz/NrznrpozmXAx4h08S+cvzlBIQ8gmg=="/>
+	<app_feature name="com.oplus.cosa.rm_server_url" args="String:icosa-service-cn-03.allawntech.com"/>
+	<app_feature name="com.oplus.cosa.lmt_server_url" args="String:icosa-service-cn-02.allawntech.com"/>
+	<app_feature name="oplus.software.radio.andesbrain_cloud_sync_url_test" args="String:https://andesbrain-ai-cn.wanyol.com/andesbrain/model/fetch"/>
+	<app_feature name="oplus.software.radio.andesbrain_cloud_sync_url" args="String:https://andesbrain-ai-cn.heytapmobi.com/andesbrain/model/fetch"/>
+	<app_feature name="oplus.software.radio.concert_cloud_data_support" args="String:1"/>
+	<app_feature name="com.oplus.aiunit.tools.transmit">
+		<StringList args="CHANNEL_CONFIG_TYPE_KEY:1"/>
+		<StringList args="STORAGE_CLOUD_VENDOR_TYPE:1"/>
+		<StringList args="KMS_PUBLIC_KEY:MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxsrG75If1ysuGmfLfUX660EZxxSyh/EnTuA+OZX6a09sdU6A5mbBbZ8Ir0C8IUhsSZ+XzDYzFde5FMSlelKhKW560zdKCidefGd7YofPsNkpzHIpFFKF4iXSUomk+0eBTkZi8Z9Eaa7Jol1TKLXH+/V+KrcizHT/RqBoSYtx0Xqie274K4bmxv65dV2jvzo24xSLXYyNYFAtPed7BJDA6UyBRds7w2uEeZts73RN0qNHYNBOTJ8I1NqbAshtX6YD0BLDvPyoGU9uCRs4ZUpLTp+G1jK6KRg0emtsdfygjTiwPQbOrB0s6tDGFntgy43z1lIg1yG/FZNb855vTER0/wIDAQAB"/>
+		<StringList args="END_POINT:https://ocs-cn-north1.heytapcs.com"/>
+		<StringList args="REGION:cn-north-1"/>
+		<StringList args="STORAGE_CLOUD_VENDOR_TYPE_DISASTER_RECOVERY:5"/>
+		<StringList args="KMS_PUBLIC_KEY_DISASTER_RECOVERY:MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxsrG75If1ysuGmfLfUX660EZxxSyh/EnTuA+OZX6a09sdU6A5mbBbZ8Ir0C8IUhsSZ+XzDYzFde5FMSlelKhKW560zdKCidefGd7YofPsNkpzHIpFFKF4iXSUomk+0eBTkZi8Z9Eaa7Jol1TKLXH+/V+KrcizHT/RqBoSYtx0Xqie274K4bmxv65dV2jvzo24xSLXYyNYFAtPed7BJDA6UyBRds7w2uEeZts73RN0qNHYNBOTJ8I1NqbAshtX6YD0BLDvPyoGU9uCRs4ZUpLTp+G1jK6KRg0emtsdfygjTiwPQbOrB0s6tDGFntgy43z1lIg1yG/FZNb855vTER0/wIDAQAB"/>
+		<StringList args="END_POINT_DISASTER_RECOVERY:https://oss-cn-beijing.aliyuncs.com"/>
+		<StringList args="REGION_DISASTER_RECOVERY:oss-cn-beijing"/>
+	</app_feature>
+	<app_feature name="com.oplus.uxdesign.uxicon.host" args="String:https://module-dist-cn.allawntech.com"/>
+	<app_feature name="com.android.settings.ai_settings_search_config">
+		<StringList args="https://setup-server-cn.allawntech.com"/>
+		<StringList args="fAhjvBeuNf8rg8Lk9J6E"/>
+	</app_feature>
+	<app_feature name="com.heytap.ocsp.client.captcha_url" args="String:https://captcha-sec.heytapmobi.com"/>
+	<app_feature name="com.heytap.ocsp.client.host_url_test" args="String:https://crowd-service-cn-test.wanyol.com/"/>
+	<app_feature name="com.heytap.ocsp.client.host_url" args="String:https://crowd-service-cn.allawntech.com/"/>
+	<app_feature name="com.heytap.ocsp.client.h5_url_test" args="String:https://zhongbao-h5-test.wanyol.com/#/"/>
+	<app_feature name="com.heytap.ocsp.client.h5_url" args="String:https://zhongbao-h5.heytap.com/#/"/>
+	<app_feature name="com.oplus.note.ai_privacy_policy_url_domain" args="String:https://aitool-infer-cn.heytapmobi.com/aiwriter-protocol/privacy"/>
+	<app_feature name="com.oplus.aiwriter.main_host_address" args="String:aitool-infer-cn.heytapmobi.com"/>
+	<app_feature name="andes.oplus.documentsreader.ai_privacy_policy_url_domain" args="String:https://aitool-infer-cn.heytapmobi.com"/>
+	<app_feature name="com.oplus.euicc.decryption_server_url" args="String:https://icota.coloros.com/"/>
+	<app_feature name="com.heytap.ocsp.client.oplus_support_url_test" args="String:https://dfs-server-test.wanyol.com/"/>
+	<app_feature name="com.oplus.aipaint.area" args="String:CN"/>
+	<app_feature name="com.android.incallui.cmcc_mobile_video"/>
+	<app_feature name="com.coloros.activation.server_url" args="String:https://esa-reg.myoppo.com"/>
+	<app_feature name="com.coloros.activation.pub_key" args="String:MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAED27/Lq73LDiJUbUr/omFFHKCx3TnTJqFe0HcyVhHp1qZjxq+sF1bJTx2B6z3KZamqi6jiraEgaANwowPwWyW8g=="/>
+	<app_feature name="com.coloros.activation.pub_key_version" args="String:1634105709344"/>
+	<app_feature name="com.heytap.ocsp.client.host_url_dev" args="String:https://crowd-service-cn-dev.wanyol.com/"/>
+	<app_feature name="com.oplus.wallpapers.image_to_text.host" args="String:https://odin-inference-cn.allawntech.com"/>
+	<app_feature name="com.android.settings.new_settings_upload_url" args="String:https://aisearch-setting-cn.heytapmobi.com"/>
+	<app_feature name="com.oplus.subsys.intent_switch_enable" args="int:0"/>
+</extend_features>
+<!-- Timestamp 2026-06-16T21:13:30 #1521846 -->

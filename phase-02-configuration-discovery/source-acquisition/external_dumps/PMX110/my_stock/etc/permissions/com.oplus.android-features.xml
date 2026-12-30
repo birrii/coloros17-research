@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<permissions>
+	<feature name="oplus.software.support_gp.brand_oppo"/>
+	<feature name="oplus.software.support_gp.region_domestic"/>
+	<feature name="oplus.software.support_gp.product_full"/>
+	<feature name="oplus.software.support_gp.type_phone"/>
+	<feature name="oplus.software.permission.direction_sensor"/>
+	<feature name="com.oplus.software.children_space_google_play_exp"/>
+	<feature name="com.oplus.software.children_space_google_play_gdpr"/>
+	<feature name="oplus.software.gallery.olive"/>
+	<feature name="android.hardware.biometrics.face"/>
+	<feature name="android.software.credentials"/>
+	<feature name="android.hardware.fingerprint"/>
+	<feature name="oplus.obrain.support"/>
+</permissions>
+<!-- Timestamp 2026-05-22T10:39:38 #1477242 -->

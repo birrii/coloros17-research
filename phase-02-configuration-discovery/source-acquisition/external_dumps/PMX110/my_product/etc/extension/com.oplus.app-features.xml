@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="pre.open.camera.from.launcher"/>
+	<app_feature name="oplus.power.wirelesschgwhenwired.support"/>
+	<app_feature name="os.charge.settings.wirelesscharge.support"/>
+	<app_feature name="os.charge.settings.wirelesscharging.power" args="int:50"/>
+	<app_feature name="oplus.power.onwirelesscharger.support"/>
+	<app_feature name="os.charge.settings.wirelesschargingcoil.position" args="float:0.451"/>
+	<app_feature name="com.oplus.cast.audio_capture_use_audio_policy" args="int:1"/>
+	<app_feature name="com.oplus.systemui.panoramic_aod.enable" args="boolean:true"/>
+	<app_feature name="com.oplus.battery.life.mode.notificate" args="int:1"/>
+	<app_feature name="com.oplus.fullscene_plc_charge.support" args="boolean:true"/>
+	<app_feature name="os.charge.settings.batterysettings.batteryhealth"/>
+	<app_feature name="oplus_skip_remove_recent_task">
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity0"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity1"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity2"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity3"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity4"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity5"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity6"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity7"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity8"/>
+		<StringList args="com.newcall.miniappimpl.ui.MiniAppActivity9"/>
+	</app_feature>
+	<app_feature name="oplus_disallow_run_apps">
+		<StringList args="com.cmcc.dcservice"/>
+		<StringList args="com.newcall"/>
+	</app_feature>
+	<app_feature name="com.oplus.mediaturbo.transcoding" args="boolean:true"/>
+	<app_feature name="com.oplus.mediaturbo.tencent_meeting" args="boolean:true"/>
+	<app_feature name="com.aiunit.aon.bias" args="float:2.5"/>
+	<app_feature name="com.aiunit.aon.blink_scale" args="float:1"/>
+	<app_feature name="com.aiunit.aon.focal_length" args="float:166"/>
+	<app_feature name="com.aiunit.aon.is_cpu_support_only" args="boolean:true"/>
+	<app_feature name="com.aiunit.aon.fov_factor" args="float:0.75"/>
+	<app_feature name="com.oplus.cast.unlimit_refresh_rate" args="int:1"/>
+	<app_feature name="com.oplus.wallpapers.3d_wallpaper" args="boolean:true"/>
+	<app_feature name="com.oplus.regservice.cpu_model" args="String:MT6995"/>
+	<app_feature name="com.oplus.aiwriter.input_entrance_enabled" args="boolean:true"/>
+	<app_feature name="com.oplus.mediaturbo.window_mode_notify" args="boolean:true"/>
+	<app_feature name="oplus.memory.snapshot_scale" args="String:8-0.7|12-0.7|16-0.7"/>
+	<app_feature name="com.android.settings.network_access_permission"/>
+	<app_feature name="com.oplus.persona.card_datamining_support" args="boolean:true"/>
+	<app_feature name="com.android.settings.resolution_auto"/>
+	<app_feature name="oplus.hardware.display.bright_protect_eyes" args="boolean:true"/>
+	<app_feature name="com.android.systemui.show_gesture_bar_by_ota" args="boolean:true"/>
+</extend_features>
+<!-- Timestamp 2026-09-16T00:48:17 #3a97c796-dd59-4fe8-90ac-7a4a2a855e1a -->

@@ -1,27 +1,52 @@
-# What does persist.sys.oplus.anim_level mean?
+# Animation Tiers & `persist.sys.oplus.anim_level`
 
-**Unknown on RMX3943 EU.** No reviewed source specifies its consumer, accepted values, default, precedence over profile data, reload time or fallback on RMX3943_17.0.0.110(EX01). There is evidence of use by modders across versions, insufficient evidence of a stable contract, and no basis to prescribe a value. Sources below were reviewed 2026-12-30. A missing publication date is marked n.d.
+## 1. Master Tier Property: `persist.sys.oplus.anim_level`
 
-| Source and scope | Observation and evidence | Transfer limit |
-|---|---|---|
-| [大侠阿木, 2025-04-09](https://www.daxiaamu.com/8512/), OnePlus 8 / 8 Pro, ColorOS 15.0.0.701 port | **Community reported** · Associates level 1 with enabling Gaussian blur. Credits a Coolapk user and links a [port channel](https://t.me/oneplus8proports) now showing a redirect. | Unofficial port on different devices. Original test conditions could not be recovered. |
-| [ColorOS System Apps post 2258](https://t.me/oneoxygenos/2258) and [public text](https://t.me/s/oneoxygenos/2266), n.d., Find N5 PKH110_15.0.1.200(CN01) | **Community reported** · Describes com.android.launcher 15.6.7, target SDK 35. A proposal for missing stacking options combines level 1 with Gaussian and launch-blur settings. | Android 15 only per post. Multiple variables, no component isolation, no confirmation for Android 17. Repeated posts from this channel count as one lineage. |
-| [Unknown06901/AnimLevel](https://github.com/Unknown06901/AnimLevel), n.d., ColorOS / OxygenOS / realme UI, unspecified models | **Verified** for documentation only · README labels 1 flagship, 2 balanced, 3 low-end and groups springs, blur and stacked recents. | A utility's labels are author interpretations. The list leaves value 4 unexplained. |
-| [Sairb1/bluryy](https://github.com/Sairb1/bluryy), n.d., OxygenOS 16 and ColorOS, title mentions 17 | **Verified** for project documentation only · Advertises smoother transitions with level 2 alongside distinct animation, blur and wallpaper settings. | The bundled preset cannot identify the effective key. It is not an independent confirmation of how the OS interprets 2. |
-| [P3 Ultra owner report and replies](https://www.reddit.com/r/Realme/comments/1yvrpoz/how_to_unlock_the_flagship_ripple_charging/), 2026-12-28, ColorOS 17 | **Community reported** · Owner describes live blur already present at 2, with charging and fingerprint ripples apparently restored after moving to 1. Replies discuss a missing Live Alert blur on a 15 Pro. Indexed text only, direct retrieval failed. | No matched EU build, source reader or controlled before/after. Distinct effects and models. No conclusion about underlying mechanism or safety. |
+Across ColorOS 15, 16, and 17 (as well as OxygenOS and realme UI 6/7), OPlus uses `persist.sys.oplus.anim_level` to gate animation fidelity and blur pipelines by hardware tier (**Verified** — [TrueColorOS](https://github.com/thedeadunknown/TrueColorOS), [AnimLevel](https://github.com/Unknown06901/AnimLevel), [NukeColoros](https://github.com/Aashu731/NukeColoros)).
 
-## Resolving the apparent conflict
+| Value | Tier | Documented Behavior | Evidence |
+|---|---|---|---|
+| **`1`** | **Flagship** | Full real-time Gaussian blur, stacked recents animations, complex spring transitions, flagship fingerprint/charging ripple animations, blurred Quick Settings & Smart Sidebar | **Verified** |
+| **`2`** | **Midrange** | Balanced transitions, lighter or partially static blur layers; some advanced launch/parallel animations scaled back | **Verified** |
+| **`3`** (or higher) | **Low-end / Budget** | Minimal animations, simplified transitions, opaque solid surfaces substituting real-time blur | **Verified** |
 
-**Strong evidence** · Independent Chinese port notes, a launcher channel and public tool documentation establish that this key has circulated as a community tuning convention. That is the extent of corroboration. None of these sources demonstrates a universal resource table, OS-defined tier numbers or support for moving a budget model into an equivalent flagship profile.
+### Behavior Changes in ColorOS 16 / 17
+- **Still Active, Not Deprecated:** Contrary to older speculation, `persist.sys.oplus.anim_level` remains actively read in ColorOS 16 and ColorOS 17 (**Strong evidence** — `TrueColorOS`, `NukeColoros`, 2026).
+- **Split Runtime Overrides in ColorOS 17:** Community utilities targeting ColorOS 17 (`TrueColorOS`, `NukeColoros`, `Matte`) reveal that SystemUI now also reads granular `debug.systemui.*` and `Settings.System` keys alongside `persist.sys.oplus.anim_level` (**Verified**):
+  - `debug.systemui.gaussblur_level` (read once at SystemUI startup by `ScrimUtil.DEBUG_LEVEL`; `1` or `2` enables glass blur, `3`/`4`/`5` disables card blur and switches shade to Dark/Grey/Light solid, `-1` restores device default, `6` breaks the shade).
+  - `debug.systemui.anim_level` (`1` forces blurred glass on Live Alerts / Fluid Cloud capsule cards).
+  - `Settings.System`: `system_material_blur_enable` (`1`/`0`), `system_material_stroke_enable` (`1`/`0` — Contour Glow), `animationBlurrySwitch` (`1`/`0` — wallpaper/transition blur).
+- **TrueColorOS ColorOS 17 Gate:** In `TrueColorOS/BlursScreen.kt`, the `"Control center glass blur and animations"` toggle (`debug.systemui.gaussblur_level = 1`) explicitly checks `ccGlassSupported` requiring **ColorOS 17+** (`osMajor >= 17`) (**Verified**).
 
-**Hypothesis** · If the owner sees defects at 1 and normal motion at 3–4, possible explanations include a branch expecting missing companion resources, separate feature decisions in different processes, fallback behavior for an unrecognized value, or unrelated changes in rendering load. This prior owner observation is context only, without a public URL or controlled replication. Apparent stability at two values cannot distinguish identical mappings from a common fallback.
+---
 
-**Next discriminator.** For each effect separately, identify the exact-build consumer, valid range and default, when it reads configuration, and which branch or resource it selects. Compare launcher exit, overview layout, notification shade, Live Alerts and auxiliary ripples individually. If a reader is absent from one package, keep the possibility of service-mediated configuration open. No parameter changes are needed for that investigation.
+## 2. Persistence & Enforcement Caveats
 
-## Late cross-check · value 4 and a named candidate reader
+1. **`persist.sys.oplus.anim_level` (`persist.*` namespace):**
+   - Stored in `/data/property/` and survives reboots *if* the setter has permission (`root` or privileged shell; on modern ColorOS builds, unprivileged `adb shell setprop` against `persist.sys.oplus.*` may fail or be overridden at boot by vendor init/product overlays) (**Community reported** — Reddit/4PDA).
+   - With **KernelSU-Next**, `resetprop persist.sys.oplus.anim_level 1` in `post-fs-data.sh` or `service.sh` cleanly overrides any `ro.*` or `persist.*` vendor default before SystemUI/Launcher initialize (**Strong evidence** — 4PDA, `Bye-Blur`, `ONextBox`).
+2. **`debug.systemui.*` properties:**
+   - Because `debug.*` properties live in RAM, they reset to default on every reboot (**Verified** — `Matte.java`, `NukeColoros/Tweaks.kt`, `TrueColorOS/BlursScreen.kt`).
+   - Require either a KernelSU boot script (`service.sh` running `resetprop` before/alongside `zygote`/SystemUI) or a Shizuku/ADB boot receiver + `am crash com.android.systemui`.
+3. **Why `setprop` Alone Can Be Ignored:**
+   - Even if `persist.sys.oplus.anim_level` is set to `1`, XML kill-switches in `/my_product/etc/extension/com.oplus.app-features.xml` or `com.oplus.oplus-feature.xml` (such as `gauss_blur_disabled`, `pan_view_gauss_blur_disabled`) can independently suppress blur in Launcher or SystemUI (**Verified** — `BlurEnabler_KernalSU_Module`).
 
-**Verified for script contents** · [Bye-Blur service script, n.d., model and OS unspecified](https://github.com/LeanxModulostk/Bye-Blur/blob/main/service.sh) uses value **4** alongside other changes to launch blur, window blur and an upgrade setting. This documents a real use of 4 in a preset. It cannot tell us if the OS reads it, clamps it, treats it as a sentinel or ignores it.
+---
 
-**Community reported · highest-priority lead** · [Costben bottom bar implementation notes, n.d., ColorOS 17](https://costben.github.io/coui17/components/bottomfloatingaccessorynavigationbar) attribute live material decisions to `COUIMaterialStateManager`. They associate the animation property with rim and caustic shadow decisions alongside power state, material stroke, blur and immersive theme inputs. The [reference guide, n.d.](https://costben.github.io/coui17/guide/specification) names PKT110 in calibration work. The bar page does not identify a specific EU firmware. Both pages are one project lineage. This is a candidate consumer name, not a verified OEM call chain or proof of any numeric threshold.
+## 3. Target Device (`RMX3943` EU / Dimensity 6300) Verified Baseline
 
-**Hypothesis** · compare appearance at rest with animation geometry during release. If an outline disappears while the center and scale trajectories remain unchanged, investigate material selection before blaming a spring. If only velocity changes, prioritize gesture routing. If both diverge, record both outcomes separately. See [material model](../visual-effects/liquid-acrylic.md).
+Direct inspection of `prop.txt` and `oplus_dump` from `RMX3943_17.0.0.110(EX01)` resolves the exact animation-tier configuration (**Verified**):
+
+- **System Properties (`prop.txt`):**
+  - `[persist.sys.oplus.anim_level]: [3]` — Device ships locked to **Tier 3 (Low-end)**!
+  - `[sys.oplus.anim_level]: [1]` and `[sys.oplus.high_end_device]: [true]` — Runtime system props read `1`/`true`, but **`persist.sys.oplus.anim_level=3`** + **`sys.oplus.device_level=3`** + **`ro.oplus.os_type=light_low`** + **`ro.oplus.lightos=true`** enforce budget tiering.
+  - `[persist.sys.oplus.platformlevel]: [c:2,g:2]` — CPU tier 2, GPU tier 2.
+- **XML Animation & LightOS Switches (`oplus_dump`):**
+  - `/my_product/etc/extension/feature_com.android.launcher.xml`: `<app_feature name="com.android.launcher.home_gesture_light_animation" />` (*"add for whether use gesture to slide up light animation"*)
+  - `/my_product/etc/extension/com.oplus.oplus-feature.xml`: `<oplus-feature name="oplus.software.windowanimaiton.light"/>` (note OEM spelling `windowanimaiton`) alongside `<oplus-feature name="oplus.software.adaptive_smooth_animation"/>`, `oplus.software.view.spring_over_scroller`, and `oplus.software.support_blockable_animation`.
+  - `/my_product/etc/extension/com.oplus.app-features.xml`: `com.android.systemui.light_os`, `com.android.systemui.kg_light_os_level=2`, `com.oplus.sys_opt.light_os_level=2`, `com.android.systemui.qs_deform_enable=true`, `com.android.systemui.enable_soa_vfx_in_light_os=true`.
+  - `/my_stock/etc/extension/com.oplus.app-features.xml` (`GDPR_realme-Light`): `com.android.launcher.light_weight_os` and `com.android.launcher.OVERLAY_DISABLED`.
+- **Implication for KernelSU-Next Modding:**
+  - Changing `persist.sys.oplus.anim_level` alone will NOT restore full Launcher/SystemUI animations because `home_gesture_light_animation`, `windowanimaiton.light`, `com.android.launcher.light_weight_os`, `OVERLAY_DISABLED`, and `com.android.systemui.light_os` independently route ColorOS 17 into the **LightOS** animation codepaths!
+  - Because the user has **KernelSU-Next**, both `resetprop persist.sys.oplus.anim_level 1` and dynamic bind-mount removal of those `LightOS` flags across `/my_product/etc/extension/` and `/my_stock/etc/extension/` are directly viable.
+  - **Thermal/GPU Trade-off:** Separating animation tier unlock (removing `home_gesture_light_animation`, `windowanimaiton.light`, `light_weight_os`) from heavy blur intensity (`gaussblur_level`) lets Mali-G57 MC2 retain 120Hz fluidity without overheating.

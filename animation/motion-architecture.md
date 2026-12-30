@@ -1,27 +1,41 @@
-# Motion architecture and the limits of product claims
+# Motion Architecture — ColorOS 17 Animation System
 
-**Decision for RMX3943 EU.** Investigate task transitions, local feedback and visual composition as separate systems. The public design progression describes increasingly broad continuity. It does not expose a single OPlus animation engine API, a stable vendor class map or a numeric setting controlling all three.
+## 1. Evolution: ColorOS 15 → 16 → 17
 
-## Published changes
+| Version | Core Animation Engine | Architectural Change | Evidence |
+|---|---|---|---|
+| **ColorOS 15** | Aurora Engine (极光引擎) v1 | Introduced parallel drawing framework (`Parallel Drawing`) to replace serial Android view drawing, enabling interruptible concurrent app-launch/exit animations. | **Strong evidence** ([coloros.com](https://www.coloros.com/), [csdn.net](https://www.csdn.net/)) |
+| **ColorOS 16** | Aurora Engine v2 ("Seamless Architecture") + Star Compiler | Full-scene seamless expansion/collapse ("where it comes from, where it goes") across Launcher, Quickstep, and select 3rd-party apps; `ZuyqaWindowTilt` / `ZuyqaAnimationTuning` added in later builds (`16.6.20`+). | **Strong evidence** ([oppo.com](https://www.oppo.com/), [What-Color-OS](https://github.com/AYwlilwYA/What-Color-OS)) |
+| **ColorOS 17** | **Living Flow Design** + **Luminous Rendering Engine** / **Aurora Engine (Fusion Rendering)** | Moves orchestration from the *drawing layer* down into the **system rendering/compositor layer** (*Fusion / Unified Rendering Architecture*), adding *Fluid Motion*, *Flexible Feedback* (elastic UI deformation), and unified Fluid Cloud/lockscreen-to-desktop morphing. | **Strong evidence** ([oppo.com](https://www.oppo.com/), [coloros.com](https://www.coloros.com/), [ithome.com](https://www.ithome.com/)) |
 
-Each **Verified** label here covers what the manufacturer documents. It does not independently validate latency, implementation or coverage on the realme 14x.
+> **Terminology Note:** Global OPPO materials refer to **Living Flow Design** and **Luminous Rendering Engine** / **Laminar Flow Engine**, while Chinese ColorOS 17 documentation uses **流体设计** (Fluid Design), **极光引擎 · 融合渲染架构** (Aurora Engine Fusion Rendering), and **潮汐引擎** (Tidal Engine). Also note: "Quantum Animation Engine" (量子动画引擎) is **vivo OriginOS**, not ColorOS (**Verified** — [coloros.com](https://www.coloros.com/)).
 
-| Release and original source | Verified product description | Boundary for the target |
-|---|---|---|
-| [ColorOS 15, Find X8 series](https://www.oppo.com/en/newsroom/stories/oppo-coloros-15-launch-smooth/), n.d. | OPPO attributes simultaneous animation and combining rendering tasks to Luminous Rendering Engine. Rebound is described for volume, icon dragging and shade pull-down. | Elastic feedback predates 17. The rendering engine name alone does not identify the thread or compositing path. |
-| [ColorOS 16, Find X9 series announcement](https://www.oppo.com/en/newsroom/press/coloros-16-upcoming-global-unveil/), 2025-10-15 | Seamless Animation expands the emphasis to entering and exiting from Home, app drawer and search, gesture switching and widgets. OPPO describes native-app transitions anchored to the touch point. | Different entry points deserve separate tests. No proof of identical handling in third-party apps. |
-| [realme UI 7.0 global](https://www.realme.com/global/realme-ui-7), n.d., models unspecified | Flux Engine is associated with parallel and interruptible effects. Footnote 3 qualifies laboratory results by software, hardware and use conditions. | Shared vocabulary cannot establish shared code or a compatible tier table. |
-| [ColorOS 17 global, Find X10 series debut](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/), 2026-10-13 | Living Flow Design groups Luminous Effect (lighting and translucency), Fluid Motion (transformation between states) and Flexible Feedback (button and toolbar compression, stretch and rebound). OPPO includes app transitions and Fluid Cloud in the experience. | This is evidence for behavior categories. Solver coefficients, frame deadlines, resource names and the EU budget-device subset remain **Unknown**. |
+---
 
-## Working architecture map
+## 2. Core Motion Components (Verified in Source)
 
-**Hypothesis** · Use the following divisions for analysis. The linked references verify Android examples, with no binary equivalence assumed for this phone.
+### 2.1 Launcher & Quickstep Motion Stack (`com.android.launcher`)
+Inspected directly in `What-Color-OS` (`LauncherAnimHook.kt`), `ColorOS-FoldMotion` (`FoldHook.java`, `ParallelLaunchUnlocker.java`), and `ColorOS17HomeToolkit` (`LauncherSymbols.java`):
 
-1. **Selection.** A launch origin, current task, velocity and cancel state can influence destination. [Gesture transitions](gesture-transitions.md) lists concrete AOSP decision points.
-2. **Trajectory.** Position and size may have different tuning. The upstream [spring implementation](spring-physics.md) exposes a resource-based path worth checking before investigating any global setting.
-3. **Interruption.** A moving target, an accepted Shell merge and an independent button response can all look like instant adaptation. Diagnose first whether a second action changes the destination, the motion of the existing window, or only a local control.
-4. **Composition.** Log background treatment, light response and corner clipping independently from geometry. A frame can show the correct trajectory with a missing visual treatment. [Community evidence](animation-tiers.md) is mixed on whether effects are coupled.
+- **Window / Icon Spring Transitions:** `com.android.quickstep.util.animation.CustomRectFSpringAnim` drives 4-axis spring physics (`CenterX`, `RectY`, `Width`, `Radio`/Height) keyed by `AnimType`.
+- **Content Fade & Scale:** `com.oplus.quickstep.anim.LauncherContentAnimManager` (`getLauncherViewAnimParam(AnimType)`) coordinates background/icon fade stiffness via `AbsAnimation.getScaledStiffness(float)`.
+- **Multi-Property Spring Runner:** `com.android.quickstep.util.animation.MultiDynamicAnimation` (`doAnimationFrame(long)`) and AndroidX `DynamicAnimation` step spring physics frame-by-frame.
+- **ValueAnimator Wrappers:** `com.android.launcher3.OplusLauncherAppTransitionValueAnimator` (`getAppLaunchAnimDuration`, `getAppLaunchContentAnimDuration`, `getAppLaunchDepthAnimDuration`) and `com.oplus.quickstep.taskviewremoteanim.common.AppTransitionValueAnimator`.
+- **Surface Transform & Clipping:** `com.android.quickstep.util.animation.RectTransformHelper`, `IconLayerUpdater` (`mIsOpenTypeAnim`), `OplusClipIconView`, and `OplusDepthController` (wallpaper zoom-out via `syncSurfaceTransaction` / `setZoomOut`).
+- **Parallel App Launch:** `RemoteToRecentsTransitionHelper` and `MultiOpenPreStartHelper` enforce concurrent app-launch limits (by default capped at ~2 parallel launches on stock; `ColorOS-FoldMotion` patches a 16-slot `MultiOpenGate` + 16-slot `IconSurfacePool` + ref-counted `LAYER_TYPE_HARDWARE`).
 
-## Search record · 2026-12-30
+### 2.2 Elastic UI & Flexible Feedback
+- **Marketing & User-Facing Behavior:** Buttons, toggles, search bars, and notification/Control Center cards deform (stretch, compress, rebound) proportionally to touch/swipe velocity, coupled with linear-motor haptics (**Strong evidence** — [coloros.com](https://www.coloros.com/), [ithome.com](https://www.ithome.com/)).
+- **SystemUI / Lockscreen Transitions:** `com.oplus.systemui.keyguard.anim.transition.OplusMultiLayerBlurManager.applyBlur` and `VariUIEngine` (`com.oplus.uiengine`) coordinate lockscreen-to-desktop blur and clock continuity (**Verified** — `ONextBox`, `ThemeEnhancer`).
+- **Known Community Gaps in ColorOS 17:** Coolapk/Chinese early reviewers report that while flagship lockscreen-to-home and control center transitions are fluid, some secondary sub-menus and cloned apps (`com.oplus.multiapp`) still exhibit abrupt cuts (**Community reported** — [sohu.com](https://www.sohu.com/)).
 
-English searches covered OPPO launch materials, realme UI 7.0, Launcher3, Shell, AndroidX, GitHub and model-specific community reports. Chinese queries included “ColorOS 17 动画 分级 低端机” and “动效 流体 阻尼”. The [Bilibili discussion by STRAY_洋葱, 2026-09-17](https://www.bilibili.com/video/BV1mneK6QEQ2) surfaced descriptive metadata only, so no frame-level or implementation claim was attributed to the video. A direct Coolapk search did not resolve the port author's original notes. Russian “anim_level realme анимации” with a 4PDA filter and Vietnamese “anim_level hoạt ảnh realme hiệu ứng” produced no useful independent target confirmation. Searches for the exact build prefix and realme 14x with the property returned no applicable indexed test. These are search limits, not evidence that a feature is absent.
+### 2.3 Continuity & Interruptibility
+- Interruptibility relies on spring physics retaining current position and velocity when `CustomRectFSpringAnim` or `MultiDynamicAnimation` is retargeted mid-flight, combined with `SurfaceControl.Transaction` leashes (`RemoteAnimationTargets`).
+- When 3rd-party launchers are active, ColorOS routes gestures through `FallbackSwipeHandler` + `RecentsActivity` instead of `Launcher`, breaking continuity unless patched (`ColorOS17HomeToolkit` / `HomeSnap`).
+
+---
+
+## 3. Relevance to `RMX3943_17.0.0.110(EX01)`
+
+- `RMX3943` runs the unified ColorOS 17 Quickstep/SystemUI stack, meaning the `CustomRectFSpringAnim` / `MultiDynamicAnimation` / `OplusLauncherAppTransitionValueAnimator` architecture applies if `com.android.launcher` matches ColorOS 17 builds.
+- However, budget tiering (`persist.sys.oplus.anim_level`) and `/my_product/etc/extension/` flags commonly disable parallel animations, folder/launch blur, and high-tier transition physics on Dimensity 6300 devices.

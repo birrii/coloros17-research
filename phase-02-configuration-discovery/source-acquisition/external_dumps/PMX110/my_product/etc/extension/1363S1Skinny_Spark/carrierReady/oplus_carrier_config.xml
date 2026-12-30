@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<int name="carrier_oplus_auto_nr_mode" value="3"/>
+	<int name="carrier_oplus_auto_nr_mode_sub" value="3"/>
+</carrier_config>
+<!-- Timestamp 2026-08-21T02:45:13 #b8696882-7954-40ed-a424-d872be5f04a1 -->

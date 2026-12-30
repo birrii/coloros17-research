@@ -1,12 +1,14 @@
-# Cross-device controls
+# Device Tier Comparison — Flagship vs. Midrange vs. Budget (`RMX3943`)
 
-| Evidence and date | Observed scope | What it can establish for the 14x |
-|---|---|---|
-| **Verified** · [OPPO launch, 13 Oct 2026](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/) | Find X10 family | Reference for intended behaviors. Marketing showcase, no low-tier cutoff. |
-| **Verified** · [OnePlus 12 stable, updated 21 Dec 2026](https://community.oneplus.com/thread/2256045259874107397) | IN CPH2573 .100, EU/GLO CPH2581 .100, NA CPH2581 .101, all EX01 | Same suffix spans regions and the same model code can span builds. EX01 alone cannot identify EU. |
-| **Verified** · [Nord 5, updated 17 Dec 2026](https://community.oneplus.com/thread/2277083884719964166) and [Nord CE6 Lite, Dec 2026](https://community.oneplus.com/thread/2270611340064194560) | CPH2709 EU 17.0.1.200 and CPH2943 IN 17.0.1.210 | A larger trailing version on a lower-priced line is not evidence of higher animation quality. |
-| **Community reported** · [PKR110, 5 Nov 2026](https://github.com/FallmoonXD/Color-Hand-Operation/blob/main/docs/coloros-ui-validation.md) and [PMA120, n.d.](https://github.com/Nielk74/oppo-widget-launcher) | OnePlus COS17 COUI resource matching and Find X9 Ultra COS16.1 Chinese widget flow | Different UI components and firmware. Useful names for discovery, unsuitable as an EU baseline. |
-| **Community reported** · [realme P4, 29 Nov 2026](https://c.realme.com/in/post-details/2127088718174081024) | Contour glow preference | Same-brand settings lead. No proof of identical control visibility or strength. |
-| **Verified** · [model list, n.d.](https://www.realme.com/global/legal/AndroidSecurityAdvisories) and [global spec, n.d.](https://www.realme.com/global/realme-14x-5g/specs) | RMX3943 14x 5G | Model and broad hardware context only. Exact-build effect coverage remains **Unknown**. |
-
-A high-value comparison would pair the same model and package revisions across regions, then the same region and closely matched software across different hardware. Changing both at once cannot isolate market policy. Use the [capability record](../device-capabilities/classification.md) to log each difference.
+| Capability / Dimension | Flagship (`Find X9/X10`, `OnePlus 13/15`) | Midrange (`Reno`, `Nord`, `OnePlus Ace`) | Budget (`realme 14x 5G` / `RMX3943` EU) |
+|---|---|---|---|
+| **Typical SoC / GPU** | Snapdragon 8 Elite / Dimensity 9400–9500 (Adreno 830 / Immortalis-G925) | Snapdragon 7+ Gen 3 / Dimensity 8300–8400 | **Dimensity 6300 (`MT6835`) / Arm Mali-G57 MC2 (2 cores)** |
+| **Display** | 1.5K–2K LTPO AMOLED (120Hz) | 1.5K AMOLED (120Hz) | **6.67" HD+ IPS LCD (120Hz)** |
+| **Default `persist.sys.oplus.anim_level`** | `1` (Flagship) | `2` (or `1` on upper midrange) | `2` or `3` (**Hypothesis** — verify in Phase 2) |
+| **Native Gaussian Blur / Liquid Acrylic** | Enabled across Control Center, Shade, Volume, Dock, Folders, Keyguard | Often partially enabled or reduced radius; sometimes stripped | Commonly stripped/opaque via `gauss_blur_disabled` & `system_material_blur_enable=0` (**Strong evidence**) |
+| **AGSL Liquid Glass Mods (`ONextBox` / `ThemeEnhancer`)** | Runs smoothly at 120Hz with moderate battery cost | Viable for panels/QS; heavy full-screen capture adds noticeable heat | **High GPU/RAM cost for 7-tap capture shaders**; lightweight native `DrawableShader` / `BlurDrawable` toning + HD+ pixel count makes *selective* panel blur feasible (**Hypothesis**) |
+| **Spring Physics & `CustomRectFSpringAnim` Tuning** | Full parallel + interruptible springs | Sometimes gated by `anim_level` or 2-app parallel cap | **CPU-bound lightweight math** — unlocking flagship springs & `MultiOpenGate` yields huge perceptual smoothness without heavy GPU cost |
+| **Panoramic AOD (`Setting_AodState=2`)** | Native OLED low-power AOD | Native OLED AOD | **Physically unsuitable (IPS LCD backlight)** — do not enable |
+| **3D Mesh Wallpapers (`NativeEngine`)** | Native | Often gated (`com.oplus.wallpapers.3d_wallpaper`) | Software-gated; runnable at HD+ with moderate wake/idle GPU draw |
+| **Athena RAM Aggressiveness** | Moderate (12–24GB RAM + "Memory Background") | Moderate–High (8–12GB RAM) | **High** (6–8GB LPDDR4X); surgical VPN/FGS protection preferred over deleting `com.oplus.athena` |
+| **LSPosed / Community Module Testing** | Primary dev targets (`OnePlus 13/15`, `Find X9 Ultra`, `PYK110`) | Secondary | **Rarely tested directly** — expect R8/resource differences and verify symbols offline before enabling Launcher/SystemUI hooks |

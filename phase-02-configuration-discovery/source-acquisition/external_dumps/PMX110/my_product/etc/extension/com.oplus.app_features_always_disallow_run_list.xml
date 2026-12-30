@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+    <app_feature name="oplus_always_disallow_run_app_list" args="StringList:apps">
+        <StringList name="apps" args="com.android.devicelockcontroller"/>
+    </app_feature>	
+</extend_features>

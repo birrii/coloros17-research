@@ -1,0 +1,489 @@
+{
+ "props": {
+  "debug.renderengine.graphite": [
+   {
+    "file": "getprop.txt",
+    "line": 116,
+    "text": "[debug.renderengine.graphite]: [false]"
+   },
+   {
+    "file": "partitions/vendor/build.prop",
+    "line": 66,
+    "text": "debug.renderengine.graphite=true"
+   },
+   {
+    "file": "partitions/vendor/build.prop",
+    "line": 262,
+    "text": "debug.renderengine.graphite=false"
+   }
+  ],
+  "debug.sf.disable_backpressure": [
+   {
+    "file": "getprop.txt",
+    "line": 121,
+    "text": "[debug.sf.disable_backpressure]: [1]"
+   },
+   {
+    "file": "partitions/vendor/build.prop",
+    "line": 173,
+    "text": "debug.sf.disable_backpressure=1"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 199,
+    "text": "debug.sf.disable_backpressure=1"
+   }
+  ],
+  "persist.sys.oplus.anim_level": [
+   {
+    "file": "getprop.txt",
+    "line": 1489,
+    "text": "[persist.sys.oplus.anim_level]: [3]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 250,
+    "text": "persist.sys.oplus.anim_level=4"
+   }
+  ],
+  "sys.oplus.anim_level": [
+   {
+    "file": "getprop.txt",
+    "line": 1489,
+    "text": "[persist.sys.oplus.anim_level]: [3]"
+   },
+   {
+    "file": "getprop.txt",
+    "line": 3142,
+    "text": "[sys.oplus.anim_level]: [1]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 250,
+    "text": "persist.sys.oplus.anim_level=4"
+   }
+  ],
+  "persist.sys.unirender.composeuni.enable": [
+   {
+    "file": "getprop.txt",
+    "line": 1669,
+    "text": "[persist.sys.unirender.composeuni.enable]: [false]"
+   }
+  ],
+  "ro.oplus.4gb_device": [
+   {
+    "file": "getprop.txt",
+    "line": 2461,
+    "text": "[ro.oplus.4gb_device]: [false]"
+   }
+  ],
+  "ro.oplus.bufferqueue.count_minus1": [
+   {
+    "file": "getprop.txt",
+    "line": 2477,
+    "text": "[ro.oplus.bufferqueue.count_minus1]: [1]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 196,
+    "text": "ro.oplus.bufferqueue.count_minus1=1"
+   }
+  ],
+  "ro.oplus.display.disable.volume_blur": [
+   {
+    "file": "getprop.txt",
+    "line": 2500,
+    "text": "[ro.oplus.display.disable.volume_blur]: [1]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 207,
+    "text": "ro.oplus.display.disable.volume_blur=1"
+   }
+  ],
+  "ro.oplus.fusionlight": [
+   {
+    "file": "getprop.txt",
+    "line": 2509,
+    "text": "[ro.oplus.fusionlight]: [true]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 95,
+    "text": "ro.oplus.fusionlight=false"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 120,
+    "text": "ro.oplus.fusionlight=false"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 143,
+    "text": "ro.oplus.fusionlight=true"
+   }
+  ],
+  "ro.oplus.gaussianlevel": [
+   {
+    "file": "getprop.txt",
+    "line": 2510,
+    "text": "[ro.oplus.gaussianlevel]: [1]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 105,
+    "text": "ro.oplus.gaussianlevel=1"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 130,
+    "text": "ro.oplus.gaussianlevel=1"
+   }
+  ],
+  "ro.oplus.lightos": [
+   {
+    "file": "getprop.txt",
+    "line": 2556,
+    "text": "[ro.oplus.lightos]: [true]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 102,
+    "text": "ro.oplus.lightos=true"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 127,
+    "text": "ro.oplus.lightos=true"
+   },
+   {
+    "file": "partitions/my_stock/build.prop",
+    "line": 17,
+    "text": "ro.oplus.lightos=true"
+   }
+  ],
+  "ro.oplus.ltw.ability_level": [
+   {
+    "file": "getprop.txt",
+    "line": 2557,
+    "text": "[ro.oplus.ltw.ability_level]: [light]"
+   },
+   {
+    "file": "partitions/my_product/build.prop",
+    "line": 251,
+    "text": "ro.oplus.ltw.ability_level=light"
+   }
+  ],
+  "ro.oplus.os_type": [
+   {
+    "file": "getprop.txt",
+    "line": 2573,
+    "text": "[ro.oplus.os_type]: [light_low]"
+   },
+   {
+    "file": "partitions/my_stock/build.prop",
+    "line": 22,
+    "text": "ro.oplus.os_type=light_low"
+   }
+  ],
+  "ro.separate.soft": [
+   {
+    "file": "getprop.txt",
+    "line": 2721,
+    "text": "[ro.separate.soft]: [24723]"
+   },
+   {
+    "file": "partitions/odm/build.prop",
+    "line": 33,
+    "text": "ro.separate.soft=24723"
+   }
+  ],
+  "ro.soc.model": [
+   {
+    "file": "getprop.txt",
+    "line": 2727,
+    "text": "[ro.soc.model]: [MT6835]"
+   },
+   {
+    "file": "partitions/odm/build.prop",
+    "line": 13,
+    "text": "ro.soc.model=MT6835"
+   }
+  ],
+  "ro.surface_flinger.supports_background_blur": [
+   {
+    "file": "getprop.txt",
+    "line": 2734,
+    "text": "[ro.surface_flinger.supports_background_blur]: [1]"
+   }
+  ],
+  "sys.oplus.blur.level": [
+   {
+    "file": "getprop.txt",
+    "line": 3145,
+    "text": "[sys.oplus.blur.level]: [3]"
+   }
+  ],
+  "sys.oplus.device_level": [
+   {
+    "file": "getprop.txt",
+    "line": 3158,
+    "text": "[sys.oplus.device_level]: [3]"
+   }
+  ],
+  "sys.oplus.high_end_device": [
+   {
+    "file": "getprop.txt",
+    "line": 3163,
+    "text": "[sys.oplus.high_end_device]: [true]"
+   }
+  ],
+  "sys.unirender.com.android.launcher.enable": [
+   {
+    "file": "getprop.txt",
+    "line": 3221,
+    "text": "[sys.unirender.com.android.launcher.enable]: [0]"
+   }
+  ],
+  "sys.unirender.composeuni.boot": [
+   {
+    "file": "getprop.txt",
+    "line": 3222,
+    "text": "[sys.unirender.composeuni.boot]: [0]"
+   }
+  ]
+ },
+ "features": {
+  "light_os": [
+   {
+    "file": "settings_secure.txt",
+    "line": 34,
+    "text": "Setting_is_aod_light_os=0"
+   },
+   {
+    "file": "partitions/my_product/etc/permissions/oplus.feature.android.xml",
+    "line": 27,
+    "text": "<oplus-feature name=\"oplus.software.light_os_brightness_ux\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 14,
+    "text": "<app_feature name=\"com.android.systemui.kg_light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 15,
+    "text": "<app_feature name=\"com.oplus.sys_opt.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 16,
+    "text": "<app_feature name=\"com.android.systemui.enable_soa_vfx_in_light_os\" args=\"boolean:true\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 20,
+    "text": "<app_feature name=\"com.oplus.location.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 36,
+    "text": "<app_feature name=\"com.android.systemui.light_os\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 37,
+    "text": "<app_feature name=\"com.android.systemui.apply_light_os_qs_tile\" args=\"boolean:false\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 79,
+    "text": "<app_feature name=\"com.oplus.ai.magicstudio.light_os.level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 80,
+    "text": "<app_feature name=\"com.oplus.oassist.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 81,
+    "text": "<app_feature name=\"com.oplus.weather.light_os\" args=\"boolean:true\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 82,
+    "text": "<app_feature name=\"com.oplus.smartsidebar.light_os\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 84,
+    "text": "<app_feature name=\"oplus.ptc.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 88,
+    "text": "<app_feature name=\"os.graphic.gallery.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 100,
+    "text": "<app_feature name=\"com.oplus.permission.light_os_level\" args=\"int:2\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 105,
+    "text": "<app_feature name=\"andes.oplus.documentsreader.high_level_light_os\" args=\"boolean:true\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 120,
+    "text": "<app_feature name=\"com.oplus.ridermode.light_os\" args=\"int:4\"/>"
+   }
+  ],
+  "animationBlurrySwitch": [
+   {
+    "file": "settings_system.txt",
+    "line": 22,
+    "text": "animationBlurrySwitch=1"
+   }
+  ],
+  "system_material_blur_changed_by_user": [
+   {
+    "file": "settings_system.txt",
+    "line": 368,
+    "text": "system_material_blur_changed_by_user=1"
+   }
+  ],
+  "system_material_blur_enable": [
+   {
+    "file": "settings_system.txt",
+    "line": 369,
+    "text": "system_material_blur_enable=1"
+   }
+  ],
+  "system_material_stroke_enable": [
+   {
+    "file": "settings_system.txt",
+    "line": 370,
+    "text": "system_material_stroke_enable=0"
+   }
+  ],
+  "disable_volume_blur": [
+   {
+    "file": "partitions/my_product/etc/extension/feature_com.android.systemui.xml",
+    "line": 5,
+    "text": "<app_feature name=\"com.android.systemui.disable_volume_blur\"/>"
+   }
+  ],
+  "home_gesture_light_animation": [
+   {
+    "file": "partitions/my_product/etc/extension/feature_com.android.launcher.xml",
+    "line": 5,
+    "text": "<app_feature name=\"com.android.launcher.home_gesture_light_animation\" />"
+   }
+  ],
+  "enable_soa_vfx_in_light_os": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 16,
+    "text": "<app_feature name=\"com.android.systemui.enable_soa_vfx_in_light_os\" args=\"boolean:true\"/>"
+   }
+  ],
+  "qs_deform_enable": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 17,
+    "text": "<app_feature name=\"com.android.systemui.qs_deform_enable\" args=\"boolean:true\"/>"
+   }
+  ],
+  "apply_light_os_qs_tile": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 37,
+    "text": "<app_feature name=\"com.android.systemui.apply_light_os_qs_tile\" args=\"boolean:false\"/>"
+   }
+  ],
+  "gauss_blur_disabled": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 40,
+    "text": "<app_feature name=\"com.android.systemui.pan_view_gauss_blur_disabled\"/>"
+   },
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 41,
+    "text": "<app_feature name=\"com.android.systemui.gauss_blur_disabled\"/>"
+   }
+  ],
+  "pan_view_gauss_blur_disabled": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.app-features.xml",
+    "line": 40,
+    "text": "<app_feature name=\"com.android.systemui.pan_view_gauss_blur_disabled\"/>"
+   }
+  ],
+  "oplus.software.adaptive_smooth_animation": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.oplus-feature.xml",
+    "line": 14,
+    "text": "<oplus-feature name=\"oplus.software.adaptive_smooth_animation\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.oplus-feature.xml",
+    "line": 24,
+    "text": "<oplus-feature name=\"oplus.software.adaptive_smooth_animation\"/>"
+   }
+  ],
+  "oplus.software.support_quick_launchapp": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.oplus-feature.xml",
+    "line": 15,
+    "text": "<oplus-feature name=\"oplus.software.support_quick_launchapp\"/>"
+   }
+  ],
+  "oplus.software.windowanimaiton.light": [
+   {
+    "file": "partitions/my_product/etc/extension/com.oplus.oplus-feature.xml",
+    "line": 39,
+    "text": "<oplus-feature name=\"oplus.software.windowanimaiton.light\"/>"
+   }
+  ],
+  "light_weight_os": [
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 10,
+    "text": "<app_feature name=\"com.android.launcher.light_weight_os\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 39,
+    "text": "<app_feature name=\"com.oplus.alarmclock.light_weight_os\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 65,
+    "text": "<app_feature name=\"com.oplus.floatassistant.light_weight_os\"/>"
+   },
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 68,
+    "text": "<app_feature name=\"com.oplus.screenrecorder.light_weight_os\"/>"
+   }
+  ],
+  "OVERLAY_DISABLED": [
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 41,
+    "text": "<app_feature name=\"com.android.launcher.OVERLAY_DISABLED\"/>"
+   }
+  ],
+  "com.android.launcher.device_rm": [
+   {
+    "file": "partitions/my_stock/etc/extension/com.oplus.app-features.xml",
+    "line": 124,
+    "text": "<app_feature name=\"com.android.launcher.device_rm\"/>"
+   }
+  ]
+ }
+}

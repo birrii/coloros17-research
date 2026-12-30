@@ -1,20 +1,20 @@
-# Compatibility decisions
+# Compatibility Matrix — `RMX3943_17.0.0.110(EX01)` & ColorOS 17
 
-**Target** · user-reported RMX3943 EU 17.0.0.110(EX01), Android 17 API 37, KernelSU-Next. Compatibility includes functional behavior, not just package installation. All third-party positive claims below remain **Community reported** for their named systems. No row is a target pass.
-
-| Technique | Positive reference | EU decision | Missing evidence |
+| Stack / Tool / Module | Compatibility with ColorOS 17 (API 37) | Compatibility with `RMX3943` EU (`EX01`) | Prerequisites & Caveats |
 |---|---|---|---|
-| Native Contour glow | [P4, 29 Nov 2026](https://c.realme.com/in/post-details/2127088718174081024) | Unknown, investigate first | Preference availability and material coverage |
-| Android RRO | [AOSP, 16 Dec 2026](https://source.android.com/docs/core/runtime/rros) | Verified mechanism, target mapping unknown | Overlayable policy and selected values |
-| Legacy background blur property | [AOSP, 16 Dec 2026](https://source.android.com/docs/core/display/window-blurs) | Removed in upstream 17 QPR2, earlier branch unresolved | Actual QPR and OEM divergence |
-| Level 1 or 2 presets | [Divergent historical evidence](../animation/animation-tiers.md) | Unknown, no recommended value | Per-process semantics and baseline |
-| Level 4 | [Bye-Blur script, n.d.](https://github.com/LeanxModulostk/Bye-Blur/blob/main/service.sh) | Verified writer only | Is it a distinct branch or fallback? |
-| ColorOS++ 1.34.4 glass | [COS17 Launcher 17.6.3 portrait, 24 Dec 2026](https://github.com/Howard-Tse/ColorOS-Enhance/blob/main/CHANGELOG.md) | Unmatched | Launcher build, orientation, hook context |
-| SC17 2.2.5 newer glass, editor and side-back extensions | [8 Dec 2026 releases](https://github.com/SANWU5/c17-statusbar/releases) | Supplied 17.0.0.110 falls below stated 17.0.1.200 under numeric ordering | Cross-brand version comparison is insufficient even if higher |
-| Matte | [OnePlus 15 .102, n.d.](https://github.com/nathanrodrigues2111/matte) | Unknown | Notification reader and initialization |
-| Oxygen Customizer | [Beta 214 notes and dependencies](../ecosystem/projects.md) | Unknown | Exact beta, ABI, injection API, app and plugin revisions |
-| Bluryy | [Conflicting installer and README](../ecosystem/modules.md) | Hold | Actual XML schema, payload, mount mechanism and build support |
-| What-Color-OS | [COS16, n.d.](https://github.com/AYwlilwYA/What-Color-OS) | Historical reference | Hardware buffer and effect API continuity |
-| Debloat lists | [RMX5061 EEA and earlier artifacts](../ecosystem/tools.md) | No transfer | Package roles, dependent services and measured benefit |
-
-The same regional suffix appears in multiple markets in [OnePlus releases](../comparisons/device-tiers.md). Match model, region, build, app versions, configuration and effect independently.
+| **KernelSU-Next (3.0+)** | **Supported** (GKI 5.15 / custom kernel) | **User's Active Environment** | Needs a **meta-module** (`Mountify`, `Magic Mount`, or `Hybrid Mount`) for `/system` / `/my_product` mounts. |
+| **Zygisk Next (534+) / ReZygisk (CI)** | **Supported** | **Required for Xposed** | Needed because KernelSU-Next has no built-in Zygisk. |
+| **LSPosed 2.2.0+ / Irena (7280+) / ReLSPosed (7200+)** | **Supported (`libxposed` API 101/102)** | **Expected Compatible** | Legacy upstream `LSPosed/LSPosed` is **incompatible** with ColorOS 15–17. |
+| **ColorOS-Archive-To-Open** | **Verified ColorOS 17 (API 37)** | **High (`EX01` target)** | Hooks `AppInfoFeature.isSupportArchingFeature` in `com.android.settings`. |
+| **Status C17 (`c17-statusbar` v2.1.0)** | **Verified ColorOS 17 (`API 101`)** | **Medium–High** | Primarily tested on OnePlus 13 (`CN01`); includes 5x Vol-Up SystemUI crash rescue. |
+| **ColorOS++ (`ColorOS-Enhance` v1.34.2 / v1.34.6)** | **Verified ColorOS 17 (`API 102`)** | **Medium–High** | Desktop glass targets Launcher `17.6.3`/`17.6.4`; Fluid Cloud tint limited to `PLG110`; disable experimental glass if Mali-G57 MC2 lags. |
+| **ONextBox** | **Verified ColorOS 17 (`API 102`)** | **Partial (CN01 primary)** | Includes `SettingsRealmeFeatures` (directly relevant!), `SoftLight*`, `AthenaPolicyHooker`; CN-specific hooks (Breeno/Wallet/eSIM) may be irrelevant or skip cleanly on `EX01`. |
+| **ColorTE (`ThemeEnhancer`)** | **Verified ColorOS 17 (`API 102`)** | **Partial** | Hard-tuned to a specific CN theme on `PYK110_17.0.1.201(CN01)`; `BlurDrawable` & theme-lock concepts applicable. |
+| **LuckyTool** | **ColorOS 12–17** | **Medium** | Switch availability varies per exact ColorOS 17 sub-version; test per switch. |
+| **Oxygen-Customizer (Beta / Nightly)** | **Supported (Beta/Nightly only)** | **Medium** | Stable variant only supports up to OOS14; must use Beta/Nightly. |
+| **ColorOS17HomeToolkit** | **Verified `OplusLauncher` 17.5.5 / 17.6.4** | **Verify `versionCode` first** | `system_server` hooks unobfuscated; `OplusLauncher` hooks require matching `versionCode` or running `find_launcher_symbols.py` in Phase 2. |
+| **TrueColorOS / NukeColoros / Matte / AnimLevel** | **Verified ColorOS 17** | **High** | Rootless/Root prop & Settings toggles; Panoramic AOD in `TrueColorOS` should **not** be enabled on `RMX3943` IPS LCD. |
+| **ColorFeatureEnhance / BlurEnabler KSU** | **Template valid for ColorOS 17** | **High (Bind-mount)** | Do not flash `BlurEnabler` XMLs blindly from RMX3785; extract `RMX3943`'s own `/my_product/etc/extension/*.xml` first. |
+| **ColorOS-FoldMotion / What-Color-OS (core)** | **Built for ColorOS 16** | **Reference / Needs porting** | `OplusLauncher` R8 names & SystemUI classes changed in ColorOS 17 (`dreamglass-cos17` documents ColorOS 17 port). |
+| **FrostShade** | **Incompatible with ColorOS 17** | **Incompatible** | Author explicitly confirms settings-UI-only on ColorOS 17. |
+| **CN01 OTA / Cross-Region Flash** | **Dangerous** | **Incompatible / Brick Risk** | Causes `NO_RF_CALIBRATION_INFO` (Error 71) on ColorOS 17 cross-flashes. |

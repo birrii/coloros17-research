@@ -1,0 +1,1044 @@
+{
+    "version": 2026071701,
+    "feature": {
+        "colorx": {
+            "coolex_white_list_v2": [
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.pubgmhd",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.projectg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.netease.dwrg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.netease.dwrg.nearme.gamecenter",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.lolm",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.netease.onmyoji.nearme.gamecenter",
+                    "graphic_api": "gles"
+                }
+            ],
+            "default_vulkan_list": [
+                "com.miHoYo.Yuanshen",
+                "com.miHoYo.ys.bilibili",
+                "com.miHoYo.GenshinImpact",
+                "com.miHoYo.ys.mi",
+                "com.miHoYo.yuanshencb",
+                "com.netease.nshm",
+                "com.netease.nshm.nearme.gamecenter",
+                "com.tencent.tmgp.dfm",
+                "com.tencent.tmgp.cod",
+                "com.netease.sky.nearme.gamecenter",
+                "com.netease.sky",
+                "com.tencent.tmgp.codev"
+            ],
+            "vrs_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "edr3_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.pubgmhd",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.projectg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.lolm",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.cf",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.KiHan",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.jkchess",
+                    "graphic_api": "gles"
+                }
+            ],
+            "ofrs_2_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.pubgmhd",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.projectg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "ofrc_ai_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "ofrc_2_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.netease.nshm",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.netease.nshm.nearme.gamecenter",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "osr_2_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "extreme": 1080,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "extreme": 900,
+                    "extreme_60": 1080,
+                    "extreme_X60": 1272,
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "dapr_white_list_v2": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "ofrc_1_5_white_list": [
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgame",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.sgamece",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.pubgmhd",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.projectg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.lolm",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.cf",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.KiHan",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.tencent.tmgp.codev",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.tencent.jkchess",
+                    "graphic_api": "gles"
+                }
+            ],
+            "osr_1_0_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpg.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.HoYoverse.hkrpgoversea",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.hkrpgcb",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "gcd_white_list": [
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "gles"
+                },
+                {
+                    "pkg": "com.miHoYo.Yuanshen",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.GenshinImpact",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.bilibili",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.ys.mi",
+                    "graphic_api": "vulkan"
+                },
+                {
+                    "pkg": "com.miHoYo.yuanshencb",
+                    "graphic_api": "vulkan"
+                }
+            ],
+            "autoRunLockCoordinates": {
+                "2772:1272": {
+                    "x": [490.0, 700.0],
+                    "y": 510.0
+                },
+                "2354:1080": {
+                    "x": [420.0, 570.0],
+                    "y": 435.0
+                }
+            },
+            "autoPickupCoordinates": {
+                "2772:1272": {
+                    "x": 636.0,
+                    "y": 1386.0
+                },
+                "2354:1080": {
+                    "x": 540.0,
+                    "y": 1177.0
+                }
+            },
+            "autoFreezeCoordinates": {
+                "2772:1272": {
+                    "x": 636.0,
+                    "y": 1980.0
+                },
+                "2354:1080": {
+                    "x": 540.0,
+                    "y": 1680.0
+                }
+            },
+            "rus_file": {
+                "sys_coolex_gamedata_yuanshen_vrs": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_yuanshen_memc": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_memc": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_wzry_memc": [
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece"
+                ],
+                "sys_coolex_gamedata_pubg_memc": [
+                    "com.tencent.tmgp.pubgmhd",
+                    "com.tencent.tmgp.projectg"
+                ],
+                "sys_coolex_gamedata_lolm_memc": [
+                    "com.tencent.lolm"
+                ],
+                "sys_coolex_gamedata_cf_memc": [
+                    "com.tencent.tmgp.cf"
+                ],
+                "sys_coolex_gamedata_kihan_memc": [
+                    "com.tencent.KiHan"
+                ],
+                "sys_coolex_gamedata_codev_memc":[
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_jkchess_memc": [
+                    "com.tencent.jkchess"
+                ],
+                "sys_coolex_gamedata_common_memc": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb",
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb",
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece",
+                    "com.tencent.tmgp.pubgmhd",
+                    "com.tencent.tmgp.projectg",
+                    "com.tencent.lolm",
+                    "com.tencent.tmgp.cf",
+                    "com.tencent.KiHan",
+                    "com.tencent.tmgp.codev",
+                    "com.tencent.jkchess"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_memc": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_vulkan_memc": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_wzry_vulkan_memc": [
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece"
+                ],
+                "sys_coolex_gamedata_nshm_vulkan_memc":[
+                    "com.netease.nshm",
+                    "com.netease.nshm.nearme.gamecenter"
+                ],
+                "sys_coolex_gamedata_codev_vulkan_memc":[
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_common_vulkan_memc": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb",
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb",
+                    "com.netease.nshm",
+                    "com.netease.nshm.nearme.gamecenter",
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece",
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_yuanshen_hdr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_hdr": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_wzry_hdr": [
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece"
+                ],
+                "sys_coolex_gamedata_pubg_hdr": [
+                    "com.tencent.tmgp.pubgmhd",
+                    "com.tencent.tmgp.projectg"
+                ],
+                "sys_coolex_gamedata_lolm_hdr": [
+                    "com.tencent.lolm"
+                ],
+                "sys_coolex_gamedata_cf_hdr": [
+                    "com.tencent.tmgp.cf"
+                ],
+                "sys_coolex_gamedata_kihan_hdr": [
+                    "com.tencent.KiHan"
+                ],
+                "sys_coolex_gamedata_codev_hdr":[
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_jkchess_hdr":[
+                    "com.tencent.jkchess"
+                ],
+                "sys_coolex_gamedata_common_hdr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb",
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb",
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece",
+                    "com.tencent.tmgp.pubgmhd",
+                    "com.tencent.tmgp.projectg",
+                    "com.tencent.lolm",
+                    "com.tencent.tmgp.cf",
+                    "com.tencent.KiHan",
+                    "com.tencent.tmgp.codev",
+                    "com.tencent.jkchess"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_hdr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_vulkan_hdr": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_wzry_vulkan_hdr": [
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece"
+                ],
+                "sys_coolex_gamedata_codev_vulkan_hdr":[
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_common_vulkan_hdr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb",
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb",
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece",
+                    "com.tencent.tmgp.codev"
+                ],
+                "sys_coolex_gamedata_yuanshen_otsr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_otsr": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_otsr": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_hkrpg_vulkan_otsr": [
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb"
+                ],
+                "sys_coolex_gamedata_yuanshen_gcd": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_yuanshen_vulkan_gcd": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb"
+                ],
+                "sys_coolex_gamedata_colorx_common_config": [
+                    "com.miHoYo.Yuanshen",
+                    "com.miHoYo.ys.bilibili",
+                    "com.miHoYo.GenshinImpact",
+                    "com.miHoYo.ys.mi",
+                    "com.miHoYo.yuanshencb",
+                    "com.miHoYo.hkrpg",
+                    "com.miHoYo.hkrpg.bilibili",
+                    "com.HoYoverse.hkrpgoversea",
+                    "com.miHoYo.hkrpgcb",
+                    "com.netease.nshm",
+                    "com.netease.nshm.nearme.gamecenter",
+                    "com.tencent.tmgp.sgame",
+                    "com.tencent.tmgp.sgamece",
+                    "com.tencent.tmgp.pubgmhd",
+                    "com.tencent.tmgp.projectg",
+                    "com.tencent.lolm",
+                    "com.tencent.tmgp.cf",
+                    "com.tencent.KiHan",
+                    "com.tencent.tmgp.codev",
+                    "com.tencent.jkchess"
+                ]
+            }
+        }
+    }
+}

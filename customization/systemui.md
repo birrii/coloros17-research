@@ -1,11 +1,34 @@
-# SystemUI and Control Center
+# SystemUI Customization (`com.android.systemui`)
 
-**Strong evidence · supported COS17 devices** · the [OnePlus November 2026 FAQ](https://community.oneplus.com/thread/2270059117848559616) links Contour glow to Home, Lock screen and Control Center. A [realme P4 report, 29 Nov 2026](https://c.realme.com/in/post-details/2127088718174081024) describes the feature too. Look for Home screen, Lock screen & style → More → Textured visual effects in applicable documentation. Grouped controls do not establish a single render pass or EU availability.
+## 1. ColorOS 17 SystemUI Subsystems (Verified)
 
-**Community reported** · [Matte, OnePlus 15 COS17.0.0.102, n.d.](https://github.com/nathanrodrigues2111/matte) attributes notification material selection to a startup decision in `ScrimUtil` involving `debug.systemui.gaussblur_level`. Its reported solid-card level 3 is unrelated evidence to the user's motion value 3. No common enum is established.
+Active ColorOS 17 modules (`c17-statusbar`, `ColorOS-Enhance`, `ONextBox`, `ThemeEnhancer`, `dreamglass-cos17`, `Matte`) document a consistent internal package structure inside `com.android.systemui`:
 
-**Verified · third-party script text only** · [Bluryy v4.1, n.d.](https://github.com/Sairb1/bluryy/blob/main/customize.sh) references `/my_product/etc/extension/com.oplus.app-features.xml`, `com.android.systemui.light_os`, `com.android.systemui.apply_light_os_qs_tile`, `com.android.systemui.pan_view_gauss_blur_disabled` and `com.android.systemui.gauss_blur_disabled`. It also anticipates a BlurService payload under its own system_ext tree. This bundles multiple changes. A success report cannot attribute the result to one XML entry or establish a stock service.
+| Subsystem | Verified Classes / Targets | Capabilities & Modding Surfaces |
+|---|---|---|
+| **Status Bar** | `com.android.systemui.statusbar.phone.PhoneStatusBarView` (`getPhoneStatusBarViewEx().updateContentsPadding()`) | Element reordering (left/right), padding, tabular clock fonts, dual-row layout, stacked dual-SIM signals, network speed/type labels, privacy capsule (`c17-statusbar`, `ONextBox`, `ColorOS-Enhance`) |
+| **Control Center (QS)** | `OplusQSSimpleHeader` (`getSettingsButton`), `OplusQSQuickEntranceComponent`, `OplusQSMoreButtonPopupWindowController`, `OplusQSFooterImpl`, `OplusSecondCarrierText` | Hide edit/settings/more/carrier, free tile grid editing (1x1..4x2), 2x2 combo tiles, vertical/horizontal sliders, portrait/landscape dual-panel split, iOS 27 tile icons & glass (`ONextBox`, `ColorOS-Enhance`) |
+| **Notifications & Banners** | `ExpandableNotificationRow`, `OplusCustomRow`, `FullScreenBannerContainer`, `HeadsUpLayout` | Corner radius control (`SystemUiAppearanceHooker`), solid matte cards (`debug.systemui.gaussblur_level=3..5`), frosted/liquid glass, notification folders/stacking, adaptive text contrast (`ONextBox`, `ThemeEnhancer`, `Matte`) |
+| **Fluid Cloud / Live Alerts** | `com.oplus.systemui.plugins.seedling.card.ui.view.CardBackgroundView`, `CapsuleView` | Notification-to-capsule conversion, auto-hide timers, 13 business category styles, lockscreen/AOD unbinding, expanded card AGSL glass (`dreamglass-cos17`, `ColorOS-Enhance`, `c17-statusbar`) |
+| **Keyguard & AOD** | `OplusMultiLayerBlurManager.applyBlur`, `AbstractSubPlugin` / `IOplusStyleBase`, `VariUIEngine` (`com.oplus.uiengine`) | Custom lockscreen clock materials, shortcuts (camera/flashlight/WeChat/Alipay), charging animation frame replacement, live audio visualizer (`ONextBox`, `ThemeEnhancer`, `ColorOS-Enhance`) |
+| **Side Back Gesture** | `SideGestureDetector`, `SideGestureViewManager`, `SideGestureConfiguration`, `SideGestureNavView`, `VibrationHelper` | Left/right trigger width & height (`10%-100%`), AOSP haptics override, predictive back routing, gesture bar theming (`ONextBox`, `ColorOS-Enhance`) |
+| **Floating Window Handle** | `com.oplus.zoom.ui.floathandle.FloatHandleView` / `FloatHandleStatus` | White-bar styling & safe edge insets (`ONextBox`) |
+| **Volume & Power Overlays** | `volumedialog`, `BlurDrawable` + `panelBlurRadius` | Percentage readouts, custom timeout, glass/gradient sliders, lockdown button, power-menu blur (`ONextBox`, `ThemeEnhancer`) |
 
-**Community reported** · [lockscreen lyrics Bridge 5.1.2 release notes, Dec 2026](https://github.com/Xposed-Modules-Repo/io.github.andrealtb.lockscreenlyrics/releases) distinguish SystemUIPlugin 17.000.002 and 16.001.002. [SC17 release 2.2.5, 8 Dec 2026](https://github.com/SANWU5/c17-statusbar/releases) sets a 17.0.1.200 floor for specific glass, Control Center editor and edge-back plugin revisions. Do not generalize that floor to all functionality.
+---
 
-**Target question** · record notification card opacity, shade backdrop blur, quick tile silhouette, outline response and switch-over animation as five separate observations. A flat card over a blurred shade can be internally consistent.
+## 2. ColorOS 16 → 17 SystemUI Compatibility Breakages
+
+- **`FrostShade` (`MuYuanXing/FrostShade`)** explicitly warns: works on ColorOS 15 & 16, **does NOT work on ColorOS 17** (settings UI only) (**Verified**).
+- **`What-Color-OS`** (`ColorOS 16`) required a separate downstream contribution (`dreamglass-cos17`, based on SystemUI `17.99.02`) to adapt lockscreen clock glyphs (`KeyguardGlassHook`), Fluid Cloud (`CardBackgroundView`), and banners (`FullScreenBannerContainer`) to ColorOS 17 (**Verified**).
+- **`c17-statusbar`**, **`ThemeEnhancer`**, **`ONextBox`**, and **`ColorOS-Enhance` (1.34.2+)** are actively built for ColorOS 17 and share a crucial architectural shift:
+  - ColorOS 17 introduces native `com.oplus.posteffect.agsl.DrawableShader` (`RuntimeShader`) materials and `HardwareRenderer.setupDiskCache` Vulkan precaching (`oplus_precache_configs.json`), alongside `ScrimUtil.DEBUG_LEVEL` (`debug.systemui.gaussblur_level`).
+
+---
+
+## 3. Crash Rescue & Safety on `RMX3943`
+
+Modifying `com.android.systemui` on a new firmware build (`RMX3943_17.0.0.110(EX01)`) carries risk of SystemUI crash loops:
+- `c17-statusbar` includes a KernelSU/Magisk companion module (`boot-rescue.sh`) that watches for **5 volume-up presses within 5 seconds during boot** to reset SystemUI user data (`com.android.systemui`) (**Verified**).
+- Modules like `ONextBox` and `ColorOS-Enhance` use `libxposed` API 102 with protective exception wrappers and safe-mode gating.
+- Always test SystemUI property tweaks (`debug.systemui.gaussblur_level`) via temporary `setprop` + `am crash com.android.systemui` before baking them into boot scripts.

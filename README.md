@@ -1,34 +1,80 @@
-# ColorOS 17 · RMX3943 EU
+# ColorOS 17 — Internet Research & Modding Knowledge Base
 
-**Phase 1 · Public evidence review · 30 December 2026**
+> **Phase:** Phase 1 — Internet Research & Knowledge Synthesis (No device modification or local firmware reverse engineering)  
+> **Research Date:** 2026-12-30  
+> **Target Environment:** `realme 14x 5G` (`RMX3943` EU) · Firmware `RMX3943_17.0.0.110(EX01)` · ColorOS 17 (Android 17 / API 37) · MediaTek Dimensity 6300 (`MT6835` / Arm Mali-G57 MC2) · Root: KernelSU-Next
 
-[Tổng hợp phát hiện](findings-index.md) · [Nguồn](sources.md) · [Nhật ký](research-log.md) · [Đề xuất Phase 2](roadmap/phase-2-proposal.md)
+---
 
-## Kết luận cho realme 14x 5G
+## Purpose
 
-**Chưa có đủ bằng chứng để chọn một giá trị `persist.sys.oplus.anim_level` cho bản EU .110.** Một ứng dụng cộng đồng mô tả mức 1–3, trong khi một script khác dùng mức 4 cùng nhiều thay đổi khác. Chưa xác định được thành phần nào trên máy đọc khóa này, xử lý giá trị ngoài phạm vi ra sao hoặc đọc lại vào lúc nào. [Đối chiếu từng báo cáo](animation/animation-tiers.md).
+This knowledge base consolidates publicly available technical documentation, open-source ColorOS 16/17 modding implementations, AOSP Android 17 graphics/windowing changes, and multilingual community discoveries (English, Simplified Chinese, Russian, Vietnamese) to establish an evidence-classified foundation for Phase 2 firmware inspection and targeted modding.
 
-Đầu mối đáng ưu tiên là [tài liệu thanh điều hướng nổi của coui17](visual-effects/liquid-acrylic.md). Tác giả mô tả mối liên hệ giữa mức animation, viền sáng, bóng và trạng thái tiết kiệm pin. Đây là báo cáo của dự án bên thứ ba. Chưa thể suy ra Control Center của 14x dùng cùng cơ chế. Nếu viền bị lỗi nhưng cửa sổ vẫn đi đúng quỹ đạo, nên kiểm tra cách vẽ viền trước khi quy cho tham số lò xo.
+## Evidence Classification Standard
 
-- **Hiệu ứng** · Contour glow là tùy chọn có tài liệu trên một số máy. Khả năng hiển thị trên RMX3943 EU chưa rõ. Android 17 QPR2 cũng thay đổi cơ chế hỗ trợ [blur giữa các cửa sổ](visual-effects/blur-and-transparency.md). Chỉ biết API 37 thì chưa xác định được nhánh QPR.
-- **Kiến trúc** · OPPO mô tả Living Flow Design, Luminous Rendering Engine và Laminar Flow Engine ở ba góc độ thiết kế, kết xuất và phân phối tài nguyên. [Số liệu của hãng](performance/laminar-flow-engine.md) chưa được kiểm chứng riêng trên 14x.
-- **Dự án nên đọc trước** · [ColorOS++, SC17, Oxygen Customizer và coui17](ecosystem/projects.md) giúp xác định giới hạn theo phiên bản. [Bluryy](ecosystem/modules.md) cho thấy một gói có thể đổi nhiều yếu tố. Không có module nào trong đợt rà soát này được xác nhận tương thích với đúng bản EU và KernelSU-Next của bạn.
-- **Phase 2** · xác minh phiên bản từng thành phần, tìm nơi đọc giá trị, rồi đối chiếu chuyển động, hình dạng, bóng và thời gian khung hình riêng biệt. [Ma trận tương thích](roadmap/compatibility-matrix.md) ghi rõ những gì còn thiếu.
+Every significant technical claim in this repository is tagged with one of five evidence levels:
 
-## Reading guide
-
-The technical notes are in English. Start with the [architecture map](architecture/system-overview.md), [motion](animation/motion-architecture.md) and [open questions](roadmap/unresolved-questions.md). For a visual defect, first identify the surface and the phase of the interaction. For a project, read the exact release limitation before the feature list.
-
-**Target as supplied** · realme 14x 5G, RMX3943 EU, RMX3943_17.0.0.110(EX01), ColorOS 17, Android 17 API 37, Dimensity 6300, KernelSU-Next. [Model evidence](architecture/system-overview.md) is stronger than build evidence. No target access, local firmware work, binary execution, security changes or module testing took place.
-
-## Evidence vocabulary
-
-| Label | Meaning |
+| Level | Definition |
 |---|---|
-| Verified | Directly inspectable code, official documentation or reproducible evidence for the precise claim. A vendor claim can be verified as published without verifying the result. |
-| Strong evidence | Independent technical work or consistent reports support the limited conclusion. |
-| Community reported | A project or user reports behavior without enough independent replication. |
-| Hypothesis | Plausible explanation or proposed discriminator for later research. |
-| Unknown | Missing, conflicting or insufficient target evidence. |
+| **Verified** | Directly supported by inspectable public source code, official documentation, or reproducible technical evidence. |
+| **Strong evidence** | Supported by credible independent research or multiple consistent technical reports/implementations. |
+| **Community reported** | Reported by community members (forums, blogs, issue trackers) without independent source-level verification. |
+| **Hypothesis** | Technically plausible explanation inferred from adjacent versions/hardware requiring Phase 2 firmware verification. |
+| **Unknown** | Insufficient publicly available evidence; queued for Phase 2 analysis. |
 
-Dates refer to the linked publication or update unless explicitly described as an observation. n.d. means the date could not be established. Where no model is named the evidence is generic or the source did not specify one. References to project defaults describe those projects alone.
+## Knowledge Base Directory Map
+
+- **Meta & Index**
+  - [research-log.md](research-log.md) — Chronological research methodology, search waves, and verification steps.
+  - [sources.md](sources.md) — Master catalog of primary repositories, official docs, and community references with dates and reliability notes.
+  - [findings-index.md](findings-index.md) — Cross-referenced index of verified classes, properties, XML flags, settings keys, and hooks.
+- **Architecture**
+  - [architecture/system-overview.md](architecture/system-overview.md) — Unified OPPO/OnePlus/realme ColorOS 17 architecture & Android 17 (API 37) baseline.
+  - [architecture/oplus-framework.md](architecture/oplus-framework.md) — Proprietary OPlus framework JARs, feature managers, post-effect AGSL pipeline, and system services.
+  - [architecture/component-map.md](architecture/component-map.md) — Exact package names, class paths, partition paths, and runtime dependencies.
+- **Animation (Highest Priority)**
+  - [animation/motion-architecture.md](animation/motion-architecture.md) — Living Flow Design, Fluid Motion, Flexible Feedback, Aurora/Luminous pipeline.
+  - [animation/animation-tiers.md](animation/animation-tiers.md) — `persist.sys.oplus.anim_level`, `debug.systemui.anim_level`, and ColorOS 17 tier gating.
+  - [animation/gesture-transitions.md](animation/gesture-transitions.md) — Quickstep, `FallbackSwipeHandler`, `MultiTriggerPanelView`, `FlexibleTaskController`, third-party launcher bugs.
+  - [animation/spring-physics.md](animation/spring-physics.md) — `CustomRectFSpringAnim`, `MultiDynamicAnimation`, `LauncherContentAnimManager`, `AbsAnimation`, stiffness/damping hooks.
+- **Visual Effects & Rendering**
+  - [visual-effects/liquid-acrylic.md](visual-effects/liquid-acrylic.md) — Liquid Acrylic / Luminous Effect / Liquid Glass vs frosted acrylic trade-offs.
+  - [visual-effects/blur-and-transparency.md](visual-effects/blur-and-transparency.md) — `com.oplus.posteffect.BlurDrawable`, `DrawableShader`, `BackgroundBlurDrawable`, `debug.systemui.gaussblur_level`, `ScrimUtil.DEBUG_LEVEL`.
+  - [visual-effects/rendering.md](visual-effects/rendering.md) — SurfaceFlinger, RenderEngine (`SkiaGL`/`GaneshVk`/`GraphiteVk`), `KawaseBlurDualFilter`, `OplusRenderEffect`, `HardwareRenderer`.
+- **Customization**
+  - [customization/framework-modding.md](customization/framework-modding.md) — `libxposed` API 101/102, Zygisk Next / ReZygisk, KernelSU-Next 3.0+ meta-modules (`Mountify`/`Magic Mount`), `OplusFeatureConfigManager`.
+  - [customization/resource-overlays.md](customization/resource-overlays.md) — `/my_product`, `/my_region`, `/my_heytap` RROs, XML bind-mounts (`com.oplus.app-features.xml`, `com.oplus.oplus-feature.xml`).
+  - [customization/launcher.md](customization/launcher.md) — `OplusLauncher` (`com.android.launcher`) R8 obfuscation, `LayerBlurDrawable`, `RenderEffectDrawable`, `MultiOpenPreStartHelper`.
+  - [customization/systemui.md](customization/systemui.md) — Status bar, Control Center (`OplusQSSimpleHeader`), Fluid Cloud (`CardBackgroundView`), notifications (`OplusCustomRow`), lockscreen.
+  - [customization/themes.md](customization/themes.md) — `.theme` format, `com.oplus.uxdesign`, `com.heytap.themestore`, `OplusBaseFile.rejectTheme`, `/data/theme/`, `/system_ext/media/themeInner/`.
+- **Device Capabilities**
+  - [device-capabilities/classification.md](device-capabilities/classification.md) — OPlus tier segmentation, XML feature flags, `anim_level`, and Realme/OPlus hardware gating.
+  - [device-capabilities/device-restrictions.md](device-capabilities/device-restrictions.md) — Hardware limits (Dimensity 6300 / Mali-G57 MC2 / LPDDR4X) vs software gates on `RMX3943` EU (`EX01`).
+- **Performance**
+  - [performance/laminar-flow-engine.md](performance/laminar-flow-engine.md) — Marketing vs verified technical reality: Laminar Flow / Tidal / Aurora / Luminous Rendering Engines.
+  - [performance/optimization.md](performance/optimization.md) — `com.oplus.athena`, `sys_athena_config_list.xml`, `OplusUIFirstManager`, `Hans`/`OFreezer`, `oiface`, telemetry removal.
+- **Ecosystem**
+  - [ecosystem/projects.md](ecosystem/projects.md) — Major open-source ColorOS 16/17 projects (`ONextBox`, `c17-statusbar`, `ColorOS-Enhance`, `ThemeEnhancer`, `What-Color-OS`, `OShin`, `LuckyTool`, `Oxygen-Customizer`, etc.).
+  - [ecosystem/modules.md](ecosystem/modules.md) — Detailed matrix of LSPosed & KernelSU modules, scopes, APIs, and ColorOS 17 status.
+  - [ecosystem/tools.md](ecosystem/tools.md) — ADB/Shizuku utilities (`TrueColorOS`, `NukeColoros`, `matte`, `AnimLevel`, `homesnap`), symbol scanners (`find_launcher_symbols.py`), OTA tools.
+- **Comparisons**
+  - [comparisons/os-versions.md](comparisons/os-versions.md) — ColorOS 15 vs 16 vs 17, OxygenOS, realme UI convergence, and CN01 vs EX01/EUEX regional differences.
+  - [comparisons/device-tiers.md](comparisons/device-tiers.md) — Flagship vs midrange vs budget (`RMX3943` / Dimensity 6300) capability & modding feasibility comparison.
+- **Roadmap**
+  - [roadmap/modding-opportunities.md](roadmap/modding-opportunities.md) — Ranked modding opportunities tailored to `RMX3943_17.0.0.110(EX01)` with KernelSU-Next.
+  - [roadmap/compatibility-matrix.md](roadmap/compatibility-matrix.md) — Compatibility expectations across tools, modules, root/Xposed stacks, and target device constraints.
+  - [roadmap/unresolved-questions.md](roadmap/unresolved-questions.md) — Technical gaps that cannot be resolved from public internet sources alone.
+  - [roadmap/phase-2-proposal.md](roadmap/phase-2-proposal.md) — Non-destructive Phase 2 local firmware inspection plan (read-only extraction & verification checklist).
+- **Phase 03 — Static Reverse Engineering of the acquired firmware**
+  - [phase-03-static-reverse-engineering/root-cause-report.md](phase-03-static-reverse-engineering/root-cause-report.md) — Executive answer: why `persist.sys.oplus.anim_level=1` renders inconsistently on `RMX3943` (mixed-mode tier configuration).
+  - [phase-03-static-reverse-engineering/animation-tier-matrix.md](phase-03-static-reverse-engineering/animation-tier-matrix.md) — 27-component × 4-tier behaviour matrix.
+  - [phase-03-static-reverse-engineering/property-consumers.md](phase-03-static-reverse-engineering/property-consumers.md) · [feature-gate-precedence.md](phase-03-static-reverse-engineering/feature-gate-precedence.md) · [dependency-graph.md](phase-03-static-reverse-engineering/dependency-graph.md) · [hypothesis-verification.md](phase-03-static-reverse-engineering/hypothesis-verification.md)
+  - [phase-03-static-reverse-engineering/workstream-reports/](phase-03-static-reverse-engineering/workstream-reports/) — per-workstream evidence ledgers (WS 3.1 SystemUI, 3.2 Launcher, 3.3 framework/services, 3.4 material/graphics, 3.5 resources/overlays/config, 3.6 reconciliation).
+  - [phase-03-static-reverse-engineering/catalogues/overlays.md](phase-03-static-reverse-engineering/catalogues/overlays.md) — all 60 RRO overlays with target, priority, `isStatic` and activation state.
+  - [phase-03-static-reverse-engineering/research.db](phase-03-static-reverse-engineering/research.db) · [evidence.jsonl](phase-03-static-reverse-engineering/evidence.jsonl) — structured evidence (findings, property/feature consumers, tier semantics, hypothesis checks).
+- **Phase 04 — Runtime validation (device)**
+  - [phase-04-runtime/README.md](phase-04-runtime/README.md) — environment snapshot, headline result, safety model.
+  - [phase-04-runtime/findings.md](phase-04-runtime/findings.md) — F-4.01 … F-4.07 (SKU disable list, verified blur-engine chain, AppFeature SQLite provider, data-app export downgrade, BlurService facts, overlay-count reconciliation).
+  - [phase-04-runtime/evidence-log.md](phase-04-runtime/evidence-log.md) — chronological lab notebook with every command and trimmed output.
+  - [phase-04-runtime/experiment-plan.md](phase-04-runtime/experiment-plan.md) — staged plan 0 → 5 with decision gates and known unavoidable conflicts.
+  - [phase-04-runtime/module.md](phase-04-runtime/module.md) · [modules/coloros17-blur-enable-v1.zip](phase-04-runtime/modules/coloros17-blur-enable-v1.zip) — Magisk module that removes `com.oplus.blur` from the SKU disable list (sha256 `c9d1531…8b146a`).

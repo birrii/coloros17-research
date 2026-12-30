@@ -1,0 +1,3752 @@
+{
+	"version": 2025102001,
+	"feature": {
+		"colorx": {
+			"iqafrf_white_list": [
+				"com.tencent.ig",
+				"com.pubg.krmobile",
+				"com.vng.pubgmobile",
+				"com.rekoo.pubgm",
+				"com.pubg.imobile",
+				"com.mobile.legends",
+				"com.dts.freefireth",
+				"com.dts.freefiremax",
+				"com.levelinfinite.sgameGlobal",
+				"com.levelinfinite.sgameGlobal.midaspay",
+				"com.ngame.allstar.eu",
+				"com.garena.game.kgtw",
+				"com.dream11.fantasy.cricket.football.kabaddi",
+				"com.ea.gp.fifamobile",
+				"com.activision.callofduty.shooter",
+				"com.supercell.brawlstars",
+				"com.nianticlabs.pokemongo"
+			]
+		},
+		"adp": {
+			"adp_version": 20221011,
+			"temp_lv1": 38000,
+			"temp_lv2": 41000,
+			"cluster_info": 431,
+			"cluster_count": 3,
+			"adp_server_switch": true,
+			"xpu_adjust_switch": true,
+			"cpu_level": [
+				"672000,940800,1132800",
+				"902400,1286400,1248000",
+				"1017600,1401600,1363200",
+				"1228800,1651200,1593600",
+				"1344000,1785600,1843200",
+				"1459200,1920000,1977600",
+				"1555200,2188800,2227200",
+				"1670400,2457600,2476800"
+			],
+			"gpu_level": [
+				285000000,
+				364000000,
+				439000000,
+				515000000,
+				580000000,
+				645000000,
+				765000000,
+				815000000
+			],
+			"xpu_blacklist": [
+				"com.xxx.tmgp.sgame",
+				"com.xxx.tmgp.pubgmhd"
+			],
+			"adp_blacklist": [
+				"com.xxx.tmgp.pubgmhd"
+			]
+		},
+		"preload_config": {
+			"pkg_time_config": [{
+					"pkg": "com.tencent.tmgp.sgame",
+					"timeconfig": [
+						15100,
+						16500,
+						20000
+					]
+				},
+				{
+					"pkg": "com.happyelements.AndroidAnimal",
+					"timeconfig": [
+						5500,
+						7600,
+						9000
+					]
+				},
+				{
+					"pkg": "com.tencent.tmgp.pubgmhd",
+					"timeconfig": [
+						9700,
+						12300,
+						14000
+					]
+				},
+				{
+					"pkg": "com.tencent.jkchess",
+					"timeconfig": [
+						15800,
+						23900,
+						25000
+					]
+				},
+				{
+					"pkg": "com.qqgame.hlddz",
+					"timeconfig": [
+						5000,
+						7100,
+						8500
+					]
+				},
+				{
+					"pkg": "cn.jj",
+					"timeconfig": [
+						5500,
+						6900,
+						8000
+					]
+				},
+				{
+					"pkg": "com.miHoYo.Yuanshen",
+					"timeconfig": [
+						16300,
+						19000,
+						22000
+					]
+				},
+				{
+					"pkg": "com.minitech.miniworld.nearme.gamecenter",
+					"timeconfig": [
+						10500,
+						12700,
+						15000
+					]
+				},
+				{
+					"pkg": "com.netease.sky.nearme.gamecenter",
+					"timeconfig": [
+						7900,
+						8600,
+						10000
+					]
+				},
+				{
+					"pkg": "com.ztgame.bob",
+					"timeconfig": [
+						6000,
+						7800,
+						9000
+					]
+				},
+				{
+					"pkg": "com.tencent.lolm",
+					"timeconfig": [
+						20200,
+						26600,
+						28000
+					]
+				},
+				{
+					"pkg": "com.tencent.tmgp.cf",
+					"timeconfig": [
+						29500,
+						38600,
+						35000
+					]
+				},
+				{
+					"pkg": "com.netease.mc.nearme.gamecenter",
+					"timeconfig": [
+						6000,
+						8800,
+						10000
+					]
+				},
+				{
+					"pkg": "com.tencent.KiHan",
+					"timeconfig": [
+						35500,
+						42800,
+						40000
+					]
+				},
+				{
+					"pkg": "com.supercell.clashofclans.nearme.gamecenter",
+					"timeconfig": [
+						3000,
+						4500,
+						5000
+					]
+				},
+				{
+					"pkg": "com.tencent.tmgp.speedmobile",
+					"timeconfig": [
+						9600,
+						12100,
+						14000
+					]
+				}
+			]
+		},
+		"frameQuality": {
+			"version": "2025102001",
+			"fqVersion": 1,
+			"device": "macan-export",
+			"highRefreshRate": {
+				"com.kiloo.subwaysurfers": 2,
+				"com.garena.game.codm": 1,
+				"com.supercell.clashofclans": 2,
+				"com.axlebolt.standoff2": 2,
+				"com.casual.bloodstrike": 2,
+				"com.activision.callofduty.shooter": 1,
+				"com.ea.games.r3_row": 2,
+				"com.supercell.brawlstars": 2
+			},
+			"memcRefreshRate": {
+				"com.vng.pubgmobile": 4,
+				"com.levelinfinite.sgameGlobal": 4,
+				"com.mobile.legends": 4,
+				"com.mobile.legends:UnityKillsMe": 4,
+				"com.tencent.ig": 4,
+				"com.pubg.imobile": 4,
+				"com.levelinfinite.sgameGlobal.midaspay": 4,
+				"com.pubg.krmobile": 4,
+				"com.dts.freefiremax": 4,
+				"com.rekoo.pubgm": 4,
+				"com.dts.freefireth": 4,
+				"com.dfjz.moba.nearme.gamecenter": 4
+			},
+			"frameQualityConfigMap": {
+				"com.miHoYo.Yuanshen": {
+					"custom_fi_er": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31"
+									}
+								}
+							}
+						}
+					},
+					"custom_fi_sr": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									},
+									"OsrtEnhancer": {
+										"spec": "130"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									},
+									"OsrtEnhancer": {
+										"spec": "130"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									},
+									"OsrtEnhancer": {
+										"spec": "130"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "130"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"45": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"30": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"45": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"30": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"45": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"30": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								},
+								"24": {
+									"OsrtEnhancer": {
+										"spec": "120"
+									}
+								}
+							}
+						}
+					},
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_er": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"45": {
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"30": {
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_21"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"45": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"30": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"45": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"30": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								},
+								"24": {
+									"DaprEnhancer": {
+										"spec": "ERSR_31_L"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"45": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"30": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"24": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"45": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"30": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"24": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"45": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"30": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								},
+								"24": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.miHoYo.hkrpg": {
+					"gles": {
+						"custom_fi_sr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							}
+						},
+						"custom_fi_er": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_60"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_60"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_X_60"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "EXTREME_X_60"
+										}
+									}
+								}
+							}
+						},
+						"custom_fi": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							}
+						},
+						"custom_er": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_60",
+											"flag": "2"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_60"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "EXTREME_30"
+										}
+									}
+								}
+							}
+						},
+						"custom_sr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"45": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"30": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"24": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"45": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"30": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"24": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"45": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"30": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									},
+									"24": {
+										"OsrEnhancer": {
+											"spec": "SR"
+										}
+									}
+								}
+							}
+						},
+						"custom_hdr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							}
+						}
+					},
+					"vulkan": {
+						"custom_fi_sr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							}
+						},
+						"custom_fi_er": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_11"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_11"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_21"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_21"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_31"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										},
+										"DaprEnhancer": {
+											"spec": "ERSR_31"
+										}
+									}
+								}
+							}
+						},
+						"custom_fi": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "7"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OfrcEnhancer": {
+											"spec": "9"
+										}
+									},
+									"30": {
+										"OfrcEnhancer": {
+											"spec": "6"
+										}
+									}
+								}
+							}
+						},
+						"custom_sr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									},
+									"30": {
+										"OsrtEnhancer": {
+											"spec": "110"
+										}
+									}
+								}
+							}
+						},
+						"custom_er": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "ERSR_11"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "ERSR_11"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "ERSR_31",
+											"flag": "2"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "ERSR_31"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"DaprEnhancer": {
+											"spec": "ERSR_31"
+										}
+									},
+									"30": {
+										"DaprEnhancer": {
+											"spec": "ERSR_31"
+										}
+									}
+								}
+							}
+						},
+						"custom_hdr": {
+							"balance_low": {
+								"45": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							},
+							"high": {
+								"49": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							},
+							"xMode": {
+								"49": {
+									"60": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"45": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"30": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									},
+									"24": {
+										"HDREnhancer": {
+											"spec": "ON"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.dts.freefireth": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.dts.freefiremax": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.tencent.ig": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.pubg.krmobile": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.vng.pubgmobile": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.rekoo.pubgm": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.pubg.imobile": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.levelinfinite.sgameGlobal": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.levelinfinite.sgameGlobal.midaspay": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.mobile.legends": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.mobile.legends:UnityKillsMe": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.dfjz.moba.nearme.gamecenter": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.ngame.allstar.eu": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.garena.game.kgtw": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "9"
+									}
+								},
+								"45": {
+									"OfrcEnhancer": {
+										"spec": "7"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					},
+					"custom_hdr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"HDREnhancer": {
+										"spec": "ON"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.dream11.fantasy.cricket.football.kabaddi": {
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.ea.gp.fifamobile": {
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.activision.callofduty.shooter": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.garena.game.codm": {
+					"custom_fi": {
+						"balance_low": {
+							"45": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"120": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"90": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"60": {
+									"OfrcEnhancer": {
+										"spec": "12"
+									}
+								},
+								"40": {
+									"OfrcEnhancer": {
+										"spec": "10"
+									}
+								},
+								"30": {
+									"OfrcEnhancer": {
+										"spec": "6"
+									}
+								}
+							}
+						}
+					},
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.supercell.brawlstars": {
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				},
+				"com.nianticlabs.pokemongo": {
+					"custom_sr": {
+						"balance_low": {
+							"45": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"high": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						},
+						"xMode": {
+							"49": {
+								"common": {
+									"DsrEnhancer": {
+										"spec": "SR"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

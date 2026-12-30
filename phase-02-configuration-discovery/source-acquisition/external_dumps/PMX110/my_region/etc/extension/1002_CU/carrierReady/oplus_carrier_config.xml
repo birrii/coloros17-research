@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<boolean name="enable_video_background_bool" value="true"/>
+	<string name="oplus_carrier_ims_rtp_redun_ortc_url_string">https://rtc-api-cn.heytapmobi.com</string>
+</carrier_config>
+<!-- Timestamp 2024-08-03T15:28:15 #177253 -->

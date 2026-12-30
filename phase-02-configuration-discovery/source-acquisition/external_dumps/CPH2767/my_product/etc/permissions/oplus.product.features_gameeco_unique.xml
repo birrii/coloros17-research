@@ -1,0 +1,32 @@
+<oplus-config>
+    <!-- Xueliang @GAMEECO.COOLEFFECT.PM, 2024/02/28, Add for play mode feature start -->
+    <oplus-feature name="oplus.software.game.playmode_enable"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.GP, 2025/02/12, Add for gp feature start -->
+    <oplus-feature name="oplus.software.support_gp.oneplus_colorx"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.VULKAN, 2025/07/16, Add for vulkan feature start -->
+    <oplus-feature name="oplus.software.display.game.support_vulkan"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.OFRC, 2025/06/26, Add for ofrc feature start -->
+    <oplus-feature name="oplus.software.display.game.ofrc_enable"/>
+    <!-- end -->
+    <!-- Xueliang @GAMEECO.COOLEFFECT.PM, 2024/02/28, Add for play mode feature start -->
+     <oplus-feature name="oplus.software.shoulderkey_support"/>
+    <!-- end -->
+    <!-- Tianchenjian @GAMEECO.COOLEFFECT.HM, 2025/08/21, Add for hummingbird feature start -->
+    <oplus-feature name="oplus.software.game.hummingbird"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.EDR, 2025/08/28, Add for edr feature start -->
+    <oplus-feature name="oplus.software.display.game.hdr3.0_enable"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.OSR, 2025/08/28, Add for osr feature start -->
+    <oplus-feature name="oplus.software.display.game.osr_enable"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.OSR2.0, 2025/08/28, Add for osr2.0 feature start -->
+    <oplus-feature name="oplus.software.display.game.otsr_enable"/>
+    <!-- end -->
+    <!-- ZhangYelin @GAMEECO.COOLEFFECT.DAPR, 2025/08/28, Add for dapr feature start -->
+    <oplus-feature name="oplus.software.display.game.dapr_enable"/>
+    <!-- end -->
+</oplus-config>

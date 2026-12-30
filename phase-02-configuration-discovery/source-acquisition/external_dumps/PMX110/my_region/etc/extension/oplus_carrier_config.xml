@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<string name="gps.supl_host">supl.bd-caict.com</string>
+	<string name="gps.a_glonass_pos_protocol_select">15</string>
+	<string name="oplus_carrier_ims_voip_odmf_url_string">ortc-signal-cn.heytapmobi.com</string>
+</carrier_config>
+<!-- Timestamp 2026-08-12T22:02:15 #1742182 -->

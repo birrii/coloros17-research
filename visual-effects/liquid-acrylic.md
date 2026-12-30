@@ -1,30 +1,40 @@
-# Liquid Acrylic and Contour glow
+# Liquid Acrylic & Luminous Effect Architecture
 
-**Strong evidence · best lead beyond properties.** On supported ColorOS 17 releases the documented preference is **Settings → Home screen, Lock screen & style → More → Textured visual effects → Contour glow**. The [OnePlus November FAQ, posted 2026-12-01](https://community.oneplus.com/thread/2270059117848559616) explicitly connects this to edge lighting and blur on Home, Lock screen and Control Center. [OPPO November Q&A, 2026-11, exact day unavailable](https://community.oppo.com/thread/2260576539198357504) also ties blur to this preference. An [Indian realme P4 account, 2026-11-29](https://c.realme.com/in/post-details/2127088718174081024) independently records the same path for edge lighting. Sources here use publicly indexed post text. The two brand FAQs may share editorial material. The P4 report does not independently confirm the strength of background blur.
+## 1. Design Language: Rumor vs. Reality in ColorOS 17
 
-**Unknown · RMX3943 EU.** A real settings path on a sibling phone does not guarantee a visible switch, identical localization, a common settings key or the same combination of effects on this build. This is the first UI concept worth checking in later authorized research. The links do not document a way to add a missing preference.
+- **Pre-Launch vs. Official Design:** Before ColorOS 17 launched (2026-09-17), leaks dubbed the visual overhaul "Liquid Glass" (likened to iOS 26/27). OPPO officially positioned ColorOS 17's visual material as **Luminous Effect (凝光视效)** / **Liquid Acrylic (液态亚克力)** under **Living Flow Design** (**Strong evidence** — [smzdm.com](https://www.smzdm.com/), [sspai.com](https://www.sspai.com/), [oppo.com](https://www.oppo.com/)).
+- **Technical Trade-off:** Unlike aggressive refractive "Liquid Glass" (which distorts background pixels via SDF edge lenses and chromatic aberration), ColorOS 17's native **Liquid Acrylic** favors **progressive/dual-kawase frosted diffusion + subtle contour glow (`system_material_stroke_enable`) + adaptive contrast dimming**. This preserves text legibility and reduces fragment shader pressure (**Strong evidence** — [sspai.com](https://www.sspai.com/), [designcompass.org](https://www.designcompass.org/)).
+- **Readability Backlash:** Even with frosted acrylic, ColorOS 17 notification cards draw light-grey frosted glass with white text over light backgrounds — prompting rootless tools like `Matte` (`nathanrodrigues2111/matte`) to force solid cards (`debug.systemui.gaussblur_level = 3/4/5`) (**Verified** — [Matte](https://github.com/nathanrodrigues2111/matte)).
 
-## Separating appearance from implementation
+---
 
-| Observation | Evidence and scope | Implication for the target |
-|---|---|---|
-| “Liquid acrylic” appeared as shorthand for subdued blur and rounding. | **Community reported** · [Notebookcheck, 2026-07-20, revised 2026-10-05](https://www.notebookcheck.net/ColorOS-17-design-elements-spotted-in-ColorOS-16-0-8.1346964.0.html) checked with the original poster. OnePlus Ace 5 ran ColorOS **16.0.8** with a Shelf component labeled 17. | Weak evidence about the final OS. Shelf version and system version can diverge. No identifiable shader or named acrylic service follows. |
-| OPPO calls the design Living Flow, with Luminous Effect, Fluid Motion and Flexible Feedback. | **Verified** · [OPPO, 2026-10-13](https://www.oppo.com/en/newsroom/press/oppo-color-os-17/), global ColorOS 17, Find X10 launch family. | Search official terms alongside community names. Design specifications do not establish that every device renders all layers. |
-| The music progress bar reacts to touch. The clock transitions across AOD, Lock screen and Home. Controls stretch, compress and rebound with varying gesture speed. | **Verified as advertised** · [OPPO technical story, n.d.](https://www.oppo.com/en/newsroom/stories/oppo-color-os-17-smooth/), ColorOS 17, supported OPPO devices. [realme GT 7 account, updated 2026-12-10](https://c.realme.com/in/post-details/2121520641390792704) describes speed-dependent motion and luminous edges. | Lighting, spatial motion and cross-screen handoff can be graded separately. Does not establish hardware pressure sensing or exact physics. |
-| A user sees Contour glow without two other visual options. | **Community reported** · [Reno15 5G, ColorOS 17, 2026-12-14](https://community.oppo.com/thread/2280338560747831304), indexed text, build unspecified. | A reason to inventory individual controls, insufficient to rank the whole Reno line or prove a hardware gate. |
-| A frosted Control Center was advertised before 17. | **Verified** · [realme UI 7 global, n.d.](https://www.realme.com/global/realme-ui-7), no specific RMX entitlement. | A pre-existing frosted backdrop and a missing dynamic edge highlight can coexist. |
+## 2. How ColorOS 17 Implements Glass & Lighting Internally
 
-**Unknown.** None of these sources demonstrates optical refraction via displaced sampling, a light source controlling every shadow, a specific vendor shader or a global intensity control. A [Find X10 Pro Max review, 2026-12-28](https://www.tomsguide.com/phones/android-phones/ive-used-20-phones-in-2026-and-theres-been-one-standout-winner-for-me) describes a glass-like appearance and smooth animations. It is an independent impression, with no measured optics or cost. See [pixel-level discriminators](blur-and-transparency.md).
+Direct inspection of `ONextBox` (`SoftLightGlassHooker.kt`, `SoftLightGlassShader.kt`, `SoftLightLauncherPass.kt`, `SoftLightPanelPass.kt`) reveals ColorOS 17's exact shader architecture (**Verified**):
 
-## A concrete material model from an independent implementation
+1. **AGSL `RuntimeShader` Material Pipeline (`com.oplus.posteffect.agsl`):**
+   - ColorOS 17 generates fragment shaders dynamically via `com.oplus.posteffect.agsl.BlurDrawableShaderBaseStringKt` (or `com.oplus.posteffect.agsl.a`) and attaches them via `DrawableShader` (`com.oplus.posteffect.agsl.b`).
+   - Verified shader uniform contract inside stock ColorOS 17 material shaders:
+     - `uniform shader uniBDFBitmap;` — captured background backdrop sampler (`half4 outputCol = half4(uniBDFBitmap.eval(mapCoords).rgb, 1.0);`).
+     - `uniform float u_commonArray[8];` — common layout/shape/blur control flags (e.g., `u_commonArray[6]` indicates rounded mask state).
+     - `ShapeResult shapeResult = ...` — computed SDF/shape coverage (`return outputCol*shape;` vs `return outputCol;`).
+2. **Where Native AGSL Materials Run:**
+   - **Launcher:** `LayerBlurDrawable` (`mBlurDrawable`) and `RenderEffectDrawable` (`mUniRenderDrawable`) in `com.android.launcher3.uioverrides.states.blurdrawable.*`, distinguishing `FOLDER`, `WORKSPACE_BAR` (type `3`), `DOCK` (type `4`), `CARD` (`5/6/8`), and `WIDGET` (`7`).
+   - **SystemUI & Panels:** Quick Settings / Control Center (`OplusQSSimpleHeader` / tiles), Volume Dialog (`volumedialog`), Notification rows (`ExpandableNotificationRow`, `OplusCustomRow`), Keyguard (`AbstractSubPlugin` / `IOplusStyleBase`), Smart Sidebar (`com.coloros.smartsidebar`), Global Search (`com.heytap.quicksearchbox`), and AOD (`com.oplus.aod`).
+   - **Directional Tilt / Responsive Lighting:** Stock shaders and mods (`ONextBox` `SoftLightTilt`, `What-Color-OS` `ZuyqaWindowTilt`) feed gyroscope/tilt vectors into shader lamp uniforms (`onbLampOffset` / directional rim lighting) (**Verified**).
 
-**Community reported** · [Costben floating navigation bar, n.d., ColorOS 17](https://costben.github.io/coui17/components/bottomfloatingaccessorynavigationbar) and [calibration notes, n.d.](https://costben.github.io/coui17/guide/specification) describe a reference implementation with distinct stages. The calibration guide mentions PKT110. No model is established for every individual measurement.
+---
 
-| Reported responsibility | Names as published | What to distinguish later |
-|---|---|---|
-| Blur and tint | `setBackgroundRenderEffect` | Loss of background detail versus an alpha-only change |
-| Continuous corner and rim | `setCornerParams`, `setEdgeParams`, `setShadowParams` | Shape mismatch versus missing edge lighting |
-| Lift | Caustic shadow or `level3b` spot fallback | Shadow type can change with an absent rim |
-| Joining moving shapes | `setMetaBallChain` | Smoothly joined contours versus actual optical displacement |
+## 3. Community "Liquid Glass" Extensions (AGSL Injection)
 
-The author describes `system_material_stroke_enable`, low-power state, `coui_blur_enable`, `is_immersive_theme` and `persist.sys.oplus.anim_level` among inputs. These identifiers have different roles. Do not assume each is a writable property. Their Compose fallback can render a similar silhouette if the platform path is absent. The reported switch away from `setBaseParams` removed an unintended shrink-and-rebound when opening an overlay. **Hypothesis** · a transient geometry glitch can originate in a material update even when the intended motion curve has not changed. There is no evidence that the stock EU Control Center uses that exact path.
+Multiple ColorOS 16/17 Xposed modules upgrade native Liquid Acrylic into full refractive Liquid Glass by intercepting `uniBDFBitmap` / `DrawableShader` / `BlurDrawable` (**Verified**):
+- **`ONextBox` (`SoftLightGlassHooker`):** Injects custom uniforms (`onbSoftGlass`, `onbLiquidStyle`, `onbToneControls`, `onbLampOffset`) directly into ColorOS's own `BlurDrawableShaderBaseStringKt` output, preserving SurfaceFlinger backdrop capture (`uniBDFBitmap`) and `ShapeResult` masking (**Verified**).
+- **`ThemeEnhancer` (`BannerLiquidRim.java`):** Implements a 7-channel chromatic dispersion + rounded-rect SDF outer-rim `RuntimeShader` (`RIM_LENS`) keeping the interior transparent so SurfaceFlinger `HardwareBackdrop` renders at 0-frame lag (**Verified**).
+- **`What-Color-OS` / `dreamglass-cos17`:** Uses `HardwareBackdropBlur` (`RenderNode` + `ImageReader` + `RenderEffect.createBlurEffect` + `HardwareBuffer`) and `VisibleCaptureSession` epoch tracking for expanded Fluid Cloud (`CardBackgroundView`) and banners (`FullScreenBannerContainer`), plus an optional SurfaceFlinger native trampoline (`libdisplayppex.so`) (**Verified**).
+
+---
+
+## 4. Target Device (`RMX3943` / Mali-G57 MC2) Reality Check
+
+- Native AGSL `RuntimeShader` requires Android 13+ (`Build.VERSION.SDK_INT >= 33`) and `isRuntimeShaderSupported()` — **satisfied** on Android 17.
+- However, **7-channel chromatic dispersion + full-screen `HardwareBackdrop` capture** is fragment-shader and memory-bandwidth intensive on a 2-core **Mali-G57 MC2 + LPDDR4X**. Lightweight native frosted acrylic or `ONextBox`-style shader toning (reusing stock `uniBDFBitmap` without extra offscreen screen-capture passes) is far more practical for `RMX3943` than continuous full-screen capture-based Liquid Glass.

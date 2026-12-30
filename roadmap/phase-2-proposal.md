@@ -1,29 +1,54 @@
-# Phase 2 proposal · read-only verification
+# Phase 2 Proposal — Read-Only Local Firmware & Runtime Verification
 
-**Status** · proposed only. No device contact, firmware analysis, module execution or modification occurred in Phase 1. Future work requires separate authorization and suitable evidence. Start with supplied documentation, existing recordings and legally available matching artifacts.
+This proposal outlines a structured, **non-destructive** Phase 2 workflow to answer the [unresolved questions](unresolved-questions.md) on `RMX3943_17.0.0.110(EX01)` before writing or flashing any persistent mod.
 
-## 1. Fix the comparison identity
+---
 
-Record model, region, build identifier, platform branch, Launcher, Settings, SystemUI and plugin versions, active theme, navigation mode, display policy and any pre-existing modifications. Remove serials, account details and notification content. Label unknowns. Do not substitute an Indian rollout or Chinese donor build.
+## Stage 1: Non-Destructive Read-Only Property & Partition Snapshot
 
-## 2. Trace the selection of one effect
+*(Zero writes; read-only inspection once user authorizes device/dump access)*
 
-Start with the reported broken outline or transition at level 1. Map each candidate consumer to its input type, default, range, invalid-value handling, read timing, override order and output. Trace [material](../visual-effects/liquid-acrylic.md) and [window motion](../animation/gesture-transitions.md) separately. Distinguish a literal key reference from executed behavior. Preserve evidence locations and revisions. If matched evidence is unavailable, narrow the claim to the observed UI.
+1. **System Properties & Settings Baseline:**
+   - *(Already captured in `prop.txt`)*: `persist.sys.oplus.anim_level=3`, `ro.oplus.lightos=true`, `ro.oplus.os_type=light_low`, `ro.oplus.image.my_stock.type=GDPR_realme-Light`.
+   - Still capture `Settings.System` & `Settings.Secure` keys (`system_material_blur_enable`, `system_material_stroke_enable`, `animationBlurrySwitch`, `qs_settings_fluid_glass_switch`).
+2. **Remaining Feature XML & RRO Extraction (Read-Only):**
+   - *(`my_product/etc/extension/` & `my_stock/etc/extension/` already captured in `oplus_dump`)*
+   - Still pull `/my_region/etc/extension/*.xml`, and list `/my_product/overlay/`, `/my_stock/overlay/`, `/my_region/overlay/`, `/odm/etc/precache/`.
+3. **Package & Version Inventory:**
+   - Record exact `versionCode` / `versionName` and APK paths for:
+     - `com.android.launcher`
+     - `com.android.systemui`
+     - `com.android.settings`
+     - `com.oplus.athena`
+     - `com.oplus.uxdesign` / Theme Store
+     - `com.oplus.wallpapers` / `com.oplus.posteffect`
 
-## 3. Establish a stock-state observational baseline
+## Stage 2: Offline APK & Native Symbol Inspection (Zero Device Risk)
 
-| Scene | Compare | Measurements |
-|---|---|---|
-| Home icon → app → Home | Same app warm, cold and rapidly reopened | First drawn frame, interactive readiness, icon center and window size |
-| Swipe to Overview | Slow release, fast release and reversal before commitment | Position at release, settling time, reversals and target selection |
-| Notification → Control Center | Similar drag distance at different speeds | Per-row lag, rebound, clip radius, edge brightness and backdrop detail |
-| Home, Lock and shade | Existing matched theme and power state | Outline, tint, real blur, shadow and content legibility separately |
-| Background return | Fixed app sequence and delay | Process continuity, restored state and reload latency |
+4. **OplusLauncher Symbol Mapping:**
+   - Run `ColorOS17HomeToolkit`'s `tools/find_launcher_symbols.py` (`androguard`) against the pulled `OplusLauncher.apk` to establish exact R8 mappings.
+   - Decompile/inspect `CustomRectFSpringAnim`, `LauncherContentAnimManager`, `MultiDynamicAnimation`, `LayerBlurDrawable`, `RenderEffectDrawable`, and `com.oplus.posteffect.drawable.*` to document stock spring constants per `AnimType` and per `anim_level`.
+5. **SystemUI & PostEffect Contract Verification:**
+   - Inspect `com.android.systemui` & framework JARs (`oplus-framework.jar`, `oplus-services.jar`) for:
+     - `ScrimUtil.DEBUG_LEVEL` branches (`-1..5`)
+     - `com.oplus.posteffect.agsl.DrawableShader` / `BlurDrawableShaderBaseStringKt`
+     - `com.oplus.posteffect.BlurDrawable` & `OplusRenderEffect.createGradientBlurEffect`
+     - `OplusMultiLayerBlurManager` & `CardBackgroundView`
+6. **RenderEngine / SurfaceFlinger Backend Check:**
+   - Verify active RenderEngine backend (`SkiaGL` vs `GaneshVk` vs `GraphiteVk`) via `dumpsys SurfaceFlinger` and check `libdisplayppex.so` / Skia blur filter presence without modifying binaries.
 
-Use only available, consented observations. Never label a previously modified installation stock without provenance. Start with five repeats per condition as a pilot, then increase the sample if variation is high. Match refresh, content, temperature, charging and capture method. Report per-trial failures, median and range. Do not present a small pilot as a tail-latency study. Screen capture may impose load and cannot recover physical touch latency.
+## Stage 3: Reversible Experimental Validation Order
 
-## 4. Produce a decision record
+Once Phase 2 inspection confirms exact targets:
 
-For each Q-ID record source revision, observed state, competing explanation, result, confidence and remaining uncertainty. A candidate progresses only with a matched consumer and a measurable outcome. A later modification proposal would additionally require exact dependencies, a recovery plan, a single variable and explicit authorization. Exclude bypasses, kernel work, thermal overrides and destructive operations.
+1. **Test A (Reversible Shell/ADB Prop Trial):** Temporarily test `debug.systemui.gaussblur_level=1`, `system_material_blur_enable=1`, and `debug.systemui.anim_level=1` + `am crash com.android.systemui`, measuring 120Hz frame pacing (`dumpsys gfxinfo com.android.systemui`) on Mali-G57 MC2.
+2. **Test B (KernelSU-Next XML Bind-Mount Prototype):** Build a minimal, OTA-safe `post-fs-data.sh` module (using `Mountify`/`Magic Mount`) stripping the verified `LightOS` & blur disable flags (`gauss_blur_disabled`, `pan_view_gauss_blur_disabled`, `disable_volume_blur`, `home_gesture_light_animation`, `windowanimaiton.light`, `light_weight_os`, `OVERLAY_DISABLED`) from `/my_product/etc/extension/*.xml` and `/my_stock/etc/extension/*.xml`, paired with `resetprop persist.sys.oplus.anim_level 1` and `ro.oplus.display.disable.volume_blur 0`.
+3. **Test C (LSPosed `libxposed` API 102 Stack):** Verify `Zygisk Next`/`ReZygisk` + `LSPosed 2.2.0+` + boot-rescue safety (`5x Vol+` SystemUI reset) before deploying surgical `CustomRectFSpringAnim` / `OplusLauncherPerfHooks` / `AthenaPolicyHooker` / `ColorOS-Archive-To-Open` mods.
 
-**Exit criterion** · deliver a component-by-component answer for Q1–Q5 or document exactly which missing artifact prevents it. A verified absence of a customization path for one effect is a useful result.
+---
+
+## Exit Criteria for Moving to Implementation
+
+- Confirmed exact `OplusLauncher` `versionCode` and verified spring/Quickstep class signatures.
+- Confirmed exact `/my_product/etc/extension/*.xml` capability gates on `RMX3943_17.0.0.110(EX01)`.
+- Measured 120Hz frame-time baseline vs live-blur load on Dimensity 6300 / Mali-G57 MC2.
