@@ -76,3 +76,41 @@ Vuốt lên (Launcher, tiến trình com.android.launcher)
 
 - Mọi kết luận "lớp X nằm ở đâu" dựa trên **class_defs** của dex (script `dex_classes.py`), không dựa trên việc chuỗi tên xuất hiện trong dex (chuỗi xuất hiện cả khi chỉ tham chiếu).
 - Chưa chạy thiết bị, chưa đặt hook, chưa sửa file gốc.
+
+## 7. Chuỗi đã nối được (bước tiến mới)
+
+**Call site của `adjustLeashAtRecentStart` đã tìm ra:**
+
+```
+RecentsTransitionHandler$RecentsController.start(TransitionInfo, Transaction, Transaction, TransitionFinishCallback)
+  └─ với mỗi leaf task:
+       TransitionUtil.newTarget(change, mode, info, t, leashMap) -> RemoteAnimationTarget
+       t.setAlpha(leash, 1.0f)
+       nếu AdaptiveSmoothShellAnimManager.getInstance().isRemoteToRecentContinuous():
+            leash = adjustLeashAtRecentStart(change, t, mLeashMap)
+            TransitionLog.always("recents continuous, don't reparent leash")
+            newTarget(change, mode, leash, false)      // không reparent
+```
+
+Nghĩa là: khi chế độ "continuous" bật, **Shell giữ nguyên leash** của cửa sổ app thay vì reparent — đây chính là cơ chế nối liền cú vuốt của Launcher với Recents của Shell.
+
+**Vị trí các lớp OEM transition (kiểm bằng class_defs):**
+
+| Dex | Lớp |
+|---|---|
+| SystemUI `classes4.dex` | `com/oplus/transition/ShellContinuousTransitionController`, `OplusShellLightOSTransition`, `OplusAnimationController`, `OplusRotationAnimationController`, `OplusCompatModeAnimationController`, `FlexibleSubDisplayTransition`, `FlexibleTransitionUtils`, `OplusTransitionReflectionHelper` |
+| SystemUI `classes9.dex` | **`com/oplus/transition/SpringSlideAnimationController`** (kèm `SpringSlideAnimationController$SpringSlideAnim`), `ShellContinuousTransitionUtils`, `OplusShellDynamicLogConfig` |
+| SystemUI `classes3.dex` | `AdaptiveSmoothShellAnimManager` (ủy thác sang `ShellContinuousTransitionController`) |
+
+`AdaptiveSmoothShellAnimManager.isRemoteToRecentContinuous()` chỉ là wrapper gọi `ShellContinuousTransitionController.isRemoteToRecentContinuous()`.
+
+## 8. Ảnh hưởng tới 05.6B
+
+`SpringSlideAnimationController` nằm ở **Shell (SystemUI)**, không phải Launcher. Vì vậy mọi kết luận 05.6B về spring 7 kênh chỉ phủ **route Home trong tiến trình Launcher**. Route Recents có thể dùng một bộ spring khác ở Shell — cần đọc `SpringSlideAnimationController` (classes9.dex) trước khi hợp nhất đặc tả.
+
+## 9. Việc kế tiếp (đúng thứ tự)
+
+1. Đọc `SpringSlideAnimationController` (classes9.dex) — tham số, kênh, ai gọi.
+2. Đọc `ShellContinuousTransitionController.isRemoteToRecentContinuous()` — điều kiện bật continuous.
+3. Xác định Launcher có ghi transaction trong lúc vuốt (U3) để biết vùng nào Shell ghi.
+4. Snapshot/thumbnail (U4) và finish callback (U5).
