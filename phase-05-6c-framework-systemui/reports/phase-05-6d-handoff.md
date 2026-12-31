@@ -68,3 +68,17 @@ Trên RMX3943 blur bị tắt ở **feature** (`gauss_blur_disabled`) và ở **
 1. `BlurConfig` truyền bán kính nào khi `isGaussBlurDisabled=true`?
 2. `BlurTypePlatformStatic` có đọc screenshot tĩnh (nên vẫn "chạy" dù gauss tắt) hay không?
 3. `system_material_stroke_enable=0` chặn stroke ở đâu (Java hay native)?
+
+## 05.6C-3 — Knowledge delta và quy trình
+
+Knowledge base: `BLURNIE-KNOWLEDGE-INDEX.json` + `BLURNIE-KNOWLEDGE-CHECKLIST.md` (184 mục).
+Delta của phase này:
+
+| Hành động | ID |
+|---|---|
+| Nâng lên `STATICALLY_VERIFIED` | SHL-13 (finish callbacks), GEO-04 (IS_LIGHTOS origin), GEO-05 (0x10000), BLR-05 (ViewBlurProxy) |
+| Hạ xuống `PARTIALLY_UNDERSTOOD` | SHL-11 (per-frame writers — mở lại U3) |
+| Mục mới thêm | CFG-14 (Group F), BLR-11 (Gaussian), GEO-06 (chuỗi getRoundedCornersIfNeed) |
+| Sửa kết luận | U3: `p1` là lambda tổng hợp, `lb` là observer; C1: mệnh đề level-3-ngoài-keyguard đảo chiều |
+
+Mọi phase sau phải chạy `python3 tools/blurnie_knowledge.py validate` trước khi commit.

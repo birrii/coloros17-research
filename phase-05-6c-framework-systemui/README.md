@@ -64,3 +64,23 @@ Thư mục: `phase-05-6c-framework-systemui/`
 | `evidence.jsonl` | EV-016 … EV-025 (10 claim mới) |
 
 Kết luận ngắn: mất nền ở mức 1–2 là **`setCurrentMaterialColor(0)`** (không phải blur hỏng), cộng với việc máy tắt gauss blur ở mức feature.
+
+## Quy trình bảo trì tri thức (BẮT BUỘC cho mọi phase sau)
+
+Nguồn sự thật: `BLURNIE-KNOWLEDGE-INDEX.json` (184 mục, ID ổn định).
+Bản người đọc: `BLURNIE-KNOWLEDGE-CHECKLIST.md` (sinh tự động).
+Công cụ: `python3 tools/blurnie_knowledge.py generate|validate`.
+
+Mỗi phase phải:
+1. Đọc checklist trước khi bắt đầu.
+2. Xác định các ID bị ảnh hưởng.
+3. Rà bằng chứng tương ứng.
+4. Cập nhật mục đã có.
+5. Thêm mục mới (ID mới, không tái sử dụng).
+6. Ghi lại kết luận bị sửa/phản bác (đánh dấu `CONTRADICTED` hoặc `RETIRED`, không xoá ID).
+7. Cập nhật `dependencies`.
+8. Chạy `generate` để làm mới dashboard.
+9. Chạy `validate` (trùng ID, đủ ID bắt buộc, phụ thuộc phân giải, Markdown/JSON đồng bộ).
+10. Đưa "knowledge delta" vào báo cáo cuối phase.
+
+Không phase nào được âm thầm vô hiệu hoá kết luận đã ghi.
