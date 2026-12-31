@@ -1,0 +1,13 @@
+channel,start_value,destination,initial_velocity,parameter_source,threshold,completion,cancellation,evidence
+RECT_CENTER_X,current rect centerX,target rect centerX,SwipeUpHandlerCallbacks.initAnimStartVelocity -> gda.N1 (scaled+clamped),ti.gde.gdi(speed),0.75*minVisibleChange,isAtEquilibrium -> value=target velocity=0,setCurrentPlayTime/end via animator,verified 05.6B
+RECT_Y,current rect Y (top or bottom),target rect Y,initAnimStartVelocity,N1,ti.gde.gdk(speed),0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+RECT_WIDTH or HEIGHT,current width/height,target,initAnimStartVelocity width,ti.gde.gde(speed),0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+RECT_RADIO,current height/width ratio,target ratio,initAnimStartVelocity radio,ti.gde.gdj(speed),0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+RECT_RADIUS,current corner radius,target radius,initAnimStartVelocity radius,ti.gde.gdh(speed),0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+RECT_ALPHA,current alpha,1.0 (or 0.8 when AnimationType.gdj()),not initialised (alpha channel has no gesture velocity),ti.gde.gdc(speed) + alphaStartDelay,0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+RECT_ROTATE,current rotation,0,not initialised,ti.gde.gda(speed),0.75*minVisibleChange,isAtEquilibrium,animator end,verified 05.6B
+P_SEMANTICS,default 1.0,0.8 only when isCAnimationLevelEnabled() && AnimationType.gdj(),n/a,AppFeatureUtils.isCAnimationLevelEnabled() = feature com.android.launcher.rlm_c_animation_level,affects k_eff = k/(durationScale*P)^2,n/a,n/a,verified 05.6C (CustomRectFSpringAnim.java:1638)
+P_EFFECT_ON_THIS_DEVICE,feature rlm_c_animation_level absent,P=1.0,so k_eff equals table values,n/a,n/a,n/a,n/a,verified by absence in dump/config
+C_LEVEL_ALPHA_OVERRIDE,only when isCAnimationLevelEnabled(),alpha SpringConfig(2000,1.2) and alphaStartDelay=0,n/a,n/a,n/a,n/a,n/a,verified 05.6C (same branch)
+SHELL_SPRING_SLIDE,startX from getXValueFromResId,0 or 1.0 depending on anim resource,none (FloatValueHolder(startX)),SpringForce(350,1.0),minimumVisibleChange 1.3,SpringAnimation end listener,SpringAnimation.cancel() in endSpringSlideAnim,verified 05.6C
+SHELL_SPRING_SLIDE_ENABLE,n/a,n/a,n/a,ENABLE_SPRING_SLIDE_ANIM = persist.wm.debug.spring_slide_anim && !LIGHT_OS_ANIM_LEVEL,disabled on RMX3943 (LIGHT_OS_ANIM_LEVEL=true),n/a,n/a,verified 05.6C
