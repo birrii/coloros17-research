@@ -8,3 +8,7 @@ IN-06,oplus-framework.jar,dump/framework/oplus-framework.jar,,2a28d4afc87b29ec11
 IN-07,services.jar,dump/framework/services.jar,,0bb35032ddc52ce96c0d6623851ba18ecbad450f62e935b1f881fdd1ef0bd116,classes..classes4,,"no wm/shell transition classes; classes4 references wm/shell"
 IN-08,framework.jar,dump/framework/framework.jar,,,,classes5,,"references TransitionAnimationExt"
 IN-09,oplus-framework-res.apk,dump/oplus__system_ext__oplus-framework-res.apk,,, ,,112 anim xml,"_low slide anims decoded in 05.6B"
+IN-11,com.oplus.app-features.xml,dump/config/partitions/my_product/etc/extension/com.oplus.app-features.xml,4653,c2736b2dc844edad3903981abcafa38d82636a91a4a689300e6c80759c03b1ef,-, -,feature declarations (gauss_blur_disabled, apply_light_os_qs_tile); verified 05.6C-2
+IN-12,com.oplus.oplus-feature.xml,dump/config/partitions/my_product/etc/extension/com.oplus.oplus-feature.xml,6987,d5e54ae5870768853c261a70060b23d07d5d0aed106649f88b20d94a51140b15,-, -,oplus-feature declarations (windowanimaiton.light); verified 05.6C-3
+IN-13,getprop.txt,dump/config/getprop.txt,158463,9223811808fad3a5acb960895b53a40c66e14d0883ea488ebfbc0a433734550b,-, -,runtime property snapshot; verified 05.6C-3
+IN-14,settings_system.txt,dump/config/settings_system.txt,18236,a8513785617e32e9fc88daadf43fac18e14f3e153ab26fd06153036c151afc93,-, -,Settings.System snapshot; verified 05.6C-3
