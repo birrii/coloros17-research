@@ -25,7 +25,8 @@ gdl(k):  scale = (ValueAnimator.getDurationScale() != 0)
          return k / scale
 ```
 
-- `P` = `WindowAnimParams.durationScaleMultiplier` = `1.0f`, hoặc `0.8f` khi bật `isAnimationLevelEnabled()` và type không thuộc `gdj()`.
+- `P` = `WindowAnimParams.durationScaleMultiplier`. Giá trị **mặc định 1.0f**; chỉ khi `AppFeatureUtils.isCAnimationLevelEnabled()` (feature `com.android.launcher.rlm_c_animation_level`) thì `P = animType.gdj() ? 0.8f : 1.0f` — tức **0.8 cho nhóm swipe** (`SWIPE_TO_HOME`/`SWIPE_TO_CLIENT_HOME`/`SWIPE_TO_ASSISTANT`/`SWIPE_TO_CAPSULE`), 1.0 cho các type còn lại. Cùng nhánh đó còn đổi alpha thành `SpringConfig(2000, 1.2)` và **đặt `alphaStartDelay = 0`**.
+- Trên RMX3943 feature `rlm_c_animation_level` **không có** ⇒ `isCAnimationLevelEnabled() == false` ⇒ `P = 1.0`, alpha dùng bảng (1000/1000, delay 20/80).
 - Trên RMX3943: `durationScale = 1.0`, `jj.gdh.gda() == false` ⇒ **stiffness hiệu dụng = số trong bảng** (750/550/250…).
 - Nếu người dùng hạ `animator_duration_scale` xuống 0.5 ⇒ stiffness hiệu dụng ×4 (lò xo cứng hơn, chạy nhanh hơn) — quan hệ bình phương, không tuyến tính.
 - `SWIPE_BREAK_LAUNCH` **bỏ qua** hiệu chỉnh này.
