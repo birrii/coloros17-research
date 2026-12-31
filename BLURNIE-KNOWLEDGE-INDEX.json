@@ -19,17 +19,17 @@
    "RUN": 16,
    "BLN": 15
   },
-  "static_verified": 47,
+  "static_verified": 44,
   "runtime_verified": 0,
-  "partial": 53,
+  "partial": 56,
   "not_investigated": 65,
   "contradicted": 0,
   "blocked_artifact": 1,
   "blocked_runtime": 18,
-  "design_ready": 47,
+  "design_ready": 0,
   "status_counts": {
-   "STATICALLY_VERIFIED": 47,
-   "PARTIALLY_UNDERSTOOD": 53,
+   "STATICALLY_VERIFIED": 44,
+   "PARTIALLY_UNDERSTOOD": 56,
    "NOT_INVESTIGATED": 65,
    "BLOCKED_MISSING_ARTIFACT": 1,
    "BLOCKED_RUNTIME": 18
@@ -49,8 +49,8 @@
    "EXTERNAL_DEPENDENCY": 18
   },
   "readiness_counts": {
-   "READY_FOR_DETAILED_DESIGN": 47,
-   "RESEARCH_REQUIRED": 53,
+   "NOT_ASSESSED": 44,
+   "RESEARCH_REQUIRED": 56,
    "NOT_READY": 84
   }
  },
@@ -64,7 +64,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "ro.* / oplus.software.* features",
    "classes": [],
@@ -75,9 +75,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/01-danh-tinh-artifact.md"
+   ],
    "current_understanding": "RMX3943_17.0.0.110(EX01), RE6092, EUEX, API 37.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -89,11 +91,11 @@
    "title": "Physical RAM classification",
    "domain": "DEV",
    "domain_name": "Device classification",
-   "research_status": "STATICALLY_VERIFIED",
+   "research_status": "PARTIALLY_UNDERSTOOD",
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "ro.* / oplus.software.* features",
    "classes": [],
@@ -106,8 +108,8 @@
    ],
    "evidence_locators": [],
    "current_understanding": "Đọc /proc/meminfo; ro.oplus.4gb_device=false.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
+   "remaining_questions": "Audit 05.6D.1: chưa có locator trực tiếp cho toàn bộ mệnh đề.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
    "last_reviewed_phase": "05.6C-3",
@@ -122,7 +124,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "ro.* / oplus.software.* features",
    "classes": [],
@@ -133,9 +135,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "Feature oplus.software.windowanimaiton.light được khai báo.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -354,7 +358,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "ro.* / oplus.software.* features",
    "classes": [],
@@ -365,9 +369,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-018",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "Feature nằm trong hai XML của my_product.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -412,7 +419,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -423,9 +430,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-006",
+    "dump/config/getprop.txt"
+   ],
    "current_understanding": "persist.sys.oplus.anim_level=3, ro.oplus.gaussianlevel=1.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -441,7 +451,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -452,9 +462,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-010",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "Đọc qua OplusFeatureConfigManager.hasFeature.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -466,11 +479,11 @@
    "title": "AppFeatureProvider",
    "domain": "CFG",
    "domain_name": "Configuration infrastructure",
-   "research_status": "STATICALLY_VERIFIED",
+   "research_status": "PARTIALLY_UNDERSTOOD",
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -483,8 +496,8 @@
    ],
    "evidence_locators": [],
    "current_understanding": "isFeatureSupport(cr, STATIC_COMPONENT, name).",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
+   "remaining_questions": "Audit 05.6D.1: chưa có locator trực tiếp cho toàn bộ mệnh đề.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
    "last_reviewed_phase": "05.6C-3",
@@ -528,7 +541,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -539,9 +552,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-012"
+   ],
    "current_understanding": "Nạp qua quét thư mục /etc/config.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -615,7 +630,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -626,9 +641,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-2-dependency-validation/rendering/blur-path-matrix.csv#S01",
+    "dump/config/partitions/my_stock/etc/config/app_v2.xml:20"
+   ],
    "current_understanding": "Disable-list theo RAM/tier (ví dụ com.oplus.blur).",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -673,7 +691,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -684,9 +702,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-025"
+   ],
    "current_understanding": "system_material_stroke_enable=0.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -702,7 +722,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -713,9 +733,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-006"
+   ],
    "current_understanding": "Nhiều cổng đọc trong clinit ⇒ cache suốt tiến trình.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -789,7 +811,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "framework / SystemUI / oplus-services",
    "classes": [],
@@ -800,9 +822,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-032"
+   ],
    "current_understanding": "8/8 không có consumer; xác nhận lại trên 9 DEX.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -818,7 +842,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -829,9 +853,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Bảy kênh lò xo cho cử chỉ Home.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -847,7 +874,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -858,9 +885,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Đã liệt kê đủ 7 kênh.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -876,7 +906,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -887,9 +917,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Bảng tham số theo tier.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -905,7 +938,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -916,9 +949,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Bảng tham số cấu hình cao.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -934,7 +970,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -945,9 +981,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Giá trị ghi trong spring-channels.csv.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -992,7 +1031,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -1003,9 +1042,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Ngưỡng dừng đã ghi.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1021,7 +1063,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -1032,9 +1074,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "1.0f vs 0.8f theo feature rlm_c_animation_level.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1050,7 +1095,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -1061,9 +1106,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-011"
+   ],
    "current_understanding": "P=1 vì feature cấp C vắng mặt.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1079,7 +1126,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.launcher / com.android.quickstep",
    "classes": [],
@@ -1090,9 +1137,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6b-launcher-springs/docs/03-physics-spring-that.md",
+    "phase-05-6c-framework-systemui/motion/spring-channels.csv"
+   ],
    "current_understanding": "Chọn bảng theo P và tier.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1427,7 +1477,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1438,9 +1488,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-001"
+   ],
    "current_understanding": "28 lớp, 47k dòng smali.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1456,7 +1508,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1467,9 +1519,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-007"
+   ],
    "current_understanding": "SpringForce 350, zeta 1.0, minimumVisibleChange 1.3.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1485,7 +1539,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1496,9 +1550,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-005",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-006"
+   ],
    "current_understanding": "ENABLE_SPRING_SLIDE_ANIM && !LIGHT_OS_ANIM_LEVEL.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1543,7 +1600,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1554,9 +1611,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-010",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "IS_LIGHTOS = hasFeature(...light) = true.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1630,7 +1690,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1641,9 +1701,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/geometry/c3-geometry.md"
+   ],
    "current_understanding": "Gọi getRoundedCornersIfNeed tại dòng 5473.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1688,7 +1750,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1699,9 +1761,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-033"
+   ],
    "current_understanding": "aj/gda giữ map taskId->leash.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -1775,7 +1839,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.wm.shell / com.oplus.transition",
    "classes": [],
@@ -1786,9 +1850,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-027"
+   ],
    "current_understanding": "Supplier luôn null ⇒ Shell tự new Transaction.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2007,7 +2073,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2018,9 +2084,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-014"
+   ],
    "current_understanding": "SMOOTH_ON=false ở mức 3.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2036,7 +2104,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2047,9 +2115,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-014"
+   ],
    "current_understanding": "Phụ thuộc anim_level/weight.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2065,7 +2135,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2076,9 +2146,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-030"
+   ],
    "current_understanding": "getRoundedCornersIfNeed trả 0f dưới IS_LIGHTOS.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2094,7 +2167,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2105,9 +2178,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "Feature windowanimaiton.light trong oplus-feature.xml.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2123,7 +2198,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2134,9 +2209,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-030"
+   ],
    "current_understanding": "FLAG_ALLOW_LIGHTOS_CORNER_RADIUS; không nơi nào OR cờ.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2152,7 +2229,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2163,9 +2240,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/geometry/c3-geometry.md"
+   ],
    "current_understanding": "Chuỗi DTH -> AdaptiveSmooth -> OplusAnimationController.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2181,7 +2260,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2192,9 +2271,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-029"
+   ],
    "current_understanding": "Khai báo (giữ lỗi chính tả OEM).",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2326,7 +2407,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "oplus-framework / SystemUI",
    "classes": [],
@@ -2337,9 +2418,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/geometry/c3-geometry.md"
+   ],
    "current_understanding": "Xác nhận tĩnh; chưa có frame runtime.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2413,7 +2496,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2424,9 +2507,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-016"
+   ],
    "current_understanding": "Nguồn màu material.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2442,7 +2527,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2453,9 +2538,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-016"
+   ],
    "current_understanding": "level<=2 ⇒ setCurrentMaterialColor(0).",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2471,7 +2558,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2482,9 +2569,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-023"
+   ],
    "current_understanding": "isHigh=1, isMiddleOrHigh<=2, isLow>=3, isLightOs=isBP=3, isB=4.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2529,7 +2618,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2540,9 +2629,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-017"
+   ],
    "current_understanding": "Chỉ tint khi alpha>0.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2558,7 +2649,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2569,9 +2660,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-020"
+   ],
    "current_understanding": "Blur mix bật khi level<=2.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -2906,7 +2999,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.android.systemui / com.oplus.systemui",
    "classes": [],
@@ -2917,9 +3010,12 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-016",
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-017"
+   ],
    "current_understanding": "Chuỗi mất nền đã đóng; sửa mệnh đề level 3.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -3109,7 +3205,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3120,9 +3216,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-031"
+   ],
    "current_understanding": "Ctor thật 5 tham số; 0x18 là mask mặc định Kotlin.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -3283,7 +3381,7 @@
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3294,9 +3392,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-023"
+   ],
    "current_understanding": "Bảng chân trị trong gaussian-truth-table.md.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -3544,7 +3644,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3555,9 +3655,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-018"
+   ],
    "current_understanding": "gauss_blur_disabled ⇒ blur tắt ở mức feature.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
@@ -4091,11 +4193,11 @@
    "title": "Texture feature",
    "domain": "MAT",
    "domain_name": "Liquid Acrylic",
-   "research_status": "STATICALLY_VERIFIED",
+   "research_status": "PARTIALLY_UNDERSTOOD",
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.coui.appcompat / materialsdk",
    "classes": [],
@@ -4108,8 +4210,8 @@
    ],
    "evidence_locators": [],
    "current_understanding": "texture_effect.Enable vắng trên máy.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
+   "remaining_questions": "Audit 05.6D.1: chưa có locator trực tiếp cho toàn bộ mệnh đề.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
    "last_reviewed_phase": "05.6C-3",
@@ -4211,7 +4313,7 @@
    "evidence_level": "DIRECT_CONFIGURATION",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "READY_FOR_DETAILED_DESIGN",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "com.coui.appcompat / materialsdk",
    "classes": [],
@@ -4222,9 +4324,11 @@
    "source_documents": [
     "phase-05-6c-framework-systemui/"
    ],
-   "evidence_locators": [],
+   "evidence_locators": [
+    "phase-05-6c-framework-systemui/evidence.jsonl#EV-025"
+   ],
    "current_understanding": "system_material_stroke_enable=0.",
-   "known_limitations": "",
+   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
