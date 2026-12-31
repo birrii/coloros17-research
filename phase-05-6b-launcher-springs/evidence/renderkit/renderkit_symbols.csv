@@ -1,0 +1,182 @@
+type,binding,ndx,value,size,symbol,demangled
+FUNC,GLOBAL,10,000000000004855c,36,Java_org_vfx_renderkit_RenderEngine_nativeBlur,
+FUNC,GLOBAL,10,0000000000048544,24,Java_org_vfx_renderkit_RenderEngine_nativeChangeSize,
+FUNC,GLOBAL,10,00000000000484d4,112,Java_org_vfx_renderkit_RenderEngine_nativeCreate,
+FUNC,GLOBAL,10,0000000000048664,4,Java_org_vfx_renderkit_RenderEngine_nativeCreateEGLFence,
+FUNC,GLOBAL,10,0000000000048634,48,Java_org_vfx_renderkit_RenderEngine_nativeDestroy,
+FUNC,GLOBAL,10,0000000000048594,160,Java_org_vfx_renderkit_RenderEngine_nativeRender,
+FUNC,GLOBAL,10,0000000000048580,20,Java_org_vfx_renderkit_RenderEngine_nativeSetTexture,
+FUNC,GLOBAL,10,0000000000048668,28,Java_org_vfx_renderkit_RenderEngine_nativeWaitEGLFence,
+FUNC,GLOBAL,10,0000000000048378,24,Java_org_vfx_renderkit_SharedTexture_nativeAvailable,
+FUNC,GLOBAL,10,000000000004842c,44,Java_org_vfx_renderkit_SharedTexture_nativeBindTexture,
+FUNC,GLOBAL,10,0000000000048390,68,Java_org_vfx_renderkit_SharedTexture_nativeCreate,
+FUNC,GLOBAL,10,00000000000483d4,64,Java_org_vfx_renderkit_SharedTexture_nativeCreateFromBuffer,
+FUNC,GLOBAL,10,00000000000484bc,24,Java_org_vfx_renderkit_SharedTexture_nativeDestroy,
+FUNC,GLOBAL,10,00000000000484a8,20,Java_org_vfx_renderkit_SharedTexture_nativeGetBindTexture,
+FUNC,GLOBAL,10,0000000000048414,24,Java_org_vfx_renderkit_SharedTexture_nativeGetBuffer,
+FUNC,GLOBAL,10,0000000000048494,20,Java_org_vfx_renderkit_SharedTexture_nativeGetHeight,
+FUNC,GLOBAL,10,0000000000048480,20,Java_org_vfx_renderkit_SharedTexture_nativeGetWidth,
+FUNC,GLOBAL,10,0000000000048458,40,Java_org_vfx_renderkit_SharedTexture_nativeReBindTexture,
+FUNC,WEAK,10,0000000000047700,148,_ZN10BlurFilter20releaseFboAndTextureEv,BlurFilter::releaseFboAndTexture()
+FUNC,GLOBAL,10,0000000000045fcc,408,_ZN10BlurFilterC2Ev,BlurFilter::BlurFilter()
+FUNC,WEAK,10,0000000000046c18,140,_ZN10BlurFilterD2Ev,BlurFilter::~BlurFilter()
+FUNC,GLOBAL,10,0000000000044638,120,_ZN11Framebuffer10isCompleteEv,Framebuffer::isComplete()
+FUNC,GLOBAL,10,00000000000444bc,300,_ZN11Framebuffer13attachTextureEP9Texture2D,Framebuffer::attachTexture(Texture2D*)
+FUNC,GLOBAL,10,00000000000446dc,148,_ZN11Framebuffer13getPixelValueEiiPh,"Framebuffer::getPixelValue(int, int, unsigned char*)"
+FUNC,GLOBAL,10,000000000004477c,8,_ZN11Framebuffer16getAttachTextureEi,Framebuffer::getAttachTexture(int)
+FUNC,GLOBAL,10,0000000000044770,12,_ZN11Framebuffer4freeEv,Framebuffer::free()
+FUNC,GLOBAL,10,00000000000446bc,32,_ZN11Framebuffer5clearERKN3glm3vecILi4EfLNS0_9qualifierE0EEE,"Framebuffer::clear(glm::vec<4, float, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,00000000000444b0,12,_ZN11Framebuffer8generateEv,Framebuffer::generate()
+FUNC,GLOBAL,10,0000000000044498,24,_ZN11FramebufferC1Ev,Framebuffer::Framebuffer()
+FUNC,GLOBAL,10,0000000000044498,24,_ZN11FramebufferC2Ev,Framebuffer::Framebuffer()
+FUNC,GLOBAL,10,0000000000046e6c,152,_ZN12RenderEngine12onSizeChangeEiif,"RenderEngine::onSizeChange(int, int, float)"
+FUNC,GLOBAL,10,00000000000470f0,20,_ZN12RenderEngine13getBlurFilterEii,"RenderEngine::getBlurFilter(int, int)"
+FUNC,GLOBAL,10,0000000000046f04,108,_ZN12RenderEngine13setBackgroundEi,RenderEngine::setBackground(int)
+FUNC,GLOBAL,10,0000000000046f70,384,_ZN12RenderEngine4blurEififf,"RenderEngine::blur(int, float, int, float, float)"
+FUNC,GLOBAL,10,0000000000046ca4,456,_ZN12RenderEngine4initEiif,"RenderEngine::init(int, int, float)"
+FUNC,GLOBAL,10,000000000004733c,964,_ZN12RenderEngine6renderEPfiiff,"RenderEngine::render(float*, int, int, float, float)"
+FUNC,GLOBAL,10,0000000000046b60,28,_ZN12RenderEngineC1Ev,RenderEngine::RenderEngine()
+FUNC,GLOBAL,10,0000000000046b60,28,_ZN12RenderEngineC2Ev,RenderEngine::RenderEngine()
+FUNC,GLOBAL,10,0000000000046b7c,156,_ZN12RenderEngineD1Ev,RenderEngine::~RenderEngine()
+FUNC,GLOBAL,10,0000000000046b7c,156,_ZN12RenderEngineD2Ev,RenderEngine::~RenderEngine()
+FUNC,GLOBAL,10,0000000000047a30,220,_ZN13SharedTexture11MakeAdoptedEP15AHardwareBuffer,SharedTexture::MakeAdopted(AHardwareBuffer*)
+FUNC,GLOBAL,10,0000000000047d28,432,_ZN13SharedTexture11bindTextureEj,SharedTexture::bindTexture(unsigned int)
+FUNC,GLOBAL,10,0000000000048120,392,_ZN13SharedTexture12waitEGLFenceEi,SharedTexture::waitEGLFence(int)
+FUNC,GLOBAL,10,0000000000047fe4,316,_ZN13SharedTexture14createEGLFenceEv,SharedTexture::createEGLFence()
+FUNC,GLOBAL,10,0000000000047b0c,288,_ZN13SharedTexture18MakeAdoptedJObjectEP7_JNIEnvP8_jobject,"SharedTexture::MakeAdoptedJObject(_JNIEnv*, _jobject*)"
+FUNC,GLOBAL,10,000000000004793c,244,_ZN13SharedTexture4MakeEii,"SharedTexture::Make(int, int)"
+FUNC,GLOBAL,10,0000000000047ed8,120,_ZN13SharedTexture6rebindEv,SharedTexture::rebind()
+OBJECT,GLOBAL,22,00000000000d21a8,1,_ZN13SharedTexture9AVAILABLEE,SharedTexture::AVAILABLE
+FUNC,GLOBAL,10,000000000004792c,16,_ZN13SharedTexture9availableEv,SharedTexture::available()
+FUNC,GLOBAL,10,0000000000047c2c,32,_ZN13SharedTextureC1EP15AHardwareBufferii,"SharedTexture::SharedTexture(AHardwareBuffer*, int, int)"
+FUNC,GLOBAL,10,0000000000047c2c,32,_ZN13SharedTextureC2EP15AHardwareBufferii,"SharedTexture::SharedTexture(AHardwareBuffer*, int, int)"
+FUNC,GLOBAL,10,0000000000047cb8,112,_ZN13SharedTextureD0Ev,SharedTexture::~SharedTexture()
+FUNC,GLOBAL,10,0000000000047c4c,108,_ZN13SharedTextureD1Ev,SharedTexture::~SharedTexture()
+FUNC,GLOBAL,10,0000000000047c4c,108,_ZN13SharedTextureD2Ev,SharedTexture::~SharedTexture()
+FUNC,GLOBAL,10,0000000000046b58,8,_ZN14FastBlurFilter16getFboScaleValueEv,FastBlurFilter::getFboScaleValue()
+FUNC,GLOBAL,10,0000000000046828,816,_ZN14FastBlurFilter4blurEfP9Texture2Dff,"FastBlurFilter::blur(float, Texture2D*, float, float)"
+FUNC,GLOBAL,10,00000000000466e0,328,_ZN14FastBlurFilter8generateEiif,"FastBlurFilter::generate(int, int, float)"
+FUNC,GLOBAL,10,0000000000046260,1152,_ZN16KawaseBlurFilter4blurEfP9Texture2Dff,"KawaseBlurFilter::blur(float, Texture2D*, float, float)"
+FUNC,GLOBAL,10,0000000000046164,252,_ZN16KawaseBlurFilter8generateEiif,"KawaseBlurFilter::generate(int, int, float)"
+FUNC,WEAK,10,0000000000047794,8,_ZN28OneSixteenthKawaseBlurFilter16getFboScaleValueEv,OneSixteenthKawaseBlurFilter::getFboScaleValue()
+OBJECT,GLOBAL,22,00000000000d2150,8,_ZN5glext14eglWaitSyncKHRE,glext::eglWaitSyncKHR
+OBJECT,GLOBAL,22,00000000000d2140,8,_ZN5glext16eglCreateSyncKHRE,glext::eglCreateSyncKHR
+OBJECT,GLOBAL,22,00000000000d2130,8,_ZN5glext17eglCreateImageKHRE,glext::eglCreateImageKHR
+OBJECT,GLOBAL,22,00000000000d2148,8,_ZN5glext17eglDestroySyncKHRE,glext::eglDestroySyncKHR
+OBJECT,GLOBAL,22,00000000000d2138,8,_ZN5glext18eglDestroyImageKHRE,glext::eglDestroyImageKHR
+OBJECT,GLOBAL,22,00000000000d2158,8,_ZN5glext26eglDupNativeFenceFDANDROIDE,glext::eglDupNativeFenceFDANDROID
+OBJECT,GLOBAL,22,00000000000d2128,8,_ZN5glext28glEGLImageTargetTexture2DOESE,glext::glEGLImageTargetTexture2DOES
+OBJECT,GLOBAL,22,00000000000d2120,8,_ZN5glext31eglGetNativeClientBufferANDROIDE,glext::eglGetNativeClientBufferANDROID
+FUNC,GLOBAL,10,0000000000044ff8,8,_ZN6Shader4freeEv,Shader::free()
+FUNC,GLOBAL,10,0000000000044d20,576,_ZN6ShaderC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEj,"Shader::Shader(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, unsigned int)"
+FUNC,GLOBAL,10,0000000000044d20,576,_ZN6ShaderC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEj,"Shader::Shader(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, unsigned int)"
+FUNC,GLOBAL,10,0000000000044b70,220,_ZN7Program10setTextureERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEPK9Texture2Di,"Program::setTexture(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, Texture2D const*, int)"
+FUNC,GLOBAL,10,0000000000044948,84,_ZN7Program7setMat4ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN3glm3matILi4ELi4EfLNS9_9qualifierE0EEE,"Program::setMat4(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, glm::mat<4, 4, float, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,0000000000044a3c,80,_ZN7Program7setVec2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN3glm3vecILi2EfLNS9_9qualifierE0EEE,"Program::setVec2(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, glm::vec<2, float, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,00000000000449ec,80,_ZN7Program7setVec3ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN3glm3vecILi3EfLNS9_9qualifierE0EEE,"Program::setVec3(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, glm::vec<3, float, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,000000000004499c,80,_ZN7Program7setVec4ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKN3glm3vecILi4EfLNS9_9qualifierE0EEE,"Program::setVec4(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, glm::vec<4, float, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,0000000000045cb0,12,_ZN7Texture6unbindEv,Texture::unbind()
+FUNC,GLOBAL,10,0000000000045c0c,12,_ZN7Texture8generateEv,Texture::generate()
+FUNC,GLOBAL,10,0000000000045c18,144,_ZN7Texture9configureEv,Texture::configure()
+FUNC,GLOBAL,10,0000000000045ce4,32,_ZN7Texture9setFormatEi,Texture::setFormat(int)
+FUNC,GLOBAL,10,0000000000045be4,40,_ZN7TextureC1Ej8Wrapping,"Texture::Texture(unsigned int, Wrapping)"
+FUNC,GLOBAL,10,0000000000045bc0,36,_ZN7TextureC1Ev,Texture::Texture()
+FUNC,GLOBAL,10,0000000000045be4,40,_ZN7TextureC2Ej8Wrapping,"Texture::Texture(unsigned int, Wrapping)"
+FUNC,GLOBAL,10,0000000000045bc0,36,_ZN7TextureC2Ev,Texture::Texture()
+FUNC,WEAK,10,0000000000045d58,64,_ZN7TextureD0Ev,Texture::~Texture()
+FUNC,WEAK,10,0000000000045d34,36,_ZN7TextureD2Ev,Texture::~Texture()
+FUNC,GLOBAL,10,0000000000045f28,92,_ZN9Texture2D11setSubImageEPKcRKN3glm3vecILi2EjLNS2_9qualifierE0EEES7_,"Texture2D::setSubImage(char const*, glm::vec<2, unsigned int, (glm::qualifier)0> const&, glm::vec<2, unsigned int, (glm::qualifier)0> const&)"
+FUNC,GLOBAL,10,0000000000045f84,8,_ZN9Texture2D4wrapEj,Texture2D::wrap(unsigned int)
+FUNC,GLOBAL,10,0000000000045ecc,92,_ZN9Texture2D8setImageEPKc,Texture2D::setImage(char const*)
+FUNC,GLOBAL,10,0000000000045dfc,208,_ZN9Texture2DC1EPKcii8Wrapping,"Texture2D::Texture2D(char const*, int, int, Wrapping)"
+FUNC,GLOBAL,10,0000000000045d98,100,_ZN9Texture2DC1Ejii8Wrapping,"Texture2D::Texture2D(unsigned int, int, int, Wrapping)"
+FUNC,GLOBAL,10,0000000000045dfc,208,_ZN9Texture2DC2EPKcii8Wrapping,"Texture2D::Texture2D(char const*, int, int, Wrapping)"
+FUNC,GLOBAL,10,0000000000045d98,100,_ZN9Texture2DC2Ejii8Wrapping,"Texture2D::Texture2D(unsigned int, int, int, Wrapping)"
+FUNC,WEAK,10,0000000000045f8c,64,_ZN9Texture2DD0Ev,Texture2D::~Texture2D()
+FUNC,GLOBAL,10,00000000000445e8,80,_ZNK11Framebuffer4bindEv,Framebuffer::bind() const
+FUNC,GLOBAL,10,00000000000446b0,12,_ZNK11Framebuffer6unbindEv,Framebuffer::unbind() const
+FUNC,GLOBAL,10,0000000000047fdc,8,_ZNK13SharedTexture14getBindTextureEv,SharedTexture::getBindTexture() const
+FUNC,GLOBAL,10,0000000000047f58,116,_ZNK13SharedTexture16getBufferJObjectEP7_JNIEnv,SharedTexture::getBufferJObject(_JNIEnv*) const
+FUNC,GLOBAL,10,0000000000047fcc,8,_ZNK13SharedTexture8getWidthEv,SharedTexture::getWidth() const
+FUNC,GLOBAL,10,0000000000047f50,8,_ZNK13SharedTexture9getBufferEv,SharedTexture::getBuffer() const
+FUNC,GLOBAL,10,0000000000047fd4,8,_ZNK13SharedTexture9getHeightEv,SharedTexture::getHeight() const
+FUNC,GLOBAL,10,0000000000045d04,36,_ZNK7Texture11getChannelsEv,Texture::getChannels() const
+FUNC,GLOBAL,10,0000000000045ca8,8,_ZNK7Texture4bindEv,Texture::bind() const
+FUNC,GLOBAL,10,0000000000045d28,12,_ZNK7Texture4freeEv,Texture::free() const
+FUNC,GLOBAL,10,0000000000045cbc,40,_ZNK7Texture6attachEi,Texture::attach(int) const
+FUNC,GLOBAL,10,00000000000739f4,368,_ZNSt6__ndk16locale6globalERKS0_,std::__ndk1::locale::global(std::__ndk1::locale const&)
+FUNC,GLOBAL,10,0000000000073510,240,_ZNSt6__ndk16locale8__globalEv,std::__ndk1::locale::__global()
+FUNC,WEAK,10,0000000000045ac8,248,_ZNSt6__ndk16vectorIN3glm3vecILi2EfLNS1_9qualifierE0EEENS_9allocatorIS4_EEE21__push_back_slow_pathIRKS4_EEvOT_,"void std::__ndk1::vector<glm::vec<2, float, (glm::qualifier)0>, std::__ndk1::allocator<glm::vec<2, float, (glm::qualifier)0> > >::__push_back_slow_path<glm::vec<2, float, (glm::qualifier)0> const&>(glm::vec<2, float, (glm::qualifier)0> const&)"
+FUNC,WEAK,10,00000000000459cc,252,_ZNSt6__ndk16vectorIN3glm3vecILi4EfLNS1_9qualifierE0EEENS_9allocatorIS4_EEE21__push_back_slow_pathIRKS4_EEvOT_,"void std::__ndk1::vector<glm::vec<4, float, (glm::qualifier)0>, std::__ndk1::allocator<glm::vec<4, float, (glm::qualifier)0> > >::__push_back_slow_path<glm::vec<4, float, (glm::qualifier)0> const&>(glm::vec<4, float, (glm::qualifier)0> const&)"
+OBJECT,WEAK,18,00000000000ca9b0,16,_ZTI10BlurFilter,typeinfo for BlurFilter
+OBJECT,GLOBAL,18,00000000000caa98,16,_ZTI13SharedTexture,typeinfo for SharedTexture
+OBJECT,GLOBAL,18,00000000000caa20,24,_ZTI14FastBlurFilter,typeinfo for FastBlurFilter
+OBJECT,GLOBAL,18,00000000000ca9e0,24,_ZTI16KawaseBlurFilter,typeinfo for KawaseBlurFilter
+OBJECT,WEAK,18,00000000000caa60,24,_ZTI28OneSixteenthKawaseBlurFilter,typeinfo for OneSixteenthKawaseBlurFilter
+OBJECT,WEAK,18,00000000000ca948,16,_ZTI7Texture,typeinfo for Texture
+OBJECT,WEAK,18,00000000000ca978,24,_ZTI9Texture2D,typeinfo for Texture2D
+OBJECT,WEAK,11,00000000000a77b3,13,_ZTS10BlurFilter,typeinfo name for BlurFilter
+OBJECT,GLOBAL,11,00000000000aad38,16,_ZTS13SharedTexture,typeinfo name for SharedTexture
+OBJECT,GLOBAL,11,00000000000a86f7,17,_ZTS14FastBlurFilter,typeinfo name for FastBlurFilter
+OBJECT,GLOBAL,11,00000000000a86e4,19,_ZTS16KawaseBlurFilter,typeinfo name for KawaseBlurFilter
+OBJECT,WEAK,11,00000000000aa77e,31,_ZTS28OneSixteenthKawaseBlurFilter,typeinfo name for OneSixteenthKawaseBlurFilter
+OBJECT,WEAK,11,00000000000a7790,9,_ZTS7Texture,typeinfo name for Texture
+OBJECT,WEAK,11,00000000000a77a8,11,_ZTS9Texture2D,typeinfo name for Texture2D
+OBJECT,WEAK,18,00000000000ca990,32,_ZTV10BlurFilter,vtable for BlurFilter
+OBJECT,GLOBAL,18,00000000000caa78,32,_ZTV13SharedTexture,vtable for SharedTexture
+OBJECT,GLOBAL,18,00000000000ca9f8,40,_ZTV14FastBlurFilter,vtable for FastBlurFilter
+OBJECT,GLOBAL,18,00000000000ca9c0,32,_ZTV16KawaseBlurFilter,vtable for KawaseBlurFilter
+OBJECT,WEAK,18,00000000000caa38,40,_ZTV28OneSixteenthKawaseBlurFilter,vtable for OneSixteenthKawaseBlurFilter
+OBJECT,WEAK,18,00000000000ca928,32,_ZTV7Texture,vtable for Texture
+OBJECT,WEAK,18,00000000000ca958,32,_ZTV9Texture2D,vtable for Texture2D
+FUNC,GLOBAL,10,0000000000093080,1852,__cxa_demangle,
+FUNC,GLOBAL,10,000000000008fac4,144,__cxa_get_globals,
+FUNC,GLOBAL,10,000000000008fb54,60,__cxa_get_globals_fast,
+OBJECT,GLOBAL,22,00000000000d2160,8,glProcOnceFlag,
+FUNC,GLOBAL,UND,0000000000000000,0,eglGetDisplay,
+FUNC,GLOBAL,UND,0000000000000000,0,eglGetError,
+FUNC,GLOBAL,UND,0000000000000000,0,eglGetProcAddress,
+FUNC,GLOBAL,UND,0000000000000000,0,glActiveTexture,
+FUNC,GLOBAL,UND,0000000000000000,0,glAttachShader,
+FUNC,GLOBAL,UND,0000000000000000,0,glBindFramebuffer,
+FUNC,GLOBAL,UND,0000000000000000,0,glBindTexture,
+FUNC,GLOBAL,UND,0000000000000000,0,glCheckFramebufferStatus,
+FUNC,GLOBAL,UND,0000000000000000,0,glClear,
+FUNC,GLOBAL,UND,0000000000000000,0,glClearColor,
+FUNC,GLOBAL,UND,0000000000000000,0,glCompileShader,
+FUNC,GLOBAL,UND,0000000000000000,0,glCreateProgram,
+FUNC,GLOBAL,UND,0000000000000000,0,glCreateShader,
+FUNC,GLOBAL,UND,0000000000000000,0,glDeleteFramebuffers,
+FUNC,GLOBAL,UND,0000000000000000,0,glDeleteProgram,
+FUNC,GLOBAL,UND,0000000000000000,0,glDeleteShader,
+FUNC,GLOBAL,UND,0000000000000000,0,glDeleteTextures,
+FUNC,GLOBAL,UND,0000000000000000,0,glDisableVertexAttribArray,
+FUNC,GLOBAL,UND,0000000000000000,0,glDrawElements,
+FUNC,GLOBAL,UND,0000000000000000,0,glEnableVertexAttribArray,
+FUNC,GLOBAL,UND,0000000000000000,0,glFlush,
+FUNC,GLOBAL,UND,0000000000000000,0,glFramebufferTexture2D,
+FUNC,GLOBAL,UND,0000000000000000,0,glGenFramebuffers,
+FUNC,GLOBAL,UND,0000000000000000,0,glGenTextures,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetAttribLocation,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetError,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetProgramInfoLog,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetProgramiv,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetShaderInfoLog,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetShaderiv,
+FUNC,GLOBAL,UND,0000000000000000,0,glGetUniformLocation,
+FUNC,GLOBAL,UND,0000000000000000,0,glLinkProgram,
+FUNC,GLOBAL,UND,0000000000000000,0,glReadPixels,
+FUNC,GLOBAL,UND,0000000000000000,0,glShaderSource,
+FUNC,GLOBAL,UND,0000000000000000,0,glTexImage2D,
+FUNC,GLOBAL,UND,0000000000000000,0,glTexParameteri,
+FUNC,GLOBAL,UND,0000000000000000,0,glTexSubImage2D,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniform1f,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniform1i,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniform2fv,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniform3fv,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniform4fv,
+FUNC,GLOBAL,UND,0000000000000000,0,glUniformMatrix4fv,
+FUNC,GLOBAL,UND,0000000000000000,0,glUseProgram,
+FUNC,GLOBAL,UND,0000000000000000,0,glValidateProgram,
+FUNC,GLOBAL,UND,0000000000000000,0,glVertexAttribPointer,
+FUNC,GLOBAL,UND,0000000000000000,0,glViewport,
