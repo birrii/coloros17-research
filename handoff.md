@@ -2,7 +2,7 @@
 
 > **Cập nhật:** 2026-12-31  
 > **Repository:** `https://github.com/birrii/coloros17-research` (local: `/home/antigravity/birrii/coloros17-research`)  
-> **Branch / HEAD hiện tại:** `main` @ `5ffb0ad266d4023355a14919587d4e57e3885d3f` (`5ffb0ad`, đã push lên `origin/main`; `git status` sạch). Commit này chỉ thêm metadata — `LICENSE` (CC BY 4.0), `.gitignore`, mục `## License` trong `README.md` — **không** thay đổi nội dung Phase 01–05.4.  
+> **Branch / HEAD hiện tại:** nhánh `main`, đã push lên `origin/main`, `git status` sạch. HEAD tham chiếu khi viết bản handoff này: `5ffb0ad266d4023355a14919587d4e57e3885d3f`; HEAD thực tế luôn kiểm tra bằng `git log -1`. Commit `5ffb0ad` chỉ thêm metadata — `LICENSE` (CC BY 4.0), `.gitignore`, mục `## License` trong `README.md` — **không** thay đổi nội dung Phase 01–05.4; các commit sau đó chỉ cập nhật `README.md`/`handoff.md`.  
 > **Trạng thái hiện tại:** Đã hoàn tất **Phase 01 → Phase 05.4** (nghiên cứu, kiểm định phụ thuộc ngoại tuyến, rà soát thiết kế chỉ tài liệu, và ghi nhận quan sát runtime từ chủ sở hữu). **CHƯA bắt đầu viết code Blurnie, hook, module mới, preset hay thực thi thử nghiệm runtime mới.**  
 > **Chính tả gốc OEM bắt buộc giữ nguyên (KHÔNG tự sửa):** `oplus.software.windowanimaiton.light`, `HIGN_END`.
 
