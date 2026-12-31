@@ -1,9 +1,9 @@
 # Handoff — ColorOS 17 LightOS Research & Future Blurnie Rewrite
 
-> **Cập nhật:** 2026-12-30  
+> **Cập nhật:** 2026-12-31  
 > **Repository:** `https://github.com/birrii/coloros17-research` (local: `/home/antigravity/birrii/coloros17-research`)  
-> **Branch / HEAD hiện tại:** `main` @ `29888ce06d3bda0f9bf0f806a19d70d83b6ac881` (`29888ce`, đã push lên `origin/main`; `git status` sạch)  
-> **Trạng thái hiện tại:** Đã hoàn tất **Phase 01 → Phase 05.3** (nghiên cứu, kiểm định phụ thuộc ngoại tuyến và rà soát thiết kế chỉ tài liệu). **CHƯA bắt đầu viết code Blurnie, hook, module mới, preset hay thực thi thử nghiệm runtime mới.**  
+> **Branch / HEAD hiện tại:** `main` @ `5ffb0ad266d4023355a14919587d4e57e3885d3f` (`5ffb0ad`, đã push lên `origin/main`; `git status` sạch). Commit này chỉ thêm metadata — `LICENSE` (CC BY 4.0), `.gitignore`, mục `## License` trong `README.md` — **không** thay đổi nội dung Phase 01–05.4.  
+> **Trạng thái hiện tại:** Đã hoàn tất **Phase 01 → Phase 05.4** (nghiên cứu, kiểm định phụ thuộc ngoại tuyến, rà soát thiết kế chỉ tài liệu, và ghi nhận quan sát runtime từ chủ sở hữu). **CHƯA bắt đầu viết code Blurnie, hook, module mới, preset hay thực thi thử nghiệm runtime mới.**  
 > **Chính tả gốc OEM bắt buộc giữ nguyên (KHÔNG tự sửa):** `oplus.software.windowanimaiton.light`, `HIGN_END`.
 
 ---
@@ -35,6 +35,7 @@
 | `phase-05-2-dependency-validation/` | Phase 05.2 | Kiểm định độc lập, `database/validation.db`, evaluator logic Kleene 3 giá trị, `conflicts-C1-C6.md`, `truth-table-delta.csv`, `blur-path-matrix.csv`, `model/minimal-requirements.md`, **14 điểm hiệu chỉnh Phase 05.1**, test `7/7 OK` (**34 file**) | Đã kiểm toán & push (`29888ce`) |
 | `phase-05-3-hybrid-design/` | Phase 05.3 | **Baseline thiết kế hiện hành (chỉ tài liệu, 8 file Markdown):** hợp đồng phát hiện K3, bất biến *"không trong suốt mồ côi"*, đánh giá `CAP-01`, `CAP-04`, ma trận không can thiệp, 13 walkthrough `SC-01`–`SC-13`, quyết định điều hành | Đã kiểm toán & push (`29888ce`) |
 | `phase-05-4-owner-observations/` | Phase 05.4 | Bằng chứng runtime mới từ chủ sở hữu: output Termux đóng `ME-10` (8 GB RAM vật lý, `anim_level=3`, `pm path com.oplus.blur` rỗng), 7 giá trị `getprop ro.oplus.*` xác nhận qua `su`, + 2 ảnh đối chứng Control Center (`1–2` vs `3`) | Đã ghi nhận & push |
+| `LICENSE`, `.gitignore` | Metadata repo | Giấy phép nội dung **CC BY 4.0** (legal code chính thức, `sha256 9ba9550a…29411`; GitHub nhận diện `CC-BY-4.0`) và bộ lọc rác (firmware thô `*.apk`/`*.jar`/`*.so`, cây `dump/`/`decompiled/`/`resources/`/`smali/`, cache Python, journal SQLite, file OS/editor) — **không** lọc tài liệu, DB đã kiểm toán, ảnh bằng chứng hay module zip | Đã push (`5ffb0ad`) |
 
 **Lưu ý quan trọng về artifact trong repo:** Repo này **KHÔNG** chứa APK/JAR thô của `RMX3943` (không có `OplusLauncher.apk`, `services.jar`, `oplus-services.jar`, `SystemUI` APK, `BlurService.apk`, hay bản dump phân vùng gốc). Chỉ có DB đã trích xuất, index, báo cáo dịch ngược Phase 03.2, log Phase 04, và `external_dumps/` của các máy so sánh (`PMX110`, `CPH2767`, `oplus_ossi_dump`).
 
@@ -138,3 +139,12 @@ Chỉ mở pha **thiết kế chi tiết / triển khai Blurnie** cho một năn
 1. Năng lực đó vượt qua từ `DEFER FOR SPECIFIC EVIDENCE` sang `PROCEED TO DETAILED DESIGN` dựa trên bytecode/artifact thực tế.
 2. Mọi vị từ bắt buộc trong hợp đồng K3 (`phase-05-3-hybrid-design/contracts/capability-detection.md`) không còn `UNKNOWN` mâu thuẫn chưa giải quyết.
 3. Có hợp đồng fallback đọc được ở cấp khung hình (`phase-05-3-hybrid-design/contracts/no-orphan-transparency.md`) và không phá vỡ các chính sách nền `PRESERVE STOCK`.
+
+---
+
+## 8. Giấy phép & quy ước commit
+
+- **Nội dung nghiên cứu** (Markdown, DB trích xuất, JSONL/CSV, script kiểm định, ảnh bằng chứng): **CC BY 4.0** — xem [`LICENSE`](LICENSE) (legal code chính thức, `sha256 9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411`), © 2026 `birrii`. Khi dùng lại phải ghi công theo Section 3(a): tên tác giả, liên kết repository, liên kết giấy phép, ghi rõ nếu sửa đổi.
+- **Ngoại lệ:** APK/JAR, nhị phân firmware, dump phân vùng và tài sản bên thứ ba (OPPO / realme / OnePlus / MediaTek, các dự án trong [`sources.md`](sources.md)) **không** thuộc phạm vi giấy phép này.
+- **`.gitignore`** lọc firmware thô và cây giải mã (`dump/`, `decompiled/`, `resources/`, `smali/`, `*.apk`, `*.jar`, `*.so`, …), cache Python, journal SQLite (`*.db-wal`/`-shm`/`-journal`), file OS/editor. **Không** lọc tài liệu, `*.db` đã kiểm toán, ảnh bằng chứng hay `phase-04-runtime/modules/*.zip`.
+- **Commit:** ký GPG bắt buộc (`commit.gpgsign=true`, key `6E54F75AC3A45A00966C5AD8B4562BE3CFDFE85F`, GitHub báo `verified`), push qua SSH (`git@github.com:birrii/coloros17-research.git`), nhánh `main`.

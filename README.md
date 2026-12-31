@@ -1,7 +1,7 @@
 # ColorOS 17 — Internet Research & Modding Knowledge Base
 
-> **Phase:** Phase 1 — Internet Research & Knowledge Synthesis (No device modification or local firmware reverse engineering)  
-> **Research Date:** 2026-12-30  
+> **Phase:** 01 → 05.4 — Phase 01 internet research & knowledge synthesis; Phase 02–03 offline firmware analysis; Phase 04 on-device runtime validation; Phase 05.1–05.4 LightOS architecture, dependency validation, hybrid design and owner observations. Trạng thái hiện hành, số liệu chuẩn và phán quyết: [`handoff.md`](handoff.md)  
+> **Research Date:** 2026-12-30 (cập nhật 2026-12-31)  
 > **Target Environment:** `realme 14x 5G` (`RMX3943` EU) · Firmware `RMX3943_17.0.0.110(EX01)` · ColorOS 17 (Android 17 / API 37) · MediaTek Dimensity 6300 (`MT6835` / Arm Mali-G57 MC2) · Root: KernelSU-Next
 
 ---
@@ -78,6 +78,12 @@ Every significant technical claim in this repository is tagged with one of five 
   - [phase-04-runtime/evidence-log.md](phase-04-runtime/evidence-log.md) — chronological lab notebook with every command and trimmed output.
   - [phase-04-runtime/experiment-plan.md](phase-04-runtime/experiment-plan.md) — staged plan 0 → 5 with decision gates and known unavoidable conflicts.
   - [phase-04-runtime/module.md](phase-04-runtime/module.md) · [modules/coloros17-blur-enable-v1.zip](phase-04-runtime/modules/coloros17-blur-enable-v1.zip) — Magisk module that removes `com.oplus.blur` from the SKU disable list (sha256 `c9d1531…8b146a`).
+- **Phase 05 — LightOS architecture, dependency validation, hybrid design & owner observations**
+  - [handoff.md](handoff.md) — **đọc trước tiên**: trạng thái hiện hành, kết luận đã chốt (`H1`–`H4`), số liệu chuẩn, phán quyết `CAP-01`/`CAP-04`/`CAP-12`, danh sách `ME-01`–`ME-15`, ranh giới an toàn và nhiệm vụ giới hạn kế tiếp.
+  - [phase-05-lightos-architecture/README.md](phase-05-lightos-architecture/README.md) — kiến trúc phân tầng LightOS, `database/lightos.db`, `dependencies/graph.json`, 10 sơ đồ Mermaid, `animation/truth-table.md`, `blurnie/` (58 tệp).
+  - [phase-05-2-dependency-validation/README.md](phase-05-2-dependency-validation/README.md) — kiểm định độc lập K3, `database/validation.db`, `dependencies/conflicts-C1-C6.md`, 14 điểm hiệu chỉnh Phase 05.1, test `7/7 PASS`.
+  - [phase-05-3-hybrid-design/README.md](phase-05-3-hybrid-design/README.md) · [reports/decision.md](phase-05-3-hybrid-design/reports/decision.md) — baseline thiết kế hiện hành (chỉ tài liệu), hợp đồng phát hiện năng lực K3, bất biến *"không trong suốt mồ côi"*.
+  - [phase-05-4-owner-observations/README.md](phase-05-4-owner-observations/README.md) — bằng chứng runtime từ chủ sở hữu: đóng `ME-10`, 2 ảnh đối chứng Control Center `anim_level 1–2` vs `3`.
 
 ---
 
