@@ -78,3 +78,13 @@ Every significant technical claim in this repository is tagged with one of five 
   - [phase-04-runtime/evidence-log.md](phase-04-runtime/evidence-log.md) — chronological lab notebook with every command and trimmed output.
   - [phase-04-runtime/experiment-plan.md](phase-04-runtime/experiment-plan.md) — staged plan 0 → 5 with decision gates and known unavoidable conflicts.
   - [phase-04-runtime/module.md](phase-04-runtime/module.md) · [modules/coloros17-blur-enable-v1.zip](phase-04-runtime/modules/coloros17-blur-enable-v1.zip) — Magisk module that removes `com.oplus.blur` from the SKU disable list (sha256 `c9d1531…8b146a`).
+
+---
+
+## License
+
+© 2026 **birrii** — nội dung nghiên cứu trong repository này (văn bản Markdown, cơ sở dữ liệu trích xuất, JSONL/CSV, script kiểm định, ảnh bằng chứng) được phát hành theo giấy phép [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+
+Khi sử dụng lại, vui lòng ghi công theo Section 3(a) của giấy phép: nêu tên tác giả (`birrii`), dẫn liên kết tới repository này, dẫn liên kết tới giấy phép, và ghi rõ nếu bạn đã sửa đổi nội dung.
+
+Ngoại lệ: APK/JAR, nhị phân firmware, dump phân vùng và mọi tài sản của bên thứ ba (OPPO / realme / OnePlus / MediaTek và các dự án mã nguồn mở được trích dẫn trong [`sources.md`](sources.md)) **không** thuộc phạm vi giấy phép này; bản quyền của chúng vẫn thuộc chủ sở hữu tương ứng.
