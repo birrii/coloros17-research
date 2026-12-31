@@ -1,0 +1,16 @@
+container,dex,sha256,bytes,classes,methods,smali_dir,failed_log_bytes
+SystemUI.apk,classes.dex,ac16fa4982bb9656585912650e85e6fac174b2cf41e179a6cd9240ff5f08ca42,7874316,8350,47832,smali/sysui1,0
+SystemUI.apk,classes2.dex,a49820fcbda9691c4bca6fceac8ab9f6ef5a3c3fefcb5d2601acbb7c7cde8f9b,8223268,9439,47809,smali/sysui2,0
+SystemUI.apk,classes3.dex,83479b342eef58ad143774eafa3501d56770972c29b777d5c03a5872946a8db1,10180596,6733,47834,smali/sysui3,0
+SystemUI.apk,classes4.dex,b12a95e2eb0f1d25866df0d50f9c22996082f50e9e0bcb946609483f16579c82,9198004,8517,47839,smali/sysui4,0
+SystemUI.apk,classes5.dex,1e8ea3fadb07a3a4975e5bcd2bdcea69777222d6e9c39ca7a4542f2ce692015b,1056732,1018,7682,smali/sysui5,0
+SystemUI.apk,classes6.dex,a2dc179c4ebdbd2fd13d0b7d9fc1d48766be20da052f2bd2feb8ff20065a9d57,9052640,11145,52898,smali/sysui6,0
+SystemUI.apk,classes7.dex,e61f1dd88d6ac813d8d20648022a68cb4fab5a95d27a35a6522212ef087994b2,10486996,14906,48322,smali/sysui7,0
+SystemUI.apk,classes8.dex,4a18c099a1fc9350c7e6e52038ee7cb976cf853161af031d3fb5be5d99cca14c,7554716,7805,51260,smali/sysui8,0
+SystemUI.apk,classes9.dex,0c6365472be3f2b9d233bad7c5a18e9202b237b9e5eb90c915e270c89a427c33,4166752,5207,19685,smali/sysui9,0
+OplusLauncher.apk,classes.dex,2ed4d14f77eb1ad246e76e2d6c389f4491227b8ed0c5bf34244c5f60be0eb54f,12136612,,,(jadx sources only),0
+OplusLauncher.apk,classes2.dex,cb2760f5ea2f560a2cb41cdca9dcca9704cb864ca3f80ac4b4bc9114c62d34ae,9515188,,,(jadx sources only),0
+OplusLauncher.apk,classes3.dex,6783605bf0d2e25289aae037bb8f02e6344a0f0be72e6a56f03f177de3082827,9121516,,,(jadx sources only),0
+OplusLauncher.apk,classes4.dex,7de4e0859ead403d902e09716943ec9c659891a96a61d522ec90dcd2f3a5875a,7203044,,,(jadx sources only),0
+OplusLauncher.apk,classes5.dex,649bf18a9a70ce9796f5f8068022d314ce57a766afcf4acbce677bbbf211a38a,6923764,,,(jadx sources only),0
+OplusLauncher.apk,classes6.dex,969c91e8cc181e6bbb794f200143860a5db209e51714c01d72ef120e37aefef2,2245484,,,(jadx sources only),0
