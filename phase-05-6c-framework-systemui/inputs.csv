@@ -1,0 +1,10 @@
+id,artifact,path,size_bytes,sha256,dex_member,classes_defined,note
+IN-01,OplusLauncher.apk,dump/com.android.launcher__system_ext__OplusLauncher.apk,82675438,5b18a28993d5eacc89610fbb46dfd53aa298bbc14f3aa75746e7d35be24c11ff,classes..classes6,39474 smali files,verified 05.6B
+IN-02,SystemUI.apk,dump/com.android.systemui__system_ext__SystemUI.apk,112183047,c4a87e3906d536d3c4eff8b7cef5e98d77d27e7bc736c84a40786b138871261d,9 dex,~80k classes,"hosts WM Shell: no standalone Shell APK"
+IN-03,SystemUI classes2.dex,mem:classes2.dex,8223268,a49820fcbda9691c4bca6fceac8ab9f6ef5a3c3fefcb5d2601acbb7c7cde8f9b,classes2,9439,"defines com/android/wm/shell/ShellTaskOrganizer"
+IN-04,SystemUI classes3.dex,mem:classes3.dex,10180596,83479b342eef58ad143774eafa3501d56770972c29b777d5c03a5872946a8db1,classes3,6733,"defines Transitions, DefaultTransitionHandler, RecentsTransitionHandler, AdaptiveSmoothShellAnimManager"
+IN-05,oplus-services.jar,dump/framework/oplus-services.jar,30375272,b22f50fa18edba3c3c98731261551aecca432621ea2603365f7ba2a234fb2298,classes..classes3,2414 classes (jadx),"defines com/android/server/pm/OplusAppConfigManager"
+IN-06,oplus-framework.jar,dump/framework/oplus-framework.jar,,2a28d4afc87b29ec1185334be2f46f16f98a31460b3a3900abf8b9a43b5b6db7,classes..classes2,,"defines OplusAnimationUtils, OplusPlatformLevelUtils; references TransitionAnimationExt"
+IN-07,services.jar,dump/framework/services.jar,,0bb35032ddc52ce96c0d6623851ba18ecbad450f62e935b1f881fdd1ef0bd116,classes..classes4,,"no wm/shell transition classes; classes4 references wm/shell"
+IN-08,framework.jar,dump/framework/framework.jar,,,,classes5,,"references TransitionAnimationExt"
+IN-09,oplus-framework-res.apk,dump/oplus__system_ext__oplus-framework-res.apk,,, ,,112 anim xml,"_low slide anims decoded in 05.6B"

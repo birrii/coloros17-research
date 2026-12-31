@@ -1,0 +1,47 @@
+# Phase 05.6C — Framework, SystemUI và quyền sở hữu transition
+
+Trạng thái: **đang thực hiện** (P0 mới mở) · ngày 2026-12-30.
+
+## Phát hiện cấu trúc quan trọng nhất (đã kiểm chứng)
+
+**Không có APK WM Shell riêng.** Toàn bộ WM Shell transition nằm trong `SystemUI.apk` (system_ext):
+
+| Lớp | Dex định nghĩa | Ghi chú |
+|---|---|---|
+| `com/android/wm/shell/ShellTaskOrganizer` | `classes2.dex` | 9.439 lớp trong dex này |
+| `com/android/wm/shell/transition/Transitions` | `classes3.dex` | 9.311 dòng smali |
+| `com/android/wm/shell/transition/Transitions$TransitionPlayerImpl` | `classes3.dex` | Binder player |
+| `com/android/wm/shell/transition/DefaultTransitionHandler` | `classes3.dex` | handler mặc định |
+| `com/android/wm/shell/recents/RecentsTransitionHandler` | `classes3.dex` | handler Recents |
+| `com/android/wm/shell/transition/AdaptiveSmoothShellAnimManager` | `classes3.dex` | **lớp OEM** (6.310 dòng smali) |
+
+`services.jar` **không** định nghĩa lớp `com/android/wm/shell/transition/*` nào (chỉ tham chiếu ở `classes4.dex`).
+
+## Điểm vào OEM đáng chú ý
+
+`AdaptiveSmoothShellAnimManager` có các phương thức thao tác leash/transaction:
+
+- `adjustLeashAtRecentStart(TransitionInfo$Change, SurfaceControl$Transaction, ArrayMap) : SurfaceControl`
+- `adjustDefaultTransitionStartState(int, Animation, Change, TransitionInfo, Transaction)`
+- `applyDefaultContinueTransformation(Transaction, SurfaceControl, ValueAnimator, Animation, Bundle)`
+- `addBackgroundColorOnTask(TransitionInfo, Transaction, Transaction)`
+- `adjustWsnHierarchyLayer`, `adjustZBoostForLayer`, `adjustFinishTransactionForPredictive`
+- Animation xoay: `ScreenRotationSpringAnimation`, `AppSelfRotationAnimation`
+- Phụ thuộc: `com/oplus/transition/OplusAnimationController`, `OplusShellLightOSTransition`, `OplusRotationAnimationController`
+
+Đây là ứng viên số 1 cho "ai biến đổi hình học cửa sổ app trong lúc vào Recents" — **chưa** chứng minh được nó chạy trên route nào.
+
+## Ghi chú về chỉ đạo Git
+
+File chỉ đạo 05.6C §1 ghi "No Git staging, commit, push…". Chủ sở hữu lại yêu cầu trong chat: "commit định kỳ (không batch to)". Báo cáo này **theo chỉ đạo chat**: commit nhỏ, định kỳ, chỉ tài liệu (không dump/nhị phân). Nếu muốn giữ đúng §1, hãy nói để mình dừng commit.
+
+## Trạng thái các track
+
+| Track | Trạng thái |
+|---|---|
+| P0 — container map | **xong** (bảng trên) |
+| P0 — timeline swipe→Recents | đang làm: đã có handler/manager, chưa nối đủ 2 đầu |
+| C3 geometry | chưa bắt đầu |
+| app_v2 policy | chưa bắt đầu |
+| SystemUI material | chưa bắt đầu |
+| Handoff 05.6D | chưa |
