@@ -3,7 +3,7 @@ notification_card,1,MaterialColorManager.access$shouldSetTransparentColors -> se
 notification_card,2,same as level 1,isMiddleOrHighAnimLevel=true,NONE,same,NO,same,unverified,EV-020,needs runtime frame
 notification_card,3,shouldSetTransparentColors=false -> access$setCurrentColorsByState,isMiddleOrHighAnimLevel=false and isBPAnimLevel=true,NC material color NOT applied by this path; other writers own it,blur disabled,NO,unknown,unverified,EV-020+EV-023,needs the non-B path writer
 notification_card,4,shouldSetTransparentColors=false -> setCurrentColorsByState applies NC color,isBAnimLevel=true,setCurrentColorWithTransition(notificationCenterMaterialColor ?: 0),blur disabled,NO,unknown,unverified,EV-023,Integer null => 0 => transparent (risk)
-cc_panel_background,1,QsViewBackgroundKt.isMixColorSupport(ctx,z)=true,isLowGaussianLevel=false (level<3),ViewBlurProxy BlurTypePlatformStatic + LightStyleStrokeDrawable,blur+stroke requested,NO: gauss_blur_disabled,unknown,unverified,EV-024,static blur may still be produced from screenshot
+cc_panel_background,1,QsViewBackgroundKt.isMixColorSupport(ctx;z)=true,isLowGaussianLevel=false (level<3),ViewBlurProxy BlurTypePlatformStatic + LightStyleStrokeDrawable,blur+stroke requested,NO: gauss_blur_disabled,unknown,unverified,EV-024,static blur may still be produced from screenshot
 cc_panel_background,2,same,isLowGaussianLevel=false,same,same,NO,same,unverified,EV-024,unknown
 cc_panel_background,3,isMixColorSupport=false,isLowGaussianLevel=true (level>=3),flat color fallback (no mix color),not requested,NO,n/a,unverified,EV-024,fallback color source not traced
 cc_panel_background,4,same,isLowGaussianLevel=true,flat color fallback,not requested,NO,n/a,unverified,EV-024,unknown
