@@ -1,9 +1,10 @@
 # Handoff — ColorOS 17 LightOS Research & Future Blurnie Rewrite
 
-> **Cập nhật:** 2026-12-31  
+> **Cập nhật:** 2026-12-30  
 > **Repository:** `https://github.com/birrii/coloros17-research` (local: `/home/antigravity/birrii/coloros17-research`)  
-> **Branch / HEAD hiện tại:** nhánh `main`, đã push lên `origin/main`, `git status` sạch. HEAD tham chiếu khi viết bản handoff này: `5ffb0ad266d4023355a14919587d4e57e3885d3f`; HEAD thực tế luôn kiểm tra bằng `git log -1`. Commit `5ffb0ad` chỉ thêm metadata — `LICENSE` (CC BY 4.0), `.gitignore`, mục `## License` trong `README.md` — **không** thay đổi nội dung Phase 01–05.4; các commit sau đó chỉ cập nhật `README.md`/`handoff.md`.  
-> **Trạng thái hiện tại:** Đã hoàn tất **Phase 01 → Phase 05.4** (nghiên cứu, kiểm định phụ thuộc ngoại tuyến, rà soát thiết kế chỉ tài liệu, và ghi nhận quan sát runtime từ chủ sở hữu). **CHƯA bắt đầu viết code Blurnie, hook, module mới, preset hay thực thi thử nghiệm runtime mới.**  
+> **Branch / HEAD:** nhánh `main`, đã push `origin/main`. HEAD tham chiếu khi viết handoff: `461beb8`; kiểm thực tế bằng `git log -1`.  
+> **Trạng thái:** hoàn tất **Phase 01 → 05.6C Part 3**. Chưa viết code Blurnie, hook, preset, hay đảo ngược native. Phase kế: **05.6D.1**.  
+> **Nguồn sự thật tri thức:** [`BLURNIE-KNOWLEDGE-INDEX.json`](BLURNIE-KNOWLEDGE-INDEX.json) + [`BLURNIE-KNOWLEDGE-CHECKLIST.md`](BLURNIE-KNOWLEDGE-CHECKLIST.md); sinh bằng `python3 tools/blurnie_knowledge.py generate`, kiểm bằng `validate`.  
 > **Chính tả gốc OEM bắt buộc giữ nguyên (KHÔNG tự sửa):** `oplus.software.windowanimaiton.light`, `HIGN_END`.
 
 ---
@@ -35,6 +36,10 @@
 | `phase-05-2-dependency-validation/` | Phase 05.2 | Kiểm định độc lập, `database/validation.db`, evaluator logic Kleene 3 giá trị, `conflicts-C1-C6.md`, `truth-table-delta.csv`, `blur-path-matrix.csv`, `model/minimal-requirements.md`, **14 điểm hiệu chỉnh Phase 05.1**, test `7/7 OK` (**34 file**) | Đã kiểm toán & push (`29888ce`) |
 | `phase-05-3-hybrid-design/` | Phase 05.3 | **Baseline thiết kế hiện hành (chỉ tài liệu, 8 file Markdown):** hợp đồng phát hiện K3, bất biến *"không trong suốt mồ côi"*, đánh giá `CAP-01`, `CAP-04`, ma trận không can thiệp, 13 walkthrough `SC-01`–`SC-13`, quyết định điều hành | Đã kiểm toán & push (`29888ce`) |
 | `phase-05-4-owner-observations/` | Phase 05.4 | Bằng chứng runtime mới từ chủ sở hữu: output Termux đóng `ME-10` (8 GB RAM vật lý, `anim_level=3`, `pm path com.oplus.blur` rỗng), 7 giá trị `getprop ro.oplus.*` xác nhận qua `su`, + 2 ảnh đối chứng Control Center (`1–2` vs `3`) | Đã ghi nhận & push |
+| `phase-05-6a-workspace-inventory/` | Phase 05.6A | Kiểm kê workspace, ánh xạ artifact ↔ phase, xác minh hash đầu vào | Đã push (`7bc1bb5`) |
+| `phase-05-6b-launcher-springs/` | Phase 05.6B | Launcher: bytecode + jadx `CustomRectFSpringAnim`, 7 kênh lò xo, `ta.gdc`/`ta.gdx`, `inputs.csv` | Đã push |
+| `phase-05-6c-framework-systemui/` | Phase 05.6C 1–3 | Framework + SystemUI: material matrix, Recents/leash (U3–U5), hình học C3, **kiểm kê đủ 9 DEX**, Group F, bảng chân trị Gaussian, evidence EV-001…EV-035 | Đã push |
+| `tools/blurnie_knowledge.py` + `BLURNIE-KNOWLEDGE-*.{md,json}` | Tri thức | Checklist 184 mục (11 miền), 4 chiều độc lập, quy trình bảo trì 10 bước | Đã push |
 | `LICENSE`, `.gitignore` | Metadata repo | Giấy phép nội dung **CC BY 4.0** (legal code chính thức, `sha256 9ba9550a…29411`; GitHub nhận diện `CC-BY-4.0`) và bộ lọc rác (firmware thô `*.apk`/`*.jar`/`*.so`, cây `dump/`/`decompiled/`/`resources/`/`smali/`, cache Python, journal SQLite, file OS/editor) — **không** lọc tài liệu, DB đã kiểm toán, ảnh bằng chứng hay module zip | Đã push (`5ffb0ad`) |
 
 **Lưu ý quan trọng về artifact trong repo:** Repo này **KHÔNG** chứa APK/JAR thô của `RMX3943` (không có `OplusLauncher.apk`, `services.jar`, `oplus-services.jar`, `SystemUI` APK, `BlurService.apk`, hay bản dump phân vùng gốc). Chỉ có DB đã trích xuất, index, báo cáo dịch ngược Phase 03.2, log Phase 04, và `external_dumps/` của các máy so sánh (`PMX110`, `CPH2767`, `oplus_ossi_dump`).
@@ -76,6 +81,15 @@ Xem chi tiết tại `phase-05-3-hybrid-design/reports/decision.md`:
 | **Live blur (`CAP-08`–`CAP-11`) & chuyển đổi LightOS toàn cục** | Ngoài phạm vi | Không được thiết kế/kích hoạt trước khi đóng đủ bằng chứng runtime & artifact gốc. |
 
 ---
+
+### 3.5. Phase 05.6C — bốn kết luận mới đã chốt (tĩnh)
+
+- **Mất nền mức 1–2 = một dòng gán màu 0, không phải blur hỏng.** `anim_level <= 2` → `ScrimUtil.isMiddleOrHighAnimLevel` → `shouldSetTransparentColors` → `setCurrentMaterialColor(0)`; `NotificationBackgroundViewExtImp` chỉ tint khi `Color.alpha > 0`; lớp thay thế bị `com.android.systemui.gauss_blur_disabled` tắt.
+- **U5 đóng:** `setFinishTransactionSupplier` **không có caller** trong cả 9 DEX SystemUI ⇒ supplier luôn `null` ⇒ Shell luôn `new SurfaceControl$Transaction()`.
+- **U4 một phần:** snapshot chỉ lấy cho task bị pause khi huỷ (`TaskSnapshotManager.takeTaskSnapshot` → `IRecentsAnimationRunner.onAnimationCanceled(int[], TaskSnapshot[])`); route vuốt liên tục không chụp snapshot trong Shell.
+- **C3 đóng ở mức chuỗi quyết định:** `IS_LIGHTOS = hasFeature("oplus.software.windowanimaiton.light")` = **true** trên máy; `FLAG_ALLOW_LIGHTOS_CORNER_RADIUS` (`0x10000`) **không nơi nào được OR** ⇒ `getRoundedCornersIfNeed` trả **0f** cho mọi transition thường. Chưa có frame chứng minh.
+- **`0x18` không phải cờ render:** `ViewBlurProxy` có constructor thật 5 tham số; bản 4 tham số là synthetic của Kotlin default args (`and-int/lit8`), `0x18` = mask mặc định.
+- **Group F 8/8 giữ nguyên** trên corpus đầy đủ; `"sys.oplus.anim_level"` chính xác = 0 lần (16 khớp là `persist.sys.oplus.anim_level`).
 
 ## 4. Số liệu chuẩn & 14 Hiệu chỉnh Phase 05.1 (KHÔNG dùng lại số cũ sai!)
 
@@ -120,27 +134,27 @@ Dùng **`phase-05-2-dependency-validation/`** làm nguồn chuẩn (`database/va
 
 ## 7. Việc tiếp theo cụ thể (Next Bounded Task)
 
-### Ưu tiên 1 — Đóng `CAP-01` (ngoại tuyến, chỉ đọc)
-Thu thập hợp lệ (hoặc yêu cầu chủ sở hữu cung cấp) và kiểm định đầy đủ smali/Java từ đúng **`OplusLauncher.apk`** (`RMX3943_17.0.0.110(EX01)`, `SHA-256: 5b18a28993d5eacc89610fbb46dfd53aa298bbc14f3aa75746e7d35be24c11ff`) cho:
-1. `CustomRectFSpringAnim` (toàn bộ lifecycle: `gdw()`, `initAllAnimations()`, `initial velocity`, `getRateStiffness()`, `termination threshold`, `coordinate space`, overshoot, cancellation/cleanup).
-2. `ta.gdc` và `ta.gdx` (kiểm tra bất biến hay shared mutable state, so sánh **mọi** trường không chỉ stiffness/damping).
-3. **Tất cả** caller của `ui.gdc.gdb()` để xác định chắc chắn ranh giới cô lập không có hiệu ứng phụ sang recents/icons/wallpaper/SystemUI.
-4. Xác định rõ có thể tránh hoặc chấp nhận **`C4`** (`ta.gdx` vs `_low` `183 ms` linear exit / Recents `250 ms`) hay không.
+> Các ưu tiên cũ (`CAP-01`, `CAP-04`, `ME-01`–`ME-15`) đã **đóng hoặc thay thế**: `CAP-01` xong ở 05.6B (jadx + bytecode Launcher), `CAP-04` được trả lời ở 05.6C-3 bằng chuỗi `getRoundedCornersIfNeed` + cờ `0x10000`, `ME-03` đóng một phần (Group F).
 
-### Ưu tiên 2 — Đóng `CAP-04` (nếu chủ sở hữu muốn xét lại bo góc)
-Kiểm tra ngoại tuyến đầy đủ bytecode của `OplusWindowAnimationManager`, `TransitionAnimationExtImpl`, và `RectTransformHelper` (chuyển giao snapshot/leash) để xác minh có tồn tại **cổng góc cục bộ theo từng transition** không cần đụng cờ toàn cục `oplus.software.windowanimaiton.light`.
+### Ưu tiên 1 — Phase 05.6D.1: kiến trúc blur phía Java (chỉ đọc, không mở binary)
+Điểm vào: `ViewBlurProxy` (không phải `RenderEngine::blur`), vì blur bị chặn **trước** compositor.
+1. `BlurConfig`: bán kính nào được truyền khi `isGaussBlurDisabled = true`? Có nhánh rẽ không?
+2. `BlurTypePlatformStatic` + `StaticBlurManager`: ảnh tĩnh lấy từ đâu (WallpaperBlurManager? SurfaceControl capture?)
+3. `ViewBlurProxy` gọi JNI trực tiếp hay đi qua `RenderEffect` của framework?
+4. `BlurService` / `OplusBlurStartable.start()` — thân hàm và điều kiện khởi tạo.
+5. `QSBlurConfigProvider.getDefaultBlurRadius()` trả giá trị nào trên tier 3.
 
-### Ưu tiên 3 — Đóng các khoảng trống hệ thống (`ME-01`–`ME-15`)
-- **Artifact gốc (`services.jar` / `oplus-services.jar`):** `ME-01` (parser `app_v2.xml`), `ME-02` (cơ chế `F-4.04` `exported=false`), `ME-03` (`ro.oplus.lightos.ams`, `sys.oplus.*`, `BlurUtils.isMaterialBlurJumpSupported`), `ME-06` (`OSense`/`Athena` XML bản ColorOS 17).
-- **Quan sát runtime (chỉ khi có pha riêng được ủy quyền):** `ME-07`–`ME-13` (đặc biệt: `dumpsys SurfaceFlinger` + log `ServiceConnector` khi **shade mở** sau khi xác nhận `com.oplus.blur` priv-app; `/proc/meminfo` & `ro.oplus.memory.size` để chốt RAM; đối chứng cold-boot cùng cảnh cho `anim_level=1..4`).
+### Ưu tiên 2 — Đóng ba khoảng trống tĩnh còn lại (cùng corpus, không cần máy)
+- `NotificationMaterialColorExImpl.isSupported()` + các nhánh `NO_BLUR_*` — **writer màu notification-center ở mức 3 chưa được xác định**, đây là gap lớn nhất của SYS.
+- `SepQSTileResInteractor.startHighLightTileBackgroundCollection` — nguồn nền tile QS.
+- `AdaptiveSmoothShellAnimManager:1924` — nghĩa của `p3`/`p4` và việc ghi `setCornerRadius(0f)`.
+- Route vuốt thường: `TaskViewSimulator`/`TransformParams` trong jadx Launcher (U3 per-frame).
+
+### Ưu tiên 3 — Chỉ khi được ủy quyền runtime
+Đo RUN-01…RUN-16 (frame pacing, latency, GPU cost, thermal) và chụp frame chứng minh C3. Không thực hiện trong phase này.
 
 ### Điều kiện để bắt đầu viết code Blurnie
-Chỉ mở pha **thiết kế chi tiết / triển khai Blurnie** cho một năng lực cụ thể khi:
-1. Năng lực đó vượt qua từ `DEFER FOR SPECIFIC EVIDENCE` sang `PROCEED TO DETAILED DESIGN` dựa trên bytecode/artifact thực tế.
-2. Mọi vị từ bắt buộc trong hợp đồng K3 (`phase-05-3-hybrid-design/contracts/capability-detection.md`) không còn `UNKNOWN` mâu thuẫn chưa giải quyết.
-3. Có hợp đồng fallback đọc được ở cấp khung hình (`phase-05-3-hybrid-design/contracts/no-orphan-transparency.md`) và không phá vỡ các chính sách nền `PRESERVE STOCK`.
-
----
+Giữ nguyên như cũ: chỉ mở thiết kế chi tiết khi (1) năng lực đạt `READY_FOR_DETAILED_DESIGN` trong checklist, (2) mọi vị từ K3 không còn `UNKNOWN` mâu thuẫn, (3) có hợp đồng fallback đọc được ở cấp khung hình.
 
 ## 8. Giấy phép & quy ước commit
 
