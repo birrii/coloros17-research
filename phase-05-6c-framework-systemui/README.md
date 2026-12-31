@@ -46,7 +46,7 @@ File chỉ đạo 05.6C §1 ghi "No Git staging, commit, push…". Chủ sở h�
 | P1 — spring channels + P | **xong** (`motion/spring-channels.csv`) |
 | P1 — app_v2 policy | **xong** (`policy/app-v2.md`) |
 | C4 corrections | **xong** (`reports/corrections.md`) |
-| C3 geometry | chưa |
+| C3 geometry | **một phần** (`geometry/C3.md`): smooth-corner tắt ở mức 3; radius chưa đóng |
 | SystemUI material | chưa |
 | U3/U4/U5 | chưa |
 | Handoff 05.6D | chưa |
