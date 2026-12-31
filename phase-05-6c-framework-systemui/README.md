@@ -39,9 +39,14 @@ File chỉ đạo 05.6C §1 ghi "No Git staging, commit, push…". Chủ sở h�
 
 | Track | Trạng thái |
 |---|---|
-| P0 — container map | **xong** (bảng trên) |
-| P0 — timeline swipe→Recents | đang làm: đã có handler/manager, chưa nối đủ 2 đầu |
-| C3 geometry | chưa bắt đầu |
-| app_v2 policy | chưa bắt đầu |
-| SystemUI material | chưa bắt đầu |
+| P0 — container map | **xong** |
+| P0 — Shell spring/continuous | **xong** (`motion/shell-spring-and-continuous.md`) |
+| P0 — kiến trúc Shell 28 lớp | **xong** (`motion/shell-architecture.md`) |
+| P0 — route matrix | **xong** (`motion/route-matrix.csv`) |
+| P1 — spring channels + P | **xong** (`motion/spring-channels.csv`) |
+| P1 — app_v2 policy | **xong** (`policy/app-v2.md`) |
+| C4 corrections | **xong** (`reports/corrections.md`) |
+| C3 geometry | chưa |
+| SystemUI material | chưa |
+| U3/U4/U5 | chưa |
 | Handoff 05.6D | chưa |
