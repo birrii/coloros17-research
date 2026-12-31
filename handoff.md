@@ -2,7 +2,7 @@
 
 > **Cập nhật:** 2026-12-30  
 > **Repository:** `https://github.com/birrii/coloros17-research` (local: `/home/antigravity/birrii/coloros17-research`)  
-> **Branch / HEAD:** nhánh `main`, đã push `origin/main`. HEAD tham chiếu khi viết handoff: `461beb8`; kiểm thực tế bằng `git log -1`.  
+> **Branch / HEAD:** nhánh `main`, đã push `origin/main` (`1f79c09..e13d2b6`). HEAD khi viết handoff: `e13d2b6`; kiểm thực tế bằng `git log -1`. Commit từ đây ký GPG (`CF980DD362511B56`); 12 commit trước đó là **unsigned**.  
 > **Trạng thái:** hoàn tất **Phase 01 → 05.6C Part 3**. Chưa viết code Blurnie, hook, preset, hay đảo ngược native. Phase kế: **05.6D.1**.  
 > **Nguồn sự thật tri thức:** [`BLURNIE-KNOWLEDGE-INDEX.json`](BLURNIE-KNOWLEDGE-INDEX.json) + [`BLURNIE-KNOWLEDGE-CHECKLIST.md`](BLURNIE-KNOWLEDGE-CHECKLIST.md); sinh bằng `python3 tools/blurnie_knowledge.py generate`, kiểm bằng `validate`.  
 > **Chính tả gốc OEM bắt buộc giữ nguyên (KHÔNG tự sửa):** `oplus.software.windowanimaiton.light`, `HIGN_END`.
