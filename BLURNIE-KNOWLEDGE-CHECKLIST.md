@@ -9,10 +9,10 @@
 | Chỉ số | Giá trị |
 |---|---|
 | Tổng mục tri thức | **184** |
-| Đã xác minh tĩnh | 44 |
+| Đã xác minh tĩnh | 49 |
 | Đã xác minh runtime | 0 |
 | Hiểu một phần | 56 |
-| Chưa điều tra | 65 |
+| Chưa điều tra | 60 |
 | Bị phản bác | 0 |
 | Chặn do thiếu artifact | 1 |
 | Chặn do thiếu runtime | 18 |
@@ -28,18 +28,18 @@
 | SHL — WM Shell | 20 | 7 | 9 | 4 |
 | GEO — Geometry | 14 | 8 | 1 | 5 |
 | SYS — SystemUI | 20 | 6 | 8 | 6 |
-| BLR — Blur | 20 | 3 | 13 | 4 |
-| GPU — Native rendering | 16 | 0 | 1 | 13 |
+| BLR — Blur | 20 | 8 | 12 | 0 |
+| GPU — Native rendering | 16 | 0 | 2 | 12 |
 | MAT — Liquid Acrylic | 16 | 1 | 3 | 12 |
 | RUN — Runtime validation | 16 | 0 | 0 | 0 |
 | BLN — Blurnie architecture | 15 | 0 | 3 | 12 |
 
 ### Phân bố theo chiều độc lập
 
-- Trạng thái: `{"STATICALLY_VERIFIED": 44, "PARTIALLY_UNDERSTOOD": 56, "NOT_INVESTIGATED": 65, "BLOCKED_MISSING_ARTIFACT": 1, "BLOCKED_RUNTIME": 18}`
-- Mức bằng chứng: `{"DIRECT_CONFIGURATION": 15, "MULTIPLE_STATIC_REFERENCES": 25, "UNKNOWN": 83, "DIRECT_BYTECODE": 58, "INFERRED": 3}`
+- Trạng thái: `{"STATICALLY_VERIFIED": 49, "PARTIALLY_UNDERSTOOD": 56, "NOT_INVESTIGATED": 60, "BLOCKED_MISSING_ARTIFACT": 1, "BLOCKED_RUNTIME": 18}`
+- Mức bằng chứng: `{"DIRECT_CONFIGURATION": 14, "MULTIPLE_STATIC_REFERENCES": 22, "UNKNOWN": 78, "DIRECT_BYTECODE": 68, "INFERRED": 2}`
 - Khả dụng triển khai: `{"PRESENT": 47, "PARTIAL": 53, "UNKNOWN": 65, "ABSENT_FROM_INSPECTED_SCOPE": 1, "EXTERNAL_DEPENDENCY": 18}`
-- Sẵn sàng thiết kế: `{"NOT_ASSESSED": 44, "RESEARCH_REQUIRED": 56, "NOT_READY": 84}`
+- Sẵn sàng thiết kế: `{"NOT_ASSESSED": 49, "RESEARCH_REQUIRED": 56, "NOT_READY": 79}`
 
 ### DEV — Device classification
 
@@ -176,25 +176,25 @@
 
 | ID | Tiêu đề | Trạng thái | Bằng chứng | Sẵn sàng | Hiểu biết |
 |---|---|---|---|---|---|
-| `BLR-01` | Path A | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | Chưa phân định đầy đủ. |
+| `BLR-01` | Path A | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Đường PlatformStatic qua BlurService; chưa đối chiếu định nghĩa Path A cũ. |
 | `BLR-02` | Path B | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | Chưa phân định. |
 | `BLR-03` | Path C | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | Chưa phân định. |
 | `BLR-04` | Path D | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | Chưa phân định. |
 | `BLR-05` | ViewBlurProxy | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Ctor thật 5 tham số; 0x18 là mask mặc định Kotlin. |
-| `BLR-06` | BlurConfig | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Mang radius, stroke, corner, shadow, mix. |
-| `BLR-07` | BlurTypePlatformStatic | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Blur tĩnh cho panel CC. |
-| `BLR-08` | StaticBlurManager | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa đọc thân. |
-| `BLR-09` | ViewBlurManager | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | isKeyguardMaterialColorState + 4 chỗ isBPAnimLevel. |
-| `BLR-10` | QSBlurConfigProvider | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Cấp bán kính mặc định. |
+| `BLR-06` | BlurConfig | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Data class: bán kính, màu/mix, góc, stroke, shadow, optics, window; không chứa cổng. |
+| `BLR-07` | BlurTypePlatformStatic | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Qua BlurService; không có buffer thì không vẽ nội dung và không rơi về dự phòng. |
+| `BLR-08` | StaticBlurManager | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Chụp qua OplusWindowManager.getScreenshot, thu 0.05, GaussianBlur CPU bán kính 13. |
+| `BLR-09` | ViewBlurManager | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | decideBlurType và blurForHeadsUp đã đọc. |
+| `BLR-10` | QSBlurConfigProvider | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Cấp bán kính 250 và bảng mix QS; factory nền QS tĩnh không tới được. |
 | `BLR-11` | Gaussian classification | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Bảng chân trị trong gaussian-truth-table.md. |
-| `BLR-12` | Dynamic blur | NOT_INVESTIGATED | UNKNOWN | NOT_READY | persist.sys.oplus.systemui.dynamic_blur=false. |
-| `BLR-13` | Static blur | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Chưa đọc pipeline. |
-| `BLR-14` | Wallpaper blur | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | WallpaperBlurDrawable/Manager tồn tại. |
-| `BLR-15` | BlurService lifecycle | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
-| `BLR-16` | Java-to-native boundary | PARTIALLY_UNDERSTOOD | INFERRED | RESEARCH_REQUIRED | Dự kiến ViewBlurProxy -> librenderkit. |
-| `BLR-17` | Blur radius | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Lấy từ QSBlurConfigProvider. |
-| `BLR-18` | Blur fallback | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | BlurTypeNon chưa truy nhánh. |
-| `BLR-19` | Cross-window blur | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
+| `BLR-12` | Dynamic blur | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Motion (SurfaceFlinger) cần mức 1 hoặc ANIM_DYNAMIC_BLUR, công tắc material blur, gauss không tắt. |
+| `BLR-13` | Static blur | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | BlurType.Static dùng StaticBlurManager. |
+| `BLR-14` | Wallpaper blur | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Bitmap hình nền mờ sẵn (radius 500, thu 1/20) cho scrim và card ở mức 3. |
+| `BLR-15` | BlurService lifecycle | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Client bind và retry; service giới hạn cửa sổ và tần suất chụp. |
+| `BLR-16` | Java-to-native boundary | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | SystemUI -> Binder -> BlurService -> librenderkit; không JNI trực tiếp. |
+| `BLR-17` | Blur radius | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Bán kính theo bề mặt. |
+| `BLR-18` | Blur fallback | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Hành vi khi thiếu service/buffer đã đọc cho PlatformStatic và BlendWallpaper. |
+| `BLR-19` | Cross-window blur | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | B3 dùng setBackgroundBlurRadius, cần CrossWindowBlurListeners và isHighEndGfx. |
 | `BLR-20` | Runtime availability | STATICALLY_VERIFIED | DIRECT_CONFIGURATION | NOT_ASSESSED | gauss_blur_disabled ⇒ blur tắt ở mức feature. |
 
 ### GPU — Native rendering
@@ -204,7 +204,7 @@
 | `GPU-01` | RenderKit symbols | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa mở binary. |
 | `GPU-02` | RenderEngine::blur | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chỉ có tên hàm. |
 | `GPU-03` | Kawase blur | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chỉ là tên lớp. |
-| `GPU-04` | Downsampling | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa có bằng chứng. |
+| `GPU-04` | Downsampling | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | BlurService chụp layer ở frameScale 0.25. |
 | `GPU-05` | Pass count | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Không suy từ tên. |
 | `GPU-06` | Kernel offsets | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa có. |
 | `GPU-07` | Framebuffer dimensions | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa có. |
@@ -222,13 +222,13 @@
 
 | ID | Tiêu đề | Trạng thái | Bằng chứng | Sẵn sàng | Hiểu biết |
 |---|---|---|---|---|---|
-| `MAT-01` | COUI material state | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | COUIMaterialStateManager + observer. |
-| `MAT-02` | Material classification | PARTIALLY_UNDERSTOOD | MULTIPLE_STATIC_REFERENCES | RESEARCH_REQUIRED | Chưa lập bảng. |
+| `MAT-01` | COUI material state | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Bản SystemUI tắt material khi mức không thuộc 1..2. |
+| `MAT-02` | Material classification | PARTIALLY_UNDERSTOOD | DIRECT_BYTECODE | RESEARCH_REQUIRED | Cổng stroke, blur, nền cửa sổ tách riêng. |
 | `MAT-03` | Texture feature | PARTIALLY_UNDERSTOOD | DIRECT_CONFIGURATION | RESEARCH_REQUIRED | texture_effect.Enable vắng trên máy. |
 | `MAT-04` | Texture implementation | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
 | `MAT-05` | Spotlight | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
 | `MAT-06` | Caustic shadow | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
-| `MAT-07` | Stroke | STATICALLY_VERIFIED | DIRECT_CONFIGURATION | NOT_ASSESSED | system_material_stroke_enable=0. |
+| `MAT-07` | Stroke | STATICALLY_VERIFIED | DIRECT_BYTECODE | NOT_ASSESSED | Stroke COUI cần mức 1..2 và system_material_stroke_enable=1; máy đang 3 và 0. |
 | `MAT-08` | Refraction | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
 | `MAT-09` | Dynamic lighting | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |
 | `MAT-10` | Dynamic shadows | NOT_INVESTIGATED | UNKNOWN | NOT_READY | Chưa điều tra. |

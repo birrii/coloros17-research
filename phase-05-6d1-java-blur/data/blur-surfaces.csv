@@ -1,0 +1,32 @@
+dex,class,blur_types,gates
+systemui@3,com.oplus.systemui.common.dialog.OplusQsDialogBlurBackgroundExImp,Motion Static,
+systemui@3,com.oplus.systemui.keyguard.gradientmask.view.GradientBlurImageView,PlatformStatic,
+systemui@9,com.oplus.systemui.media.output.OplusMediaOutputAdapter$MediaDeviceViewHolder,PlatformStatic,low(>=3) wallpaperDisable
+systemui@4,com.oplus.systemui.notification.blur.ViewBlurManager,BlendWallpaper Motion Non PlatformStatic Static,<=2 B(4) BP(3) gauss high(1) low(>=3) mid(2) superpowersave
+systemui@4,com.oplus.systemui.notification.clearall.ClearAllController,BlendWallpaper Non PlatformStatic,<=2 B(4) BP(3) gauss low(>=3) superpowersave
+systemui@4,com.oplus.systemui.notification.lockscreen.capsule.CapsuleBackgroundHelper,Non PlatformStatic,<=2
+systemui@4,com.oplus.systemui.notification.lockscreen.capsule.CapsuleEarView,Non PlatformStatic,<=2
+systemui@4,com.oplus.systemui.notification.lockscreen.capsule.background.CapsuleShardBackgroundDrawableManager,PlatformStatic,<=2
+systemui@4,com.oplus.systemui.notification.row.NotificationMenuRowExtImpl,BlendWallpaper Non PlatformStatic,B(4) BP(3) gauss superpowersave
+systemui@9,com.oplus.systemui.notification.row.oplusgroup.ExpandGroupHeaderButtonBlurHelper,BlendWallpaper Non PlatformStatic,<=2 BP(3) gauss low(>=3) superpowersave
+systemui@4,com.oplus.systemui.notification.row.overlay.NotificationOverlayBackgroundView,PlatformStatic,BP(3) high(1)
+systemui@4,com.oplus.systemui.plugins.drawable.MixColorPluginDrawable$BuilderConfig,PlatformStatic,
+systemui@4,com.oplus.systemui.plugins.qs.customize.view.dialog.QsAddTileViewManager,PlatformStatic,low(>=3) wallpaperDisable
+systemui@4,com.oplus.systemui.qs.base.res.drawable.MixColorTileDrawable$Builder,PlatformStatic,
+systemui@4,com.oplus.systemui.qs.base.util.QsSeekBarBlurManager,PlatformStatic,
+systemui@4,com.oplus.systemui.qs.base.widget.QsViewBackgroundKt,PlatformStatic,low(>=3)
+systemui@4,com.oplus.systemui.qs.customize.OplusQSCustomizer,PlatformStatic,low(>=3)
+systemui@4,com.oplus.systemui.qs.detail.utils.QsDetailBackgroundUtils,Non PlatformStatic,gauss low(>=3)
+systemui@4,com.oplus.systemui.separate.OplusQSSimpleHeader,BlendWallpaper Non PlatformStatic,<=2 BP(3) gauss low(>=3) superpowersave
+systemui@9,com.oplus.systemui.shutdown.ShutdownBlurManager,Motion Static,B(4) BP(3) mid(2) superpowersave wallpaperDisable
+systemui@4,com.oplus.systemui.statusbar.notification.OplusCloseAllController,BlendWallpaper Non PlatformStatic,<=2 B(4) BP(3) gauss low(>=3) superpowersave
+systemui@9,com.oplus.systemui.statusbar.notification.customcard.popupmenu.OplusCustomRowCloner$cloneBgIfNeeded$$inlined$doOnPreDraw$1,Motion Non,
+systemui@4,com.oplus.systemui.statusbar.notification.row.OplusExpandableNotificationRowExImpl,Non,high(1)
+systemui@9,com.oplus.systemui.statusbar.notification.row.menupanel.NotificationRowCloner$cloneBgIfNeed$$inlined$doOnPreDraw$1,Motion Non PlatformStatic,
+systemui@4,com.oplus.systemui.statusbar.notification.stack.NotificationChildrenContainerExtImp,BlendWallpaper Motion Non PlatformStatic,B(4) BP(3) gauss low(>=3)
+systemui@4,com.oplus.systemui.statusbar.phone.ScrimBlurStateUtilsExImpl,BlendWallpaper Non PlatformStatic WindowBg,B(4) gauss low(>=3) superpowersave wallpaperDisable
+systemui@4,com.oplus.systemui.statusbar.phone.ScrimControllerExImp,Non PlatformStatic Static WindowBg,B(4) gauss lightos(3) low(>=3) superpowersave wallpaperDisable
+systemui@4,com.oplus.systemui.statusbar.phone.ScrimGlobalThemeTransitionHelper,,B(4)
+systemui@9,com.oplus.systemui.volume.utils.material.VolumeBlurManager$releaseVolumeBarProgressBlur$1,Motion Non PlatformStatic,
+systemui@4,com.oplus.systemui.volume.utils.material.VolumeBlurManager,Motion Non PlatformStatic,
+systemui@9,com.oplus.systemui.volume.utils.material.VolumeSurfaceFactory,PlatformStatic,

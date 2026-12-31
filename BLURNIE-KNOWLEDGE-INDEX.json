@@ -19,27 +19,27 @@
    "RUN": 16,
    "BLN": 15
   },
-  "static_verified": 44,
+  "static_verified": 49,
   "runtime_verified": 0,
   "partial": 56,
-  "not_investigated": 65,
+  "not_investigated": 60,
   "contradicted": 0,
   "blocked_artifact": 1,
   "blocked_runtime": 18,
   "design_ready": 0,
   "status_counts": {
-   "STATICALLY_VERIFIED": 44,
+   "STATICALLY_VERIFIED": 49,
    "PARTIALLY_UNDERSTOOD": 56,
-   "NOT_INVESTIGATED": 65,
+   "NOT_INVESTIGATED": 60,
    "BLOCKED_MISSING_ARTIFACT": 1,
    "BLOCKED_RUNTIME": 18
   },
   "evidence_counts": {
-   "DIRECT_CONFIGURATION": 15,
-   "MULTIPLE_STATIC_REFERENCES": 25,
-   "UNKNOWN": 83,
-   "DIRECT_BYTECODE": 58,
-   "INFERRED": 3
+   "DIRECT_CONFIGURATION": 14,
+   "MULTIPLE_STATIC_REFERENCES": 22,
+   "UNKNOWN": 78,
+   "DIRECT_BYTECODE": 68,
+   "INFERRED": 2
   },
   "availability_counts": {
    "PRESENT": 47,
@@ -49,9 +49,9 @@
    "EXTERNAL_DEPENDENCY": 18
   },
   "readiness_counts": {
-   "NOT_ASSESSED": 44,
+   "NOT_ASSESSED": 49,
    "RESEARCH_REQUIRED": 56,
-   "NOT_READY": 84
+   "NOT_READY": 79
   }
  },
  "items": [
@@ -3086,7 +3086,7 @@
    "domain": "BLR",
    "domain_name": "Blur",
    "research_status": "PARTIALLY_UNDERSTOOD",
-   "evidence_level": "MULTIPLE_STATIC_REFERENCES",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
    "design_readiness": "RESEARCH_REQUIRED",
@@ -3098,15 +3098,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa phân định đầy đủ.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-17"
+   ],
+   "current_understanding": "Đường PlatformStatic qua BlurService; chưa đối chiếu định nghĩa Path A cũ.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Đối chiếu nhãn Path A–D.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3232,11 +3235,11 @@
    "title": "BlurConfig",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "PARTIALLY_UNDERSTOOD",
+   "research_status": "STATICALLY_VERIFIED",
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "RESEARCH_REQUIRED",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3245,15 +3248,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Mang radius, stroke, corner, shadow, mix.",
-   "known_limitations": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-22"
+   ],
+   "current_understanding": "Data class: bán kính, màu/mix, góc, stroke, shadow, optics, window; không chứa cổng.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3261,11 +3267,11 @@
    "title": "BlurTypePlatformStatic",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "PARTIALLY_UNDERSTOOD",
+   "research_status": "STATICALLY_VERIFIED",
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "RESEARCH_REQUIRED",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3274,15 +3280,20 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Blur tĩnh cho panel CC.",
-   "known_limitations": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-09",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-10",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-15"
+   ],
+   "current_understanding": "Qua BlurService; không có buffer thì không vẽ nội dung và không rơi về dự phòng.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3290,11 +3301,11 @@
    "title": "StaticBlurManager",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "NOT_INVESTIGATED",
-   "evidence_level": "UNKNOWN",
+   "research_status": "STATICALLY_VERIFIED",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "UNKNOWN",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "NOT_READY",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3303,15 +3314,19 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa đọc thân.",
-   "known_limitations": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-19",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-24"
+   ],
+   "current_understanding": "Chụp qua OplusWindowManager.getScreenshot, thu 0.05, GaussianBlur CPU bán kính 13.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3332,15 +3347,19 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "isKeyguardMaterialColorState + 4 chỗ isBPAnimLevel.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-04",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-20"
+   ],
+   "current_understanding": "decideBlurType và blurForHeadsUp đã đọc.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Các CardType khác và motion mix.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3361,15 +3380,19 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Cấp bán kính mặc định.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-02",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-13"
+   ],
+   "current_understanding": "Cấp bán kính 250 và bảng mix QS; factory nền QS tĩnh không tới được.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Consumer còn lại.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3408,11 +3431,11 @@
    "title": "Dynamic blur",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "NOT_INVESTIGATED",
-   "evidence_level": "UNKNOWN",
+   "research_status": "PARTIALLY_UNDERSTOOD",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "UNKNOWN",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "NOT_READY",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3421,15 +3444,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "persist.sys.oplus.systemui.dynamic_blur=false.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-20"
+   ],
+   "current_understanding": "Motion (SurfaceFlinger) cần mức 1 hoặc ANIM_DYNAMIC_BLUR, công tắc material blur, gauss không tắt.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Đường volume, shutdown.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3450,15 +3476,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa đọc pipeline.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-19"
+   ],
+   "current_understanding": "BlurType.Static dùng StaticBlurManager.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Caller và cổng.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3466,11 +3495,11 @@
    "title": "Wallpaper blur",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "PARTIALLY_UNDERSTOOD",
+   "research_status": "STATICALLY_VERIFIED",
    "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "RESEARCH_REQUIRED",
+   "design_readiness": "NOT_ASSESSED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3479,15 +3508,20 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "WallpaperBlurDrawable/Manager tồn tại.",
-   "known_limitations": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-06",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-07",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-08"
+   ],
+   "current_understanding": "Bitmap hình nền mờ sẵn (radius 500, thu 1/20) cho scrim và card ở mức 3.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3495,38 +3529,9 @@
    "title": "BlurService lifecycle",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "NOT_INVESTIGATED",
-   "evidence_level": "UNKNOWN",
-   "implementation_availability": "UNKNOWN",
-   "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "NOT_READY",
-   "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
-   "applicable_packages": "blurability / com.oplus.blur",
-   "classes": [],
-   "methods": [],
-   "identifiers": [],
-   "dependencies": [],
-   "conflicts": [],
-   "source_documents": [
-    "phase-05-6c-framework-systemui/"
-   ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa điều tra.",
-   "known_limitations": "",
-   "remaining_questions": "",
-   "next_investigation": "",
-   "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
-   "last_updated_commit": "b0f34b5"
-  },
-  {
-   "id": "BLR-16",
-   "title": "Java-to-native boundary",
-   "domain": "BLR",
-   "domain_name": "Blur",
    "research_status": "PARTIALLY_UNDERSTOOD",
-   "evidence_level": "INFERRED",
-   "implementation_availability": "PARTIAL",
+   "evidence_level": "DIRECT_BYTECODE",
+   "implementation_availability": "UNKNOWN",
    "runtime_validation": "NOT_VALIDATED",
    "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
@@ -3537,15 +3542,51 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Dự kiến ViewBlurProxy -> librenderkit.",
-   "known_limitations": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-15",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-17"
+   ],
+   "current_understanding": "Client bind và retry; service giới hạn cửa sổ và tần suất chụp.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Vòng đời phía service, pause/resume.",
+   "next_investigation": "",
+   "first_discovered_phase": "05.x",
+   "last_reviewed_phase": "05.6D.1",
+   "last_updated_commit": "b0f34b5"
+  },
+  {
+   "id": "BLR-16",
+   "title": "Java-to-native boundary",
+   "domain": "BLR",
+   "domain_name": "Blur",
+   "research_status": "STATICALLY_VERIFIED",
+   "evidence_level": "DIRECT_BYTECODE",
+   "implementation_availability": "PARTIAL",
+   "runtime_validation": "NOT_VALIDATED",
+   "design_readiness": "NOT_ASSESSED",
+   "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
+   "applicable_packages": "blurability / com.oplus.blur",
+   "classes": [],
+   "methods": [],
+   "identifiers": [],
+   "dependencies": [],
+   "conflicts": [],
+   "source_documents": [
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
+   ],
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-16"
+   ],
+   "current_understanding": "SystemUI -> Binder -> BlurService -> librenderkit; không JNI trực tiếp.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3566,15 +3607,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Lấy từ QSBlurConfigProvider.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-02"
+   ],
+   "current_understanding": "Bán kính theo bề mặt.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Bảng đầy đủ theo bề mặt và đơn vị phía native.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3583,7 +3627,7 @@
    "domain": "BLR",
    "domain_name": "Blur",
    "research_status": "PARTIALLY_UNDERSTOOD",
-   "evidence_level": "MULTIPLE_STATIC_REFERENCES",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
    "design_readiness": "RESEARCH_REQUIRED",
@@ -3595,15 +3639,20 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "BlurTypeNon chưa truy nhánh.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-08",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-09",
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-10"
+   ],
+   "current_understanding": "Hành vi khi thiếu service/buffer đã đọc cho PlatformStatic và BlendWallpaper.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Motion, WindowBg.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3611,11 +3660,11 @@
    "title": "Cross-window blur",
    "domain": "BLR",
    "domain_name": "Blur",
-   "research_status": "NOT_INVESTIGATED",
-   "evidence_level": "UNKNOWN",
+   "research_status": "PARTIALLY_UNDERSTOOD",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "UNKNOWN",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "NOT_READY",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "blurability / com.oplus.blur",
    "classes": [],
@@ -3624,15 +3673,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa điều tra.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-21"
+   ],
+   "current_understanding": "B3 dùng setBackgroundBlurRadius, cần CrossWindowBlurListeners và isHighEndGfx.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Kiểm trên máy và phía WM.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -3758,11 +3810,11 @@
    "title": "Downsampling",
    "domain": "GPU",
    "domain_name": "Native rendering",
-   "research_status": "NOT_INVESTIGATED",
-   "evidence_level": "UNKNOWN",
+   "research_status": "PARTIALLY_UNDERSTOOD",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "UNKNOWN",
    "runtime_validation": "NOT_VALIDATED",
-   "design_readiness": "NOT_READY",
+   "design_readiness": "RESEARCH_REQUIRED",
    "target_firmware": "RMX3943_17.0.0.110(EX01) / RE6092 / EUEX / Android 17 API 37 / GDPR_realme-Light",
    "applicable_packages": "librenderkit.so / RenderEngine",
    "classes": [],
@@ -3771,15 +3823,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa có bằng chứng.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-15"
+   ],
+   "current_understanding": "BlurService chụp layer ở frameScale 0.25.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Các mức thu nhỏ bên trong librenderkit.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -4148,15 +4203,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "COUIMaterialStateManager + observer.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-12"
+   ],
+   "current_understanding": "Bản SystemUI tắt material khi mức không thuộc 1..2.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Bản Launcher/plugin/uxdesign.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -4165,7 +4223,7 @@
    "domain": "MAT",
    "domain_name": "Liquid Acrylic",
    "research_status": "PARTIALLY_UNDERSTOOD",
-   "evidence_level": "MULTIPLE_STATIC_REFERENCES",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PARTIAL",
    "runtime_validation": "NOT_VALIDATED",
    "design_readiness": "RESEARCH_REQUIRED",
@@ -4177,15 +4235,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
-   "evidence_locators": [],
-   "current_understanding": "Chưa lập bảng.",
-   "known_limitations": "",
-   "remaining_questions": "",
+   "evidence_locators": [
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-12"
+   ],
+   "current_understanding": "Cổng stroke, blur, nền cửa sổ tách riêng.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
+   "remaining_questions": "Phân loại đầy đủ.",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {
@@ -4310,7 +4371,7 @@
    "domain": "MAT",
    "domain_name": "Liquid Acrylic",
    "research_status": "STATICALLY_VERIFIED",
-   "evidence_level": "DIRECT_CONFIGURATION",
+   "evidence_level": "DIRECT_BYTECODE",
    "implementation_availability": "PRESENT",
    "runtime_validation": "NOT_VALIDATED",
    "design_readiness": "NOT_ASSESSED",
@@ -4322,17 +4383,18 @@
    "dependencies": [],
    "conflicts": [],
    "source_documents": [
-    "phase-05-6c-framework-systemui/"
+    "phase-05-6c-framework-systemui/",
+    "phase-05-6d1-java-blur/"
    ],
    "evidence_locators": [
-    "phase-05-6c-framework-systemui/evidence.jsonl#EV-025"
+    "phase-05-6d1-java-blur/evidence.jsonl#EV-6D1-12"
    ],
-   "current_understanding": "system_material_stroke_enable=0.",
-   "known_limitations": "Audit 05.6D.1: readiness cũ được suy tự động từ research_status nên đã rút lại.",
+   "current_understanding": "Stroke COUI cần mức 1..2 và system_material_stroke_enable=1; máy đang 3 và 0.",
+   "known_limitations": "Chỉ phân tích tĩnh.",
    "remaining_questions": "",
    "next_investigation": "",
    "first_discovered_phase": "05.x",
-   "last_reviewed_phase": "05.6C-3",
+   "last_reviewed_phase": "05.6D.1",
    "last_updated_commit": "b0f34b5"
   },
   {

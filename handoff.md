@@ -2,8 +2,8 @@
 
 > **Cập nhật:** 2026-12-30  
 > **Repository:** `https://github.com/birrii/coloros17-research` (local: `/home/antigravity/birrii/coloros17-research`)  
-> **Branch / HEAD:** nhánh `main`, đã push `origin/main` (`1f79c09..e13d2b6`). HEAD khi viết handoff: `e13d2b6`; kiểm thực tế bằng `git log -1`. Commit từ đây ký GPG (`CF980DD362511B56`); 12 commit trước đó là **unsigned**.  
-> **Trạng thái:** hoàn tất **Phase 01 → 05.6C Part 3**. Chưa viết code Blurnie, hook, preset, hay đảo ngược native. Phase kế: **05.6D.1**.  
+> **Branch / HEAD:** nhánh `main`, remote `origin/main`; kiểm HEAD bằng `git log -1`. Commit từ `9eb2dca` ký GPG (`CF980DD362511B56`); 12 commit cũ hơn là **unsigned**.
+> **Trạng thái:** đã làm **Phase 01 → 05.6D.1** (05.6D.1 còn khoảng hở G1–G8). Chưa viết code Blurnie, hook, preset, hay đảo ngược native. Phase kế: **05.6D.2** (native).
 > **Nguồn sự thật tri thức:** [`BLURNIE-KNOWLEDGE-INDEX.json`](BLURNIE-KNOWLEDGE-INDEX.json) + [`BLURNIE-KNOWLEDGE-CHECKLIST.md`](BLURNIE-KNOWLEDGE-CHECKLIST.md); sinh bằng `python3 tools/blurnie_knowledge.py generate`, kiểm bằng `validate`.  
 > **Chính tả gốc OEM bắt buộc giữ nguyên (KHÔNG tự sửa):** `oplus.software.windowanimaiton.light`, `HIGN_END`.
 
@@ -39,6 +39,7 @@
 | `phase-05-6a-workspace-inventory/` | Phase 05.6A | Kiểm kê workspace, ánh xạ artifact ↔ phase, xác minh hash đầu vào | Đã push (`7bc1bb5`) |
 | `phase-05-6b-launcher-springs/` | Phase 05.6B | Launcher: bytecode + jadx `CustomRectFSpringAnim`, 7 kênh lò xo, `ta.gdc`/`ta.gdx`, `inputs.csv` | Đã push |
 | `phase-05-6c-framework-systemui/` | Phase 05.6C 1–3 | Framework + SystemUI: material matrix, Recents/leash (U3–U5), hình học C3, **kiểm kê đủ 9 DEX**, Group F, bảng chân trị Gaussian, evidence EV-001…EV-035 | Đã push |
+| `phase-05-6d1-java-blur/` | Phase 05.6D.1 | Kiến trúc blur phía Java, pipeline vật liệu, cổng/fallback, 35 DEX, EV-6D1-01…24 | Tĩnh; còn G1–G8 |
 | `tools/blurnie_knowledge.py` + `BLURNIE-KNOWLEDGE-*.{md,json}` | Tri thức | Checklist 184 mục (11 miền), 4 chiều độc lập, quy trình bảo trì 10 bước | Đã push |
 | `LICENSE`, `.gitignore` | Metadata repo | Giấy phép nội dung **CC BY 4.0** (legal code chính thức, `sha256 9ba9550a…29411`; GitHub nhận diện `CC-BY-4.0`) và bộ lọc rác (firmware thô `*.apk`/`*.jar`/`*.so`, cây `dump/`/`decompiled/`/`resources/`/`smali/`, cache Python, journal SQLite, file OS/editor) — **không** lọc tài liệu, DB đã kiểm toán, ảnh bằng chứng hay module zip | Đã push (`5ffb0ad`) |
 
@@ -136,19 +137,12 @@ Dùng **`phase-05-2-dependency-validation/`** làm nguồn chuẩn (`database/va
 
 > Các ưu tiên cũ (`CAP-01`, `CAP-04`, `ME-01`–`ME-15`) đã **đóng hoặc thay thế**: `CAP-01` xong ở 05.6B (jadx + bytecode Launcher), `CAP-04` được trả lời ở 05.6C-3 bằng chuỗi `getRoundedCornersIfNeed` + cờ `0x10000`, `ME-03` đóng một phần (Group F).
 
-### Ưu tiên 1 — Phase 05.6D.1: kiến trúc blur phía Java (chỉ đọc, không mở binary)
-Điểm vào: `ViewBlurProxy` (không phải `RenderEngine::blur`), vì blur bị chặn **trước** compositor.
-1. `BlurConfig`: bán kính nào được truyền khi `isGaussBlurDisabled = true`? Có nhánh rẽ không?
-2. `BlurTypePlatformStatic` + `StaticBlurManager`: ảnh tĩnh lấy từ đâu (WallpaperBlurManager? SurfaceControl capture?)
-3. `ViewBlurProxy` gọi JNI trực tiếp hay đi qua `RenderEffect` của framework?
-4. `BlurService` / `OplusBlurStartable.start()` — thân hàm và điều kiện khởi tạo.
-5. `QSBlurConfigProvider.getDefaultBlurRadius()` trả giá trị nào trên tier 3.
+### Ưu tiên 1 — Phase 05.6D.2: native rendering (chỉ đọc)
+`librenderkit.so` trong `BlurService.apk` (`nativeBlur`, `nativeRender`, số pass, FBO, `SharedTexture`) và `libhwui` (`setOplusMaterial*`, `setBackdropRenderEffect`). Đọc trước [`phase-05-6d1-java-blur/reports/04-dinh-chinh-va-khoang-ho.md`](phase-05-6d1-java-blur/reports/04-dinh-chinh-va-khoang-ho.md): một số kết luận cũ đã bị sửa.
 
-### Ưu tiên 2 — Đóng ba khoảng trống tĩnh còn lại (cùng corpus, không cần máy)
-- `NotificationMaterialColorExImpl.isSupported()` + các nhánh `NO_BLUR_*` — **writer màu notification-center ở mức 3 chưa được xác định**, đây là gap lớn nhất của SYS.
-- `SepQSTileResInteractor.startHighLightTileBackgroundCollection` — nguồn nền tile QS.
-- `AdaptiveSmoothShellAnimManager:1924` — nghĩa của `p3`/`p4` và việc ghi `setCornerRadius(0f)`.
-- Route vuốt thường: `TaskViewSimulator`/`TransformParams` trong jadx Launcher (U3 per-frame).
+### Ưu tiên 2 — Khoảng hở tĩnh còn lại (không cần máy)
+- Blur: G1–G8 trong báo cáo 04.
+- Cũ: nền tile QS (`SepQSTileResInteractor`), `AdaptiveSmoothShellAnimManager` `p3`/`p4`, U3 per-frame trong Launcher.
 
 ### Ưu tiên 3 — Chỉ khi được ủy quyền runtime
 Đo RUN-01…RUN-16 (frame pacing, latency, GPU cost, thermal) và chụp frame chứng minh C3. Không thực hiện trong phase này.
@@ -161,4 +155,4 @@ Giữ nguyên như cũ: chỉ mở thiết kế chi tiết khi (1) năng lực �
 - **Nội dung nghiên cứu** (Markdown, DB trích xuất, JSONL/CSV, script kiểm định, ảnh bằng chứng): **CC BY 4.0** — xem [`LICENSE`](LICENSE) (legal code chính thức, `sha256 9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411`), © 2026 `birrii`. Khi dùng lại phải ghi công theo Section 3(a): tên tác giả, liên kết repository, liên kết giấy phép, ghi rõ nếu sửa đổi.
 - **Ngoại lệ:** APK/JAR, nhị phân firmware, dump phân vùng và tài sản bên thứ ba (OPPO / realme / OnePlus / MediaTek, các dự án trong [`sources.md`](sources.md)) **không** thuộc phạm vi giấy phép này.
 - **`.gitignore`** lọc firmware thô và cây giải mã (`dump/`, `decompiled/`, `resources/`, `smali/`, `*.apk`, `*.jar`, `*.so`, …), cache Python, journal SQLite (`*.db-wal`/`-shm`/`-journal`), file OS/editor. **Không** lọc tài liệu, `*.db` đã kiểm toán, ảnh bằng chứng hay `phase-04-runtime/modules/*.zip`.
-- **Commit:** ký GPG bắt buộc (`commit.gpgsign=true`, key `6E54F75AC3A45A00966C5AD8B4562BE3CFDFE85F`, GitHub báo `verified`), push qua SSH (`git@github.com:birrii/coloros17-research.git`), nhánh `main`.
+- **Commit:** ký GPG bắt buộc (`commit.gpgsign=true`, key `CF980DD362511B56`, GitHub báo `verified`), push qua SSH (`git@github.com:birrii/coloros17-research.git`), nhánh `main`.
