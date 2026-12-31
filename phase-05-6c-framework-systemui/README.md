@@ -48,5 +48,5 @@ File chỉ đạo 05.6C §1 ghi "No Git staging, commit, push…". Chủ sở h�
 | C4 corrections | **xong** (`reports/corrections.md`) |
 | C3 geometry | **một phần** (`geometry/C3.md`): smooth-corner tắt ở mức 3; radius chưa đóng |
 | SystemUI material | chưa |
-| U3/U4/U5 | chưa |
-| Handoff 05.6D | chưa |
+| U3/U4/U5 | **thu hẹp** (xem `reports/phase-05-6d-handoff.md`) |
+| Handoff 05.6D | **xong** (`reports/phase-05-6d-handoff.md`) |
