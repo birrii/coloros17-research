@@ -1,0 +1,33 @@
+surface,level,decision_point,predicate_value,backing_after_decision,effect_requested,effect_supported_by_policy,effect_initialized,observed,evidence,gap
+notification_card,1,MaterialColorManager.access$shouldSetTransparentColors -> setCurrentMaterialColor(0),isMiddleOrHighAnimLevel=true (anim_level<=2),NONE (color 0 => Color.alpha==0 => NotificationBackgroundViewExtImp skips setTint),gauss blur intended,NO: com.android.systemui.gauss_blur_disabled present,unknown,unverified (no screenshot at level 1),EV-020+EV-021+EV-022,needs runtime frame
+notification_card,2,same as level 1,isMiddleOrHighAnimLevel=true,NONE,same,NO,same,unverified,EV-020,needs runtime frame
+notification_card,3,shouldSetTransparentColors=false -> access$setCurrentColorsByState,isMiddleOrHighAnimLevel=false and isBPAnimLevel=true,NC material color NOT applied by this path; other writers own it,blur disabled,NO,unknown,unverified,EV-020+EV-023,needs the non-B path writer
+notification_card,4,shouldSetTransparentColors=false -> setCurrentColorsByState applies NC color,isBAnimLevel=true,setCurrentColorWithTransition(notificationCenterMaterialColor ?: 0),blur disabled,NO,unknown,unverified,EV-023,Integer null => 0 => transparent (risk)
+cc_panel_background,1,QsViewBackgroundKt.isMixColorSupport(ctx,z)=true,isLowGaussianLevel=false (level<3),ViewBlurProxy BlurTypePlatformStatic + LightStyleStrokeDrawable,blur+stroke requested,NO: gauss_blur_disabled,unknown,unverified,EV-024,static blur may still be produced from screenshot
+cc_panel_background,2,same,isLowGaussianLevel=false,same,same,NO,same,unverified,EV-024,unknown
+cc_panel_background,3,isMixColorSupport=false,isLowGaussianLevel=true (level>=3),flat color fallback (no mix color),not requested,NO,n/a,unverified,EV-024,fallback color source not traced
+cc_panel_background,4,same,isLowGaussianLevel=true,flat color fallback,not requested,NO,n/a,unverified,EV-024,unknown
+qs_tile_background,1,apply_light_os_qs_tile=false => no LightOS tile styling,feature false,normal tile drawable,OplusQSTileViewImpl does not touch material color,NO,unknown,unverified,EV-025,SepQSTileViewBinder impl not traced
+qs_tile_background,2,same,same,normal tile drawable,same,NO,unknown,unverified,EV-025,unknown
+qs_tile_background,3,same,same,normal tile drawable,same,NO,unknown,unverified,EV-025,unknown
+qs_tile_background,4,same,same,normal tile drawable,same,NO,unknown,unverified,EV-025,unknown
+dark_mode_tile_icon_backing,1,unverified: no per-tile material writer found; QsColorUtil.isLowGaussianLevelColor requires getWallpaperBlurDisable(),getWallpaperBlurDisable=false (ro.oplus.4gb_device=false),UNKNOWN,UNKNOWN,NO,unknown,unverified,EV-026,smallest missing: SepQSTileResInteractor.startHighLightTileBackgroundCollection
+dark_mode_tile_icon_backing,2,same,same,UNKNOWN,UNKNOWN,NO,unknown,unverified,EV-026,same
+dark_mode_tile_icon_backing,3,same,same,UNKNOWN,UNKNOWN,NO,unknown,unverified,EV-026,same
+dark_mode_tile_icon_backing,4,same,same,UNKNOWN,UNKNOWN,NO,unknown,unverified,EV-026,same
+brightness_track,1,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-027,not traced
+brightness_track,2,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-027,not traced
+brightness_track,3,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-027,not traced
+brightness_track,4,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-027,not traced
+volume_track,1,VolumeFeatureOption OPLUS_DISABLE_VOLUME_BLUR,ro.oplus.display.disable.volume_blur=1 => blur disabled,flat track,blur not requested,NO,n/a,unverified,EV-028,volume material capability not read
+volume_track,2,same,same,flat track,same,NO,n/a,unverified,EV-028,same
+volume_track,3,same,same,flat track,same,NO,n/a,unverified,EV-028,same
+volume_track,4,same,same,flat track,same,NO,n/a,unverified,EV-028,same
+volume_panel,1,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-028,not traced
+volume_panel,2,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-028,not traced
+volume_panel,3,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-028,not traced
+volume_panel,4,not traced,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,unverified,EV-028,not traced
+notification_shade_scrim,1,ScrimUtil.isLowGaussianLevel=false => not low,level<3,ScrimControllerExImp path A,UNKNOWN,NO,unknown,unverified,EV-029,refreshBehindDrawable not read
+notification_shade_scrim,2,same,level<3,path A,UNKNOWN,NO,unknown,unverified,EV-029,same
+notification_shade_scrim,3,isLowGaussianLevel=true and isLightOsGaussianLevel=true,level==3,low gaussian path,UNKNOWN,NO,unknown,unverified,EV-029,same
+notification_shade_scrim,4,isLowGaussianLevel=true,level==4,low gaussian path,UNKNOWN,NO,unknown,unverified,EV-029,same
