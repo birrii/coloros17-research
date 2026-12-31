@@ -11,3 +11,7 @@ RECENTS_SWIPE,spring_slide,systemui (shell),app leash,SpringSlideAnimationContro
 RECENTS_SWIPE,finish,systemui (shell),app leash,Transitions finish callback,finish transaction,launcher receives,unverified (U5)
 CAPSULE,gesture,launcher,app leash,ti.gdd spring,launcher transaction,none,verified (05.6B corrected)
 BREAK_LAUNCH,gesture,launcher,app leash,ti.gdp 400/400 (no stiffness scaling),launcher transaction,none,verified (05.6B)
+RECENTS_SWIPE,leash_reparent,launcher,task leash -> transition leash,BackAnimContinuation (m0) via LeashManager.f414gdd/f415gde,"tx.reparent + setAlpha + show, then IRemoteTransition.startAnimation",launcher->shell,verified static (05.6C-2)
+RECENTS_SWIPE,target_wrapper,launcher,RemoteAnimationTarget[],ea (na.gdb subclass),"setAlpha(target.leash,1.0f)",none,verified static (05.6C-2)
+RECENTS_SWIPE,snapshot,unknown,unknown,RecentTasksController (unread),unknown,unknown,UNRESOLVED (U4)
+RECENTS_SWIPE,finish,shell,finish transaction,RecentsTransitionHandler.mFinishTransactionSupplier (injected),finishCallback.onTransitionFinished,shell->wm,partial: setter has no caller in classes2/3/4/9 (U5)
