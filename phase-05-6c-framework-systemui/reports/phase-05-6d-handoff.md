@@ -37,3 +37,34 @@
 | N1/N2 | blur không khớp "flagship look"; có thể quá đắt trên MT6835 |
 | N4 | race texture giữa SystemUI và app → nhấp nháy khi vuốt |
 | U4 | chuyển live→snapshot sai thời điểm → "nhảy" hình khi vào Recents |
+
+## 05.6C Part 2 — bổ sung bàn giao native
+
+### Điểm vào Java → native đã xác định (mức tĩnh)
+
+| Chuỗi Java | Biên giới | Ghi chú |
+|---|---|---|
+| `Material3ColorManager.getUxSn(Context,int,boolean,double,MaterialStyle)` | `com.oplus.materialsdk` (Java thuần trong APK) | **không** phải native; tính màu UX |
+| `ViewBlurProxy(view, BlurConfig, StaticBlurManager, 0x18)` + `BlurTypePlatformStatic` | `librenderkit` / RenderEffect | cần 05.6D |
+| `ScrimUtil.isWallpaperBlurDisable()` | `ro.oplus.4gb_device` + feature | không native |
+| `OplusBlurStartable.start()` | service/blur engine | chưa đọc thân |
+| `Blur.initBlur()` / `BlurTypeNon` | `com.oplus.blur` | chưa đọc |
+
+### Lead RenderKit (giữ nguyên, chưa kiểm chứng)
+
+- `RenderEngine::blur(int, float, int, float, float)`
+- `OneSixteenthKawaseBlurFilter::getFboScaleValue()`
+- `FastBlurFilter::blur(float, Texture2D*, float, float)`
+- `SharedTexture` + EGL fence lifecycle
+
+Phân biệt: `librenderkit.so` (RenderKit của OEM, dùng cho `ViewBlurProxy`) **khác** `RenderEngine` của compositor SurfaceFlinger. Không suy ra số pass, độ phân giải hay hiệu năng từ tên hàm.
+
+### Vì sao bắt đầu ở `ViewBlurProxy` (không phải `RenderEngine::blur`)
+
+Trên RMX3943 blur bị tắt ở **feature** (`gauss_blur_disabled`) và ở **prop** (`ro.oplus.display.disable.volume_blur=1`), nên gọi thẳng vào `RenderEngine::blur` sẽ không tái hiện được hành vi thật. `ViewBlurProxy` là nơi Java quyết định *có* gọi blur engine hay không (`BlurTypePlatformStatic`, `BlurConfig` với `QSBlurConfigProvider.getDefaultBlurRadius()`), nên nó là **ranh giới đúng** để 05.6D bắt đầu: xác định `BlurConfig` → JNI → `librenderkit`, rồi mới xuống filter.
+
+### Câu hỏi chưa giải
+
+1. `BlurConfig` truyền bán kính nào khi `isGaussBlurDisabled=true`?
+2. `BlurTypePlatformStatic` có đọc screenshot tĩnh (nên vẫn "chạy" dù gauss tắt) hay không?
+3. `system_material_stroke_enable=0` chặn stroke ở đâu (Java hay native)?

@@ -50,3 +50,17 @@ File chỉ đạo 05.6C §1 ghi "No Git staging, commit, push…". Chủ sở h�
 | SystemUI material | chưa |
 | U3/U4/U5 | **thu hẹp** (xem `reports/phase-05-6d-handoff.md`) |
 | Handoff 05.6D | **xong** (`reports/phase-05-6d-handoff.md`) |
+
+## 05.6C Part 2 — SystemUI material, Recents, hình học
+
+Thư mục: `phase-05-6c-framework-systemui/`
+
+| Tài liệu | Nội dung |
+|---|---|
+| `systemui/orphan-transparency.md` | hợp đồng no-orphan-transparency áp lên RMX3943; bảng tier `ScrimUtil`; chuỗi `setCurrentMaterialColor(0)` |
+| `systemui/material-matrix.csv` | 8 bề mặt × 4 mức, mỗi dòng ghi requested/supported/initialized/observed |
+| `motion/u3-u4-u5.md` | U3 đóng (Launcher `LeashManager`), U4 chưa giải, U5 một phần + sơ đồ tuần tự |
+| `geometry/C3.md` mục 8 | nhánh bán kính 0 của `getRoundedCornersIfNeed` dưới `IS_LIGHTOS` |
+| `evidence.jsonl` | EV-016 … EV-025 (10 claim mới) |
+
+Kết luận ngắn: mất nền ở mức 1–2 là **`setCurrentMaterialColor(0)`** (không phải blur hỏng), cộng với việc máy tắt gauss blur ở mức feature.
